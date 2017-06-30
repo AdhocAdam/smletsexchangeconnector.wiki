@@ -4,9 +4,25 @@ There a few ways you can configure this script to replace the stock Exchange Con
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
 
 The following example builds on the following example:
-1. This will be running directly on the SCSM Workflow Server as such the $scsmMGMTServer variable is set to "localhost"
-2. Windows authentication has been chosen for how the workflow account with authenticate to Exchange
+* This will be running directly on the SCSM Workflow Server as such the $scsmMGMTServer variable is set to "localhost"
+* SCSM 2012 R2 installed on Windows 2012 R2
+* Windows Authentication has been chosen for how the workflow account with authenticate to Exchange
 
+1. Decide where you'll place the script on the workflow server. You could create a new folder at C:\, place this alongside the Service Manager directory, etc. In this example, I've created the path "C:\smletsExchangeConnector\"
+2. In Task Scheduler, you can optionally create a New Folder underneath the parent "Task Scheduler Library" and in this example, I've created a folder called "PowerShell"
+3. Once you've decided the folder you'd like to place the task in, right click and choose "Create New Task". The following screenshots show how to configure the task to call the script to run every 5 minutes.
+
+
+Give the task a name and description. More importantly, ensure the account that will run this job is your SCSM WF account, that is can run whether or not the user is logged on, and that the task is configured for Windows Server 2012 R2
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/02.PNG|alt=exampleTaskScheduler]]
+
+Next, we need to define task triggers. We'll execute it once at some specified time, repeat the task every 5 minutes for a duration of indefinitely, and ensure the task is marked as enabled.
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/03.PNG|alt=exampleTaskScheduler]]
+
+Finally, we need to call the script. Our Action will be to start a program with a path to PowerShell and take the single -file argument to the location of the script. The following are those paths in my example that cut off in the screenshot
+Program/script: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Add arguments: -file "C:\smletsExchangeConnector\smletsExchangeConnector.ps1
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/04.PNG|alt=exampleTaskScheduler]]
 
 
 **Task Scheduler & SMA**
