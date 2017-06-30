@@ -1,8 +1,6 @@
 There a few ways you can configure this script to replace the stock Exchange Connector, the following will walk you through those respective scenarios.
 
-
-
-**Scenario 1: Task Scheduler**
+## **Scenario 1: Task Scheduler**
 
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
 
