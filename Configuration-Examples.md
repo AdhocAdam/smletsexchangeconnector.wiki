@@ -28,5 +28,5 @@ Finally, we need to call the script. Our Action will be to start a program with 
 
 
 
-**Scenario 2: Task Scheduler & SMA**
-**Scenario 3: Orchestrator & SMA**
+# **Scenario 2: Task Scheduler & SMA**
+# **Scenario 3: Orchestrator & SMA**
