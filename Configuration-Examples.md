@@ -21,8 +21,8 @@ Next, we need to define task triggers. We'll execute it once at some specified t
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/03.PNG|alt=exampleTaskScheduler]]
 
 Finally, we need to call the script. Our Action will be to start a program with a path to PowerShell and take the single -file argument to the location of the script. The following are those paths in my example that cut off in the screenshot
-Program/script: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
-Add arguments: -file "C:\smletsExchangeConnector\smletsExchangeConnector.ps1
+* Program/script: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+* Add arguments: -file "C:\smletsExchangeConnector\smletsExchangeConnector.ps1
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/04.PNG|alt=exampleTaskScheduler]]
 
 
