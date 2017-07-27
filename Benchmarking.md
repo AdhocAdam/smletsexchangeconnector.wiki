@@ -1,4 +1,4 @@
-The following lab environment was used to test -
+The following lab environment was used to test v1.2b -
 
 _**Function**_ _(Cores x Memory)_  
 **Domain Controller (Server Core):** 1x512mb  
