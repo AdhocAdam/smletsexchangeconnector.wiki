@@ -9,7 +9,7 @@ The following example builds on the following example:
 * SCSM 2012 R2 installed on Windows 2012 R2
 * Windows Authentication has been chosen for how the workflow account with authenticate to Exchange
 
-1. Decide where you'll place the script on the workflow server. You could create a new folder at C:\, place this alongside the Service Manager directory, etc. In this example, I've created the path "C:\smletsExchangeConnector\"
+1. Decide where you'll place the script on the workflow server. You could create a new folder at C:\ place this alongside the Service Manager directory, etc. In this example, I've created the path "C:\smletsExchangeConnector\"
 2. In Task Scheduler, you can optionally create a New Folder underneath the parent "Task Scheduler Library" and in this example, I've created a folder called "PowerShell"
 3. Once you've decided the folder you'd like to place the task in, right click and choose "Create New Task". The following screenshots show how to configure the task to call the script to run every 5 minutes.
 
