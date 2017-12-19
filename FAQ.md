@@ -6,6 +6,7 @@ This area is dedicated to frequently asked questions about the connector and goe
 a: By default the connector _will not_ add attachments less than or equal to 25kb. This can be changed near the top of the configuration.
 
 
+
 **question:** I've turned on suggesting request offerings via the Cireson Portal to our end users and the connector seems to take longer to execute/process. Is there any way to speed this up?
 
 
