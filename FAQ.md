@@ -1,5 +1,3 @@
-This area is dedicated to frequently asked questions about the connector and goes into detail about some of its features.
-
 **question:** I'm testing out creating new work items from emails. When work items get created, they don't have attachments despite the email having them. And/or the email itself gets attached but not its attachments.
 
 a: By default the connector _will not_ add attachments less than or equal to 25kb. This can be changed near the top of the configuration.
