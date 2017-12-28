@@ -10,3 +10,6 @@ _answer_: By default the connector _will not_ add attachments less than or equal
 **question:** I've turned on suggesting request offerings via the Cireson Portal to our end users and the connector seems to take longer to execute/process. Is there any way to speed this up?
 
 _answer_: Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the ServiceManagement database that returns request offerings does so _with_ the base64 image data. This adds some weight to the call so it's recommend to modify this stored procedure as described here - https://community.cireson.com/discussion/3468/light-weight-version-of-api-getservicecatalog#latest. This modification is supported by Cireson, would have to be applied after every portal upgrade, and does nothing more than remove the base64 image data from being returned through the API call.
+
+**question:** Is there a video or presentation on this thing I could watch and/or listen to?
+_answer_: Yes there is! You can watch it [here](https://youtu.be/zy-1MX71Pjs?t=1h1m58s) on YouTube
