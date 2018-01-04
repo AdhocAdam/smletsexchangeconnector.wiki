@@ -14,3 +14,8 @@ Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the Ser
 ## Is there a video or presentation on this thing I could watch and/or listen to? ##
 
 Yes there is! You can watch it [here](https://youtu.be/zy-1MX71Pjs?t=1h1m58s) on YouTube
+
+
+## How often are updates published? ##
+
+About every 2-3 months. Any bugs identified/raised are addressed within approximately one week.
