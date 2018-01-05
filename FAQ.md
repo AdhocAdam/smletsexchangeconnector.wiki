@@ -18,4 +18,4 @@ Yes there is! You can watch it [here](https://youtu.be/zy-1MX71Pjs?t=1h1m58s) on
 
 ## How often are updates published? ##
 
-About every 2-3 months. Any core feature bugs identified/raised are addressed within approximately one week.
+About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
