@@ -1,4 +1,4 @@
-### When building notifications for SCSM or SCO, you can save some time by embedding MAILTO links into HTML based emails. Thereby introducing single click links to generate well formatted replies to be handled by the connector. Here are some examples to leverage with the SMLets Exchange Connector.
+### When building notifications for SCSM or SCO, you can save some time by embedding MAILTO links into HTML based emails. Thereby introducing single click links to generate well formatted replies to be handled by the connector. Here are some examples:
 
 [take]
 
