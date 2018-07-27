@@ -19,3 +19,7 @@ System Center Noise blog March 2018 interview [here](https://systemcenternoise.w
 ## How often are updates published? ##
 
 About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
+
+## I have an idea and/or code I'd like to contribute. Can I? ##
+
+Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development.
