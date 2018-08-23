@@ -1,3 +1,5 @@
-Apart from the numerous features the SMLets Exchange Connector features over the stock connector, a big one is the ability for the connector process several different inboxes as though they were a _single_ inbox. This not only results in a significant performance gain for core SCSM, but the connector can also apply unique templates to redirected mail all in a single connector.
+If you're using the stock connector and you needed to monitor 15 different mailboxes, you'd need 15 individual connectors. Each of those connectors would be using their own uniquely defined templates depending on the requirements of each team using SCSM and an Exchange Connector. Each connector adds its own weight to the SCSM WF engine bringing with a decrease in performance.
 
-_editing (8.21.2018)_
+Of the numerous features found on the SMLets Exchange Connector, a rather noteworthy one is the ability for a single SMLets Exchange Connector, running against a single mailbox, to process _multiple_ inboxes with distinct templates for each mailbox. This not only resolves the problem outlined above, but the connector can also continue to apply unique templates to redirected mail all in a single connector. So that's no loss in functionality and pure gain in performance. How can you get this setup?
+
+(editing...8.23)
