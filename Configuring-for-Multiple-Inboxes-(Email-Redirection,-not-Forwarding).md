@@ -21,4 +21,4 @@ $Mailboxes = @{
     "secondaryMailbox@company.com" = @{"DefaultWiType"="IR";"IRTemplate"="Email Template";"SRTemplate"="My SR Template";"PRTemplate"="My PR Template";"CRTemplate"="My CR Template"};
 }
 ```
-It's through the $Mailboxes variable you're able to define multiple inboxes and their respective templates. You free to add as _many_ redirected inboxes as you'd like into a single connector.
+It's through the $Mailboxes variable you're able to define multiple inboxes and their respective templates. You are free to add as _many_ redirected inboxes as you'd like into a single connector.
