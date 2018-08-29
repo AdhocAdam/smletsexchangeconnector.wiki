@@ -22,4 +22,4 @@ About every 2-3 months. Any core feature bugs identified/raised are addressed as
 
 ## I have an idea and/or code I'd like to contribute. Can I? ##
 
-Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development.
+Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the [SMLets Exchange Connector blog](https://adhocadam.github.io/smletsexchangeconnector/I-want-to-contribute-but-I-have-no-idea-how-to-use-GitHub/)
