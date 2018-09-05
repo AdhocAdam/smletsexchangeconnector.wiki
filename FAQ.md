@@ -24,6 +24,10 @@ About every 2-3 months. Any core feature bugs identified/raised are addressed as
 
 Check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github.io/smletsexchangeconnector/upgrading-the-connector/) on the topic.
 
+## This Azure Cognitive Services functionality sounds fancy. How can I get an idea of how it would have performed? ##
+
+We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out [here](https://adhocadam.github.io/smletsexchangeconnector/What-Suggested-Knowledge-Articles-Request-Offerings-WOULD-have-been-sent/).
+
 ## I have an idea and/or code I'd like to contribute. Can I? ##
 
 Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the [SMLets Exchange Connector blog](https://adhocadam.github.io/smletsexchangeconnector/I-want-to-contribute-but-I-have-no-idea-how-to-use-GitHub/)
