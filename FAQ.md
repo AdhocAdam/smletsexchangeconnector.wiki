@@ -20,7 +20,7 @@ System Center Noise blog March 2018 interview [here](https://systemcenternoise.w
 
 About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
 
-## What's an easy way to upgrade OR see what's changed between my connector and the once I just downloaded? ##
+## What's an easy way to upgrade OR see what's changed between my connector and the one I just downloaded? ##
 
 Check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github.io/smletsexchangeconnector/upgrading-the-connector/) on the topic.
 
