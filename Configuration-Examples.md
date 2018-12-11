@@ -28,7 +28,5 @@ Finally, we need to call the script. Our Action will be to start a program with 
 
 
 
-# **Scenario 2: Task Scheduler & SMA**
-_writing_
-# **Scenario 3: Orchestrator & SMA**
-_writing_
+# **Scenario 2: Azure Automation**
+See [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
