@@ -15,7 +15,7 @@ Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the Ser
 
 Presentation at the November 2017 CSMUG Meeting [here](https://youtu.be/zy-1MX71Pjs?t=1h1m58s) on YouTube  
 System Center Noise blog March 2018 interview [here](https://systemcenternoise.wordpress.com/2018/03/16/custom-open-source-exchange-connector-for-scsm/)  
-[Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
+Cireson blog post [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 ## How often are updates published? ##
 
