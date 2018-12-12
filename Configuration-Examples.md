@@ -1,4 +1,4 @@
-There a few ways you can configure this script to replace the stock Exchange Connector, the following will walk you through those respective scenarios.
+There a few ways you can configure this script to replace the stock Exchange Connector, the following will walk you through setting it up locally on your Workflow server through Task Scheduler or by using Azure Automation courtesy of a Cireson blog on the topic.
 
 ## **Scenario 1: Task Scheduler**
 
