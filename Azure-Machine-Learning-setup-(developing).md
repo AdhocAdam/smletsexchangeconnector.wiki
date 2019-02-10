@@ -153,15 +153,26 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
     $probabilityResults = $probabilityResponse.Results.output1.value.Values[0]
     $probabilityMatrix = New-Object -TypeName psobject
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemType -Value $probabilityResults[0]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemTypeConfidence -Value ($probabilityResults[1] * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemTypeConfidence -Value ($probabilityResults[1])
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassification -Value $probabilityResults[2]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value ($probabilityResults[3] * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value ($probabilityResults[3])
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroup -Value $probabilityResults[4]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value ($probabilityResults[5] * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value ($probabilityResults[5])
 
     #return the percent score
     return ($probabilityMatrix)
 }
 
 Get-AMLWorkItemProbability -EmailSubject "my account" -EmailBody "I changed my password recently, but now I can't seem to log in. Can you reset it again?"
+```
+
+In the above example, a custom PowerShell object is returned that looks like this:
+
+```powershell
+WorkItemType                     : ir
+WorkItemTypeConfidence           : 0.749942064285278
+WorkItemClassification           : 4
+WorkItemClassificationConfidence : 0.999985814094543
+WorkItemSupportGroup             : 56
+WorkItemSupportGroupConfidence   : 0.59753406047821
 ```
