@@ -1,4 +1,4 @@
-Before we can enable AML on the connector though we have a few things to take care of:
+Before we can enable AML on the connector we have a few things to take care of:
 
 1. Need to sign up for an Azure Machine Learning studio account (https://studio.azureml.net/)  
     a. This will only take a couple minutes
