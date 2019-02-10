@@ -71,14 +71,15 @@ Finally, the one thing you should not do (however tempting it might be) is to ch
 **Copy the (ML Project name here) or the original Experiments to your own Azure subscription**  
 As I stated earlier, this entire ML solution is the result of the hard work of Shashi Lanka Venkata. But since I've somewhat tailored his project for the needs of the connector, you have two choices to get this deployed into your Azure subscription:
 
-	You can choose to copy the individual experiments and open them in your own subscription. This provides the most detailed walkthrough and an opportunity to understand how to tune and refine your training models. The only change this will require changing the initial data set used from Shashi Lanka Venkata from Azure Blog Storage to the CSV files you upload
-		○ Part 1: https://gallery.azure.ai/Experiment/Email-Classification-for-Automated-Support-Ticket-Generation-Step-1-of-2-Train-and-Evaluate-Models-3
-		○ Part 2: https://gallery.azure.ai/Experiment/E-mail-Classification-for-Automated-Support-Ticket-Generation-Step-2-of-2-Create-Web-Service-with-Trained-Models-2
+You can choose to copy the individual experiments and open them in your own subscription. This provides the most detailed walkthrough and an opportunity to understand how to tune and refine your training models. The only change this will require changing the initial data set used from Shashi Lanka Venkata from Azure Blog Storage to the CSV files you upload
+
+- Part 1: https://gallery.azure.ai/Experiment/Email-Classification-for-Automated-Support-Ticket-Generation-Step-1-of-2-Train-and-Evaluate-Models-3
+- Part 2: https://gallery.azure.ai/Experiment/E-mail-Classification-for-Automated-Support-Ticket-Generation-Step-2-of-2-Create-Web-Service-with-Trained-Models-2
 	
-	You can copy the Project I've published which contains both his Experiments, Sample Data Models, Sample Ticket Data, and Sample Emails. Copying the Project has the advantage that all of the links, etc. are already setup and ready to go. As such, this is a rather hassle free deployment as all you would need to do is upload your own CSV Datasets and overwrite the Sample Datasets included in the Project. Then you can:
-    - Run the first experiment
-    - Overwrite the models with the new models
-    - Run the second project
-    - Publish the Web Service
+You can copy the Project I've published which contains both his Experiments, Sample Data Models, Sample Ticket Data, and Sample Emails. Copying the Project has the advantage that all of the links, etc. are already setup and ready to go. As such, this is a rather hassle free deployment as all you would need to do is upload your own CSV Datasets and overwrite the Sample Datasets included in the Project. Then you can:
+- Run the first experiment
+- Overwrite the models with the new models
+- Run the second project
+- Publish the Web Service
     
 As such, copying my project down to your Azure subscription overlooks a lot of the configuration nuances from the Azure Gallery Posts above.
