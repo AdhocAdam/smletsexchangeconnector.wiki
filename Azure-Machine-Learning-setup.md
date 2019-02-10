@@ -83,3 +83,9 @@ As I stated earlier, this entire ML solution is the result of the hard work of S
 - Publish the Web Service
     
 As such, copying my project down to your Azure subscription overlooks a lot of the configuration nuances from the Azure Gallery Posts above.
+		
+		
+**Get data from SCSM DW by running a SQL query and exporting to CSV (continued)**  
+Now let's upload the CSVs as our new data sets. If you've copied my Project, you'll want to update the Existing Dataset called "Tickets" and "Emails" with the respective CSVs you've saved. If you've copied the original Experiments from Shashi, there isn't anything to overwrite so you can just upload both.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/01.png|alt=createAML]]
