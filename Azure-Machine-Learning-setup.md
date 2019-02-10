@@ -1,4 +1,4 @@
-Before we can enable AML on the connector we have a few things to take care of:
+To enable the connector leverage Azure Machine Learning, you'll need a Azure ML Studio account and the respective experiments for the connector consume. The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
 
 1. Need to sign up for an Azure Machine Learning studio account (https://studio.azureml.net/)  
     a. This will only take a couple minutes
