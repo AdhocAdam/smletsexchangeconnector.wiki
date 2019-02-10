@@ -89,3 +89,79 @@ As such, copying my project down to your Azure subscription overlooks a lot of t
 Now let's upload the CSVs as our new data sets. If you've copied my Project, you'll want to update the Existing Dataset called "Tickets" and "Emails" with the respective CSVs you've saved. If you've copied the original Experiments from Shashi, there isn't anything to overwrite so you can just upload both.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/01.png|alt=createAML]]
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/02.png|alt=amlUploadData]]
+
+**Train the Models (ML Experiment 1 of 2)**  
+Here you can see the "Tickets" dataset is used as the initial input for training.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/03.png|alt=amlTraining]]
+
+With the sample dataset included from Microsoft/Endava, it should take about 20 minutes to perform its initial training. If you've uploaded something larger than 50,000 Work Items or are using production data, chances are it will take longer. Hit run and patiently await for it to finish. Once it's done, we need to update the Models that Experiment 2 is going to use to actually do the prediction. In order to update the Models, we'll need to right click on each of the "Tune Model Hyperparameters" and Save as Trained Model. From left to right, these represent:
+
+1. Work Item Type (Incident or Service Request)
+2. Work Item Classification
+3. Work Item Support Group
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/04.png|alt=amlSaveModels]]
+
+You can also see this for yourself as you select each of these as the properties pane on the right reveals its true purpose in the Label Column field:
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/05.png|alt=amlModelTuning01]]
+
+As Shashi explain in his own posts, this first Experiment is really all about...well experimentation! In the above screenshot where Models are being saved the left input on "Tune Hypermodel Parameters" is MultiClass Neural Network. This is just one of the many classification engines Azure ML has. This is certainly where things get interesting as you can mix and match different types of classification algorithms as seen below:
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06.png|alt=amlModelTuning02]]
+
+Regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/07.png|alt=webService]]
+
+I've highlighted all of the variables in Experiment 2. You can see the trained Models from Experiment 1 have been linked and the "Email" dataset (which only contains the subject and body) is used as the data input. Once again, hit Run and patiently wait for this to finish. Once it has, you can click Deploy Web Service. This new web service generates a new and unique URL and set of API keys known only to you.
+
+With the web service deployed you can now finally plug the URL and a single API key into the SMLets Exchange Connector. You can alternatively test outside of the connector using the following function which is taken directly from it:
+
+```powershell
+#config variables - the URL of your AML Web Service and your AML API Key
+$amlAPIKey = ""
+$amlURL = ""
+
+function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
+{
+    #create the header
+    $headerTable = @{"Authorization" = "Bearer $amlAPIKey"; "Content-Type" = "application/json"}
+
+    #create the JSON request
+    $messagePayload = @"
+    {
+        "Inputs": {
+            "Input1" : {
+                "ColumnNames": ["Email_Subject", "Email_Description"],
+                "Values": [
+                    ["$EmailSubject", "$EmailBody"]
+                ]
+            }
+        },
+        "GlobalParameters": {}
+    }
+"@
+
+    #invoke the Azure Machine Learning web service for predicting Work Item Type, Classification, and Support Group
+    $probabilityResponse = Invoke-RestMethod -Uri $amlURL -Method Post -Header $headerTable -Body $messagePayload -ContentType "application/json"
+
+    #return custom probability object
+    $probabilityResults = $probabilityResponse.Results.output1.value.Values[0]
+    $probabilityMatrix = New-Object -TypeName psobject
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemType -Value $probabilityResults[0]
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemTypeConfidence -Value ($probabilityResults[1] * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassification -Value $probabilityResults[2]
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value ($probabilityResults[3] * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroup -Value $probabilityResults[4]
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value ($probabilityResults[5] * 100)
+
+    #return the percent score
+    return ($probabilityMatrix)
+}
+
+Get-AMLWorkItemProbability -EmailSubject "my account" -EmailBody "I changed my password recently, but now I can't seem to log in. Can you reset it again?"
+```
