@@ -153,26 +153,26 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
     $probabilityResults = $probabilityResponse.Results.output1.value.Values[0]
     $probabilityMatrix = New-Object -TypeName psobject
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemType -Value $probabilityResults[0]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemTypeConfidence -Value ($probabilityResults[1])
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemTypeConfidence -Value (($probabilityResults[1] -as [decimal]) * 100)
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassification -Value $probabilityResults[2]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value ($probabilityResults[3])
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value (($probabilityResults[3] -as [decimal]) * 100)
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroup -Value $probabilityResults[4]
-    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value ($probabilityResults[5])
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value (($probabilityResults[5] -as [decimal]) * 100)
 
     #return the percent score
     return ($probabilityMatrix)
 }
 
-Get-AMLWorkItemProbability -EmailSubject "my account" -EmailBody "I changed my password recently, but now I can't seem to log in. Can you reset it again?"
+Get-AMLWorkItemProbability -EmailSubject "my account password" -EmailBody "i think im locked out. what gives?"
 ```
 
 In the above example, a custom PowerShell object should be returned that looks similar to the following:
 
 ```powershell
-WorkItemType                     : ir
-WorkItemTypeConfidence           : 0.749942064285278
+WorkItemType                     : sr
+WorkItemTypeConfidence           : 78.879117965698200
 WorkItemClassification           : 4
-WorkItemClassificationConfidence : 0.999985814094543
-WorkItemSupportGroup             : 56
-WorkItemSupportGroupConfidence   : 0.59753406047821
+WorkItemClassificationConfidence : 98.242247104644800
+WorkItemSupportGroup             : 4
+WorkItemSupportGroupConfidence   : 28.486600518226600
 ```
