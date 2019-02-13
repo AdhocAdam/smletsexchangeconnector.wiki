@@ -42,7 +42,11 @@ WHERE sr.Source like '%email%'
 AND sr.createddate > '1-1-2019'
 ```
 
-As you can see, we really have the same query twice just ever so slightly different to grab Incidents and Service Requests. This also is your opportunity to tailor the date range or anything else you'd like (e.g. maybe you only want this feature to work for a few Support Groups so you limit the Work Item's by their Assigned Support Group) if you want to filter out your older and potentially less accurate data. You'll also notice this query is only looking against Closed Work Items. The rationale here being a Work Item that is in some active status of sorts may potentially still be going through changes which could adversely affect the ML training. However you choose to run the query, save the results out a CSV called "Tickets.csv". 
+As you can see, we really have the same query twice just ever so slightly different to grab Incidents and Service Requests. That means this is your opportunity to tailor the date range or limit the scope of Azure Machine Learning by doing something like:
+- only selecting Work Items for 3 of your 10 Support Groups. Thereby ensuring ML could only ever suggest those 3 Support Groups
+- cherry picking select months of data as they may represent more accurate data than others
+
+You'll also notice this query is only looking against Closed Work Items. My rationale here being a Work Item that is in some active status of sorts may potentially _still_ be going through changes which could adversely affect the ML training. However you choose to run the query, save the results out a CSV called "Tickets.csv". 
 
 Next let's run a trimmed down version of the same query to get just the Email data:
 
@@ -113,7 +117,16 @@ As Shashi explain in his own posts, this first Experiment is really all about...
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06.png|alt=amlModelTuning02]]
 
-Regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish.
+Regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. Once trained, you can right click on the "Evaluate Model" step, head to Evaluate results, and then Visualize.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06a.png|alt=amlModelTuning03]]
+
+Then you can see how that particular algorithm/path of classification performed. Here you can see how the Support Group training went and what to expect from predictions in terms of accuracy. A vital step in tuning Azure Machine Learning to your SCSM deployment. In the included sample dataset, I've created 5 Support groups but these obviously could represent anything within your deployment.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06b.png|alt=amlModelTuning03]]
+
+
+With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/07.png|alt=webService]]
 
@@ -163,16 +176,16 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
     return ($probabilityMatrix)
 }
 
-Get-AMLWorkItemProbability -EmailSubject "my account password" -EmailBody "i think im locked out. what gives?"
+Get-AMLWorkItemProbability -EmailSubject "account" -EmailBody "i think something is locking my account out. can you see if everything is ok?"
 ```
 
-In the above example, a custom PowerShell object should be returned that looks similar to the following:
+Using the above PowerShell function with the included sample dataset, a custom PowerShell object should be returned that looks similar to the following:
 
 ```powershell
-WorkItemType                     : sr
-WorkItemTypeConfidence           : 78.879117965698200
+WorkItemType                     : ir
+WorkItemTypeConfidence           : 96.496629714965800
 WorkItemClassification           : 4
-WorkItemClassificationConfidence : 98.242247104644800
-WorkItemSupportGroup             : 4
-WorkItemSupportGroupConfidence   : 28.486600518226600
+WorkItemClassificationConfidence : 98.301595449447600
+WorkItemSupportGroup             : Level2
+WorkItemSupportGroupConfidence   : 95.186740159988400
 ```
