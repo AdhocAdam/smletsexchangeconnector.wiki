@@ -166,7 +166,7 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
 Get-AMLWorkItemProbability -EmailSubject "my account" -EmailBody "I changed my password recently, but now I can't seem to log in. Can you reset it again?"
 ```
 
-In the above example, a custom PowerShell object is returned that looks like this:
+In the above example, a custom PowerShell object should be returned that looks similar to the following:
 
 ```powershell
 WorkItemType                     : ir
