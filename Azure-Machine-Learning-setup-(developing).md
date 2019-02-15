@@ -22,9 +22,10 @@ Next, lets run the following query against our SCSM DW. This will output Closed 
 SELECT ir.Title as 'Email_Subject',
 ir.Description as 'Email_Description',
 ir.Classification as 'Case_Subject',
-ir.TierQueue as 'Queue_Name',
+tq.EnumTypeId as 'Queue_Name',
 'ir' as 'Case_CaseType'
 FROM IncidentDim as ir
+	inner join IncidentTierQueuesvw as tq on ir.TierQueue_IncidentTierQueuesId = tq.IncidentTierQueuesId
 WHERE ir.Source like '%email%'
     and ir.Status like '%Closed%'
 AND ir.createddate > '1-1-2019'
@@ -34,9 +35,10 @@ UNION ALL
 SELECT sr.Title as 'Email_Subject',
 sr.Description as 'Email_Description',
 sr.Area as 'Case_Subject',
-sr.SupportGroup as 'Queue_Name',
+sg.EnumTypeId as 'Queue_Name',
 'sr' as 'Case_CaseType'
 FROM ServiceRequestDim as sr
+	inner join ServiceRequestSupportGroup as sg on sr.SupportGroup_ServiceRequestSupportGroupId = sg.ServiceRequestSupportGroupId
 WHERE sr.Source like '%email%'
     and sr.Status like '%Closed%'
 AND sr.createddate > '1-1-2019'
@@ -46,7 +48,7 @@ As you can see, we really have the same query twice just ever so slightly differ
 - only selecting Work Items for 3 of your 10 Support Groups. Thereby ensuring ML could only ever suggest those 3 Support Groups
 - cherry picking select months of data as they may represent more accurate data than others
 
-You'll also notice this query is only looking against Closed Work Items. My rationale here being a Work Item that is in some active status of sorts may potentially _still_ be going through changes which could adversely affect the ML training. However you choose to run the query, save the results out a CSV called "Tickets.csv". 
+You'll also notice this query is only looking against Closed Work Items. My rationale here being a Work Item that is in some active status of sorts may potentially _still_ be going through changes which could adversely affect the ML training. The Support Group that is returned is the GUID of the Support Group, which means the AML suggestion will return a value that can be immediatley set via Set-SCSMObject. But however you choose to run the query, save the results out a CSV called "Tickets.csv". 
 
 Next let's run a trimmed down version of the same query to get just the Email data:
 
