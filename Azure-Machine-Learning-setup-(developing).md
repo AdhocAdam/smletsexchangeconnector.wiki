@@ -2,6 +2,7 @@ To enable the connector to leverage Azure Machine Learning, you'll need a Azure 
 - **Free tier**: Can only be deployed by signing up _directly_ through the [Azure ML Studio home page](https://studio.azureml.net/). If you complete the walkthrough seen below in a free tier just to experiment, you can choose to later move to a Standard (paid) Tier afterwards and copy projects between tiers. This will require models to be retrained. The pricing page above features an FAQ at the bottom detailing these short steps to migrate after the fact.
 - **Standard tier**: This is the only other tier available. It comes with an associated cost seen [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/) and is deployed through the Azure ARM portal. This walkthrough begins with the deployment of the Standard Tier as though you were preparing for a production deployment.
 
+**Create an Azure Machine Learning Studio Workspace**  
 1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
 2. Create a New Resource, searching for "Machine Learning Studio Workspace" and choosing Create.
 
