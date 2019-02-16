@@ -1,4 +1,4 @@
-To enable the connector leverage Azure Machine Learning, you'll need a Azure ML Studio account and the respective experiments for the connector consume. The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
+To enable the connector leverage Azure Machine Learning, you'll need a Azure ML Studio account and the respective experiments for the connector consume. Pricing information can be found [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/). The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
 
 1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
 2. Get the data from your DW into your private Azure subscription. We have two ways of achieving this:  
