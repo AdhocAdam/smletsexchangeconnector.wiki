@@ -1,7 +1,6 @@
 To enable the connector leverage Azure Machine Learning, you'll need a Azure ML Studio account and the respective experiments for the connector consume. The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
 
-1. Need to sign up for an Azure Machine Learning studio account (https://studio.azureml.net/)  
-    a. This will only take a couple minutes
+1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
 2. Get the data from your DW into your private Azure subscription. We have two ways of achieving this:  
     a. Connect AML directly to your SCSM data warehouse to perform future uploads with the push of a button. This can be configured via the following Microsoft documentation: https://docs.microsoft.com/en-us/azure/machine-learning/studio/use-data-from-an-on-premises-sql-server.  
     b. Run a query against your SCSM DW, export results as a CSV, and then upload the CSV to Azure. This is the option we'll choose in this tutorial as it's a task you can do on your own and rather quickly
