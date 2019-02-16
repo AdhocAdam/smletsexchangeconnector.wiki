@@ -85,7 +85,7 @@ As I stated earlier, this entire ML solution is the result of the hard work of S
 **(Option 2)** You can copy the Project I've published which contains both Shashi Lanka Venkata's Experiments, Microsoft/Endava's Sample Ticket Data/Emails, and corresponding Sample Data Models. Copying the Project has the advantage that all of the links, etc. are already setup and ready to go. As such, this is a rather hassle free deployment as all you would need to do is upload your own CSV Datasets and overwrite the Sample Datasets included in the Project. Then you can:
 - Run the first experiment
 - Overwrite the models with the new models
-- Run the second project
+- Run the second experiment
 - Publish the Web Service
     
 As such, copying my project down to your Azure subscription overlooks a lot of the configuration nuances from the Azure Gallery Posts above.
