@@ -1,21 +1,32 @@
-To enable the connector leverage Azure Machine Learning, you'll need a Azure ML Studio account and the respective experiments for the connector consume. Pricing information can be found [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/). The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
+To enable the connector to leverage Azure Machine Learning, you'll need a Azure ML Studio account, the respective experiments, and web service for the connector consume. Pricing information on Azure Machine Learning studio be found [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/). The following will walk you through this brief setup and how you can test the service outside of the connector to make sure all is working.
 
 1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
-2. Get the data from your DW into your private Azure subscription. We have two ways of achieving this:  
-    a. Connect AML directly to your SCSM data warehouse to perform future uploads with the push of a button. This can be configured via the following Microsoft documentation: https://docs.microsoft.com/en-us/azure/machine-learning/studio/use-data-from-an-on-premises-sql-server.  
-    b. Run a query against your SCSM DW, export results as a CSV, and then upload the CSV to Azure. This is the option we'll choose in this tutorial as it's a task you can do on your own and rather quickly
-3. Copy the (ML project name here) project to your own Azure subscription  
-    a. This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). I've copied both the Azure ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. You can copy his (the original experiments) which requires a very small change to get working with your to be uploaded CSV (change from a now missing Azure Blob Storage account to a CSV File) or my bundled version which already includes all the linking so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.
+2. Create a New Resource, searching for "Machine Learning Studio Workspace" and choosing Create.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource01.png|alt=createAML]]
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource02.png|alt=createAML]]
+
+Next we'll need to provide some information about the Machine Learning Studio we're creating. We'll need to give our workspace a name, choose our subscription, the Resource Group, the Azure data center/location we want this hosted in (South Central is one of the few places ML Studio can be deployed), the storage account we'll be keeping our data in, our pricing tier (at the time of this writing, Standard is the only option when deploying ML Studio through the Azure ARM Portal. Free tiers are available by signing up _directly_ through the [Azure ML Studio home page](https://studio.azureml.net/)), a web service plan, and finally the pricing tier for the web service we'll eventually deploy and the SMLets Exchange Connector will consume.  If you're new to the idea of Resource Groups, they are fairly analogous to the concept of System Center Management Packs in that you keep "like" things together. For example, you could create a Resource Group called MachineLearningSCSM and it in throw other ML services/engines/projects/experiments.
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource03.png|alt=createAML]]
+
+3. Once created, let's head into our new resource and from there click **Launch the Azure Machine Learning Studio** seen within "Additional links"
+
+[[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
+
+3. With our AML Studio up and running, next let's copy the (ML project name here) project to your own Azure subscription/ML workspace.  
+    a. This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). I've copied both the Azure ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. You can copy his (the original experiments) which requires a very small change to get working with your to be uploaded CSV (change from a now missing Azure Blob Storage account to a CSV File) or my bundled version which already includes all the linking so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.  
+    b. My first simulation of Endava's 50,000 Work Items (included in the project) took about 20 minutes to train. The second simulation came in around 50 minutes.
 4. Train the Models (ML Experiment 1 of 2)
 5. Publish the Web Service (ML Experiment 2 of 2)
 
-**Sign up for Azure ML Studio**  
-Let's head over to the [Azure Machine Learning Studio and register an account](https://studio.azureml.net/). There are two options - free or paid tiers. For the purposes of playing with Azure ML and seeing how our data works, the free tier is an acceptable path forward. However when it comes to a production deployment, the free tier is not something you should be entertaining. Azure ML's Free Tier doesn't offer SLAs, can't connect directly to a SQL DB (e.g. the SCSM DW), and runs only on a single node. Pricing details can be found [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/).
-
-The other big difference between the tiers is how much data you'll be holding AND how long the training takes for Azure to actually compute. When I was originally building and testing this, I chose the free service and my first simulation of Endava's 50,000 Work Items (included in the project) took about 20 minutes to train. The second simulation came in around 50 minutes. A close call for sure, as free accounts are limited to maximum 1 hour simulation run time. Given the sanitization of the sample dataset per Microsoft and Endava's project, a true production deployment should be using the paid Azure Machine Learning tiers.
-
 **Get data from SCSM DW by running a SQL query and exporting to CSV**  
-Next, lets run the following query against our SCSM DW. This will output Closed Incidents and Service Requests into a common format we can export to CSV.
+We have one of two ways of achieving this:  
+1. Connect AML directly to your SCSM data warehouse to perform future uploads with the push of a button. This can be configured via the following Microsoft documentation: https://docs.microsoft.com/en-us/azure/machine-learning/studio/use-data-from-an-on-premises-sql-server and requires a Paid AML account.
+2. Run a query against your SCSM DW, export results as a CSV, and then upload the CSV to Azure. This is the option we'll choose in this tutorial as it's a task you can do on your own and rather quickly.
+
+We'll be going with option 2 for this tutorial so lets run the following query against our SCSM DW. This will output Closed Incidents and Service Requests into a common format we can export to CSV.
 
 ```sql
 SELECT ir.Title as 'Email_Subject',
@@ -42,7 +53,6 @@ WHERE sr.Source like '%email%'
     and sr.Status like '%Closed%'
 AND sr.createddate > '1-1-2019'
 ```
-
 As you can see, we really have the same query twice just ever so slightly different to grab Incidents and Service Requests. That means this is your opportunity to tailor the date range or limit the scope of Azure Machine Learning by doing something like:
 - only selecting Work Items for 3 of your 10 Support Groups. Thereby ensuring ML could only ever suggest those 3 Support Groups
 - cherry picking select months of data as they may represent more accurate data than others
