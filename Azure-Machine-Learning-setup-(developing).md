@@ -123,7 +123,7 @@ Given the plethora of choices  and rather simple UI, you're probably looking for
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06a.png|alt=amlModelTuning03]]
 
-Then you can see how that particular algorithm/path of classification performed. Here you can see how the Support Group training went and what to expect from predictions in terms of accuracy. A vital step in tuning Azure Machine Learning to your SCSM deployment. In the included sample dataset, I've created 5 Support groups but these obviously could represent anything within your deployment.
+Then you can see how that particular algorithm/path of classification performed. Here you can see how the Support Group training went and what to expect from predictions in terms of accuracy. A vital step in tuning Azure Machine Learning to your SCSM deployment. In the included sample dataset, I've created 5 Support groups but these obviously could represent anything within your deployment. Since the original example dataset doesn't have support groups, I used the Priority field to translate into Support Groups. So the lowest Priority tickets I made Level 1, next lowest Level 2, and so on.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06b.png|alt=amlModelTuning03]]
 
