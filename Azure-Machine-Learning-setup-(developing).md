@@ -119,7 +119,7 @@ As Shashi explain in his own posts, this first Experiment is really all about...
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06.png|alt=amlModelTuning02]]
 
-Regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. Once trained, you can right click on the "Evaluate Model" step, head to Evaluate results, and then Visualize.
+Given the plethora of choices  and rather simple UI, you're probably looking for a quick breakdown of each beyond just trial and error. Fortunatley, Microsoft Docs has you covered offering brief and detailed explanations of each of these over [here](https://docs.microsoft.com/en-us/azure/machine-learning/studio-module-reference/machine-learning-initialize-model-classification). But regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. Once trained, you can right click on the "Evaluate Model" step, head to Evaluate results, and then Visualize.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06a.png|alt=amlModelTuning03]]
 
