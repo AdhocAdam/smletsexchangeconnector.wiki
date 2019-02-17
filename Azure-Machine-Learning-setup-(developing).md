@@ -143,7 +143,7 @@ But the connector only needs the URL to take the form of:
 
 > ``` https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0 ```
 
-In which case the very end which includes "details" is what's getting removed. With your API key and URL, plug them into the following function to test. These very same value are what you'll ultimatley plug into the SMlets Exchange Connector.
+In which case the very end which includes "details" and/or "swagger" is what's getting removed. With your API key and URL, plug them into the following function to test. These very same value are what you'll ultimatley plug into the SMlets Exchange Connector.
 
 ```powershell
 #config variables - the URL of your AML Web Service and your AML API Key
