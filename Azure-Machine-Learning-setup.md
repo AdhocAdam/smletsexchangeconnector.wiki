@@ -30,6 +30,9 @@ Next we'll need to provide some information about the Machine Learning Studio we
     Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). 
     
     **(Option 2)** I've copied both Shashi Lanka Venkata's ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. Given Endava's dataset doesn't have a Support Group column I used their Priority field to translate into a custom L1 through L5 Support Groups. So the lowest Priority tickets I made Level 1, next lowest Level 2, and so on. This bundled version includes all the linking done for you so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.
+    - Part 1: https://gallery.azure.ai/Experiment/01-SCSM-Email-Work-Item-Classification-Train-and-Evaluate
+    - Part 2: https://gallery.azure.ai/Experiment/02-SCSM-Email-Work-Item-Classification-Create-Web-Service-w-Trained-Models
+
 5. Train the Models (ML Experiment 1 of 2)
 6. Publish the Web Service (ML Experiment 2 of 2)
 
