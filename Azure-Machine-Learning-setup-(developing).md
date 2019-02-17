@@ -137,11 +137,11 @@ I've highlighted all of the variables in Experiment 2. You can see the trained M
 
 With the web service deployed, head into Web Services, open your Web Services and take note of your API key. Then click on the link for "REQUEST/RESPONSE" that will open a new link to your auto built documentation for your web service and reveal the URL for your web service. It's worth calling out that your URL will probably look something to the effect of
 
-> https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0&details=true
+> ``` https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0&details=true ```
 
 But the connector only needs the URL to take the form of:
 
-> https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0
+> ``` https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0 ```
 
 In which case the very end which includes "details" is what's getting removed. With your API key and URL, plug them into the following function to test. These very same value are what you'll ultimatley plug into the SMlets Exchange Connector.
 
