@@ -18,9 +18,16 @@ Next we'll need to provide some information about the Machine Learning Studio we
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
 
-4. With our AML Studio up and running, next let's copy the (ML project name here) project to your own Azure subscription/ML workspace.  
-    a. This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). I've copied both the Azure ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. You can copy his (the original experiments) which requires a very small change to get working with your to be uploaded CSV (change from a now missing Azure Blob Storage account to a CSV File) or my bundled version which already includes all the linking so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.  
-    b. My first simulation of Endava's 50,000 Work Items (included in the project) took about 20 minutes to train. The second simulation came in around 50 minutes.
+4. With our AML Studio up and running, next let's copy the Experiments over to your own Azure subscription/ML workspace. You have one of two ways to do this:  
+
+    **(Option 1)** This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. His original projects can be copied from below in the Azure AI Gallery. This provides the most detailed walkthrough and an opportunity to understand how to tune and refine your training models per his original documentation. Once copied, this will require changing the initial data set used from Shashi Lanka Venkata from Azure Blog Storage to the CSV files you upload from your SCSM DW results.
+    - Part 1: https://gallery.azure.ai/Experiment/Email-Classification-for-Automated-Support-Ticket-Generation-Step-1-of-2-Train-and-Evaluate-Models-3
+    - Part 2: https://gallery.azure.ai/Experiment/E-mail-Classification-for-Automated-Support-Ticket-Generation-Step-2-of-2-Create-Web-Service-with-Trained-Models-2
+    
+    
+    Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). 
+    
+    **(Option 2)** I've copied both Shashi Lanka Venkata's ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. This bundled version includes all the linking done for you so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector. Endava's 50,000 Work Items took about 20 minutes for the first experiment and 50 minutes for the second experiment.
 5. Train the Models (ML Experiment 1 of 2)
 6. Publish the Web Service (ML Experiment 2 of 2)
 
@@ -82,28 +89,10 @@ WHERE sr.Source like '%email%'
 AND sr.createddate > '1-1-2019'
 ```
 
-This should only be showing us the Work Item Title and Description, which is to say the Email Subject and Body since these Work Items were created from Email as per their Source. Let's save these results out as "Emails.csv". Keep your two CSVs at the ready, because we're not ready to upload just yet.
+This should only be showing us the Work Item Title and Description, which is to say the Email Subject and Body since these Work Items were created from Email as per their Source. Let's save these results out as "Emails.csv".
 
-Finally, the one thing you should not do (however tempting it might be) is to change the aliases used for the columns. The ML experiments are using hardcoded column names, so if you change something here in the queries when you attempt to train the model it will fail unless you perform additional modifications within the Experiments. It's doable, but could lead to some initial deployment frustration.
-
-**Copy the (ML Project name here) or the original Experiments to your own Azure subscription**  
-As I stated earlier, this entire ML solution is the result of the hard work of Shashi Lanka Venkata and sample data from Microsoft/Endava. But since I've somewhat tailored the project for the needs of the connector, you have two choices to get this deployed into your Azure subscription:
-
-**(Option 1)** You can choose to copy the individual experiments and open them in your own subscription. This provides the most detailed walkthrough and an opportunity to understand how to tune and refine your training models. The only change this will require changing the initial data set used from Shashi Lanka Venkata from Azure Blog Storage to the CSV files you upload from your SCSM DW results.
-
-- Part 1: https://gallery.azure.ai/Experiment/Email-Classification-for-Automated-Support-Ticket-Generation-Step-1-of-2-Train-and-Evaluate-Models-3
-- Part 2: https://gallery.azure.ai/Experiment/E-mail-Classification-for-Automated-Support-Ticket-Generation-Step-2-of-2-Create-Web-Service-with-Trained-Models-2
-	
-**(Option 2)** You can copy the Project I've published which contains both Shashi Lanka Venkata's Experiments, Microsoft/Endava's Sample Ticket Data/Emails, and corresponding Sample Data Models. Copying the Project has the advantage that all of the links, etc. are already setup and ready to go. As such, this is a rather hassle free deployment as all you would need to do is upload your own CSV Datasets and overwrite the Sample Datasets included in the Project. Then you can:
-- Run the first experiment
-- Overwrite the models with the new models
-- Run the second experiment
-- Publish the Web Service
-    
-As such, copying my project down to your Azure subscription overlooks a lot of the configuration nuances from the Azure Gallery Posts above.
+The one thing you should not do (however tempting it might be) is to change the aliases used for the columns. The ML experiments are using hardcoded column names, so if you change something here in the queries when you attempt to train the model it will fail unless you perform additional modifications within the Experiments. It's doable, but could lead to some initial deployment frustration.		
 		
-		
-**Get data from SCSM DW by running a SQL query and exporting to CSV (continued)**  
 Now let's upload the CSVs as our new data sets. If you've copied my Project, you'll want to update the Existing Dataset called "Tickets" and "Emails" with the respective CSVs you've saved. If you've copied the original Experiments from Shashi, there isn't anything to overwrite so you can just upload both.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/01.png|alt=createAML]]
