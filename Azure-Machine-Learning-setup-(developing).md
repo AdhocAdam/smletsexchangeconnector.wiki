@@ -1,5 +1,5 @@
 To enable the connector to leverage Azure Machine Learning, you'll need a Azure ML Studio account, the respective experiments, and web service for the connector consume. Azure Machine Learning is available in Free and Standard tiers. 
-- **Free tier**: Can only be deployed by signing up _directly_ through the [Azure ML Studio home page](https://studio.azureml.net/). If you complete the walkthrough seen below in a free tier just to experiment, you can choose to later move to a Standard (paid) Tier afterwards and copy projects between tiers. This will require models to be retrained. The pricing page above features an FAQ at the bottom detailing these short steps to migrate after the fact.
+- **Free tier**: Can only be deployed by signing up _directly_ through the [Azure ML Studio home page](https://studio.azureml.net/). If you complete the walkthrough seen below in a free tier just to experiment, you can choose to later move to a Standard (paid) Tier afterwards and copy projects between tiers. This will require models to be retrained. The pricing page above features an FAQ at the bottom detailing these short steps to migrate after the fact. To skip over the paid configuration, go directly to Step 4 below underneath "Create an Azure Machine Learning Studio Workspace"
 - **Standard tier**: This is the only other tier available. It comes with an associated cost seen [here](https://azure.microsoft.com/en-us/pricing/details/machine-learning-studio/) and is deployed through the Azure ARM portal. This walkthrough begins with the deployment of the Standard Tier as though you were preparing for a production deployment.
 
 **Create an Azure Machine Learning Studio Workspace**  
@@ -18,11 +18,11 @@ Next we'll need to provide some information about the Machine Learning Studio we
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
 
-3. With our AML Studio up and running, next let's copy the (ML project name here) project to your own Azure subscription/ML workspace.  
+4. With our AML Studio up and running, next let's copy the (ML project name here) project to your own Azure subscription/ML workspace.  
     a. This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). I've copied both the Azure ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. You can copy his (the original experiments) which requires a very small change to get working with your to be uploaded CSV (change from a now missing Azure Blob Storage account to a CSV File) or my bundled version which already includes all the linking so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.  
     b. My first simulation of Endava's 50,000 Work Items (included in the project) took about 20 minutes to train. The second simulation came in around 50 minutes.
-4. Train the Models (ML Experiment 1 of 2)
-5. Publish the Web Service (ML Experiment 2 of 2)
+5. Train the Models (ML Experiment 1 of 2)
+6. Publish the Web Service (ML Experiment 2 of 2)
 
 **Get data from SCSM DW by running a SQL query and exporting to CSV**  
 We have one of two ways of achieving this:  
