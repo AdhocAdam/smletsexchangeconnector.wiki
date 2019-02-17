@@ -135,7 +135,15 @@ With Experiment 1's Models trained, we can move onto Experiment 2, link the Mode
 
 I've highlighted all of the variables in Experiment 2. You can see the trained Models from Experiment 1 have been linked and the "Email" dataset (which only contains the subject and body) is used as the data input. Once again, hit Run and patiently wait for this to finish. Once it has, you can click Deploy Web Service. This new web service generates a new and unique URL and set of API keys known only to you.
 
-With the web service deployed you can now finally plug the URL and a single API key into the SMLets Exchange Connector. You can alternatively test outside of the connector using the following function which is taken directly from it:
+With the web service deployed, head into Web Services, open your Web Services and take note of your API key. Then click on the link for "REQUEST/RESPONSE" that will open a new link to your auto built documentation for your web service and reveal the URL for your web service. It's worth calling out that your URL will probably look something to the effect of
+
+> https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0&details=true
+
+But the connector only needs the URL to take the form of:
+
+> https://ussouthcentral.services.azureml.net/workspaces/UNIQUESTRING/services/MOREUNIQUESTRINGS/execute?api-version=2.0
+
+In which case the very end which includes "details" is what's getting removed. With your API key and URL, plug them into the following function to test. These very same value are what you'll ultimatley plug into the SMlets Exchange Connector.
 
 ```powershell
 #config variables - the URL of your AML Web Service and your AML API Key
