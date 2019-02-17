@@ -27,7 +27,7 @@ Next we'll need to provide some information about the Machine Learning Studio we
     
     Not to mention, the sample dataset of 50,000 tickets comes from another [Azure Machine Learning Ticket Classification project which is the result of collaboration between Microsoft and Endava](https://github.com/karolzak/support-tickets-classification#3-run-the-example). 
     
-    **(Option 2)** I've copied both Shashi Lanka Venkata's ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. Given Endava's dataset doesn't have a Support Group column I used their Priority field to translate into a custom L1 through L5 Support Groups. So the lowest Priority tickets I made Level 1, next lowest Level 2, and so on. This bundled version includes all the linking done for you so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector. Endava's 50,000 Work Items took about 20 minutes for the first experiment and 50 minutes for the second experiment.
+    **(Option 2)** I've copied both Shashi Lanka Venkata's ML Experiments, Endava's sample data set, and trained models into a project I've published on my Azure ML account. Given Endava's dataset doesn't have a Support Group column I used their Priority field to translate into a custom L1 through L5 Support Groups. So the lowest Priority tickets I made Level 1, next lowest Level 2, and so on. This bundled version includes all the linking done for you so you can quickly see this in action for yourself before uploading your own CSV (which when ready, you can mark to simply replace the included sample one cited above) and enabling it on the SMLets Exchange Connector.
 5. Train the Models (ML Experiment 1 of 2)
 6. Publish the Web Service (ML Experiment 2 of 2)
 
@@ -128,8 +128,8 @@ Then you can see how that particular algorithm/path of classification performed.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/06b.png|alt=amlModelTuning03]]
 
-
-With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish.
+**Deploy the Web Service (ML Experiment 2 of 2)**  
+With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish. With the sample dataset included from Microsoft/Endava, it should take about 50 minutes to perform the second experiment.
 
 [[https://github.com/AdhocAdam/smletsexchangeconnector/blob/AdhocAdam-MachineLearning/ConfigurationScreenshots/AzureMachineLearning/07.png|alt=webService]]
 
