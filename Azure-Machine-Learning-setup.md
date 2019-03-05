@@ -46,11 +46,12 @@ We'll be going with option 2 for this tutorial so lets run the following query a
 ```sql
 SELECT ir.Title as 'Email_Subject',
 ir.Description as 'Email_Description',
-ir.Classification as 'Case_Subject',
+ic.EnumTypeId as 'Case_Subject',
 tq.EnumTypeId as 'Queue_Name',
 'ir' as 'Case_CaseType'
 FROM IncidentDim as ir
-	inner join IncidentTierQueuesvw as tq on ir.TierQueue_IncidentTierQueuesId = tq.IncidentTierQueuesId
+    inner join IncidentTierQueuesvw as tq on ir.TierQueue_IncidentTierQueuesId = tq.IncidentTierQueuesId
+    inner join IncidentClassification as ic on ir.Classification_IncidentClassificationId = ic.IncidentClassificationId
 WHERE ir.Source like '%email%'
     and ir.Status like '%Closed%'
 AND ir.createddate > '1-1-2019'
@@ -59,11 +60,12 @@ UNION ALL
 
 SELECT sr.Title as 'Email_Subject',
 sr.Description as 'Email_Description',
-sr.Area as 'Case_Subject',
+sa.EnumTypeId as 'Case_Subject',
 sg.EnumTypeId as 'Queue_Name',
 'sr' as 'Case_CaseType'
 FROM ServiceRequestDim as sr
-	inner join ServiceRequestSupportGroup as sg on sr.SupportGroup_ServiceRequestSupportGroupId = sg.ServiceRequestSupportGroupId
+    inner join ServiceRequestSupportGroup as sg on sr.SupportGroup_ServiceRequestSupportGroupId = sg.ServiceRequestSupportGroupId
+    inner join ServiceRequestArea as sa on sr.Area_ServiceRequestAreaId = sa.ServiceRequestAreaId
 WHERE sr.Source like '%email%'
     and sr.Status like '%Closed%'
 AND sr.createddate > '1-1-2019'
