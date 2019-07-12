@@ -1,6 +1,6 @@
 ## What is your affiliation with Microsoft, Cireson, and/or other 3rd parties? ##
 
-None. Just a vocal supporter of Service Manager and the larger System Center suite of products.
+Customer of said products/vocal supporter of Service Manager and the larger System Center suite.
 
 ## Is this script/runbook supported by Microsoft, Cireson, and/or other 3rd parties? ##
 
