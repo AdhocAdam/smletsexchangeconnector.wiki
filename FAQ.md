@@ -1,3 +1,7 @@
+## What is your affiliation with Microsoft, Cireson, and/or other 3rd parties? ##
+
+None. Just a vocal supporter of Service Manager.
+
 ## Is this script/runbook supported by Microsoft, Cireson, and/or other 3rd parties? ##
 
 No (certainly not directly). This script is comprised of the Microsoft Active Directory module, Exchange Web Services API, Cireson Web API, core PowerShell cmd-lets, Mimekit, and SMLets. The SMlets module and MimeKit assembly are open source, community driven projects with no official support from anyone other than the community itself.
