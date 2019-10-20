@@ -33,6 +33,26 @@ Check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github
 
 We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out [here](https://adhocadam.github.io/smletsexchangeconnector/What-Suggested-Knowledge-Articles-Request-Offerings-WOULD-have-been-sent/).
 
+## What's the difference between Azure Cognitive Services (ACS) and Azure Machine Learning (AML) features? ##
+- ACS (minutes to deploy, but no way to improve quality)
+    - Predict IR/SR based on Sentiment (happy/angry) from the Message
+    - Identify keywords to make Suggested KA/RO more relevant
+    - Predict Priority/Urgency/Impact based on Sentiment from message
+- AML (hour or so to deploy, ongoing maintenance time to retrain/evaluate data, and is only as good as your own processes)
+    - Predict IR/SR based on how the message was phrased based on historical data (SCSM DW)
+    - Predict Classification based on how the message was phrased based on historical data (SCSM DW)
+    - Predict Support Group based on how the message was phrased based on historical data (SCSM DW)
+- AML + ACS
+    - AML predicts its 3 data points and can leverage ACS Sentiment to update Priority/Urgency/Impact as well as improve RO/KA Suggestsions
+
+What's great about ACS is you don't need to understand anything about how the underlying technology works. Plug your key in and go. This however introduces a potential issue - you have no means whatsoever to improve it's scores and predictions. So if a wrong prediction is made, you have no way to correct it next time.
+
+What's great about AML is that it's completely tailored around you and your data. But this comes at a cost as well - it is only as good as your data. If you feed it bad data, it will predict equally bad data. So if Work Items are misclassified or are Incidents when they should be Service Requests you'll have poor prediction accuracy. As such, this requires an upfront investment of time beyond just its initial deployment.
+- Not only do you need to ensure your own internal processes are being followed such as Work Items being classified, routed, and chosen correctly but you'll also need to keep retraining AML to keep your scores high/improve as your own internal processes change
+- You'll need to keep evaluating where to set the confidence scores so you ensure you're actually generating time savings
+
+When it comes to AML there is another school of thought that fogoes some of the initial upfront time investment of training and picking the right percent to set your predictions at and it's this. Set the scores _very_ low so it always writes a value and then use this as an internal training opportunity to improve data quality. Going this route means you won't see savings for as long as you conduct this exercise, but does mean you'll have higher quality data. Which would result in higher quality predictions in the long run.
+
 ## I have an idea and/or code I'd like to contribute. Can I? ##
 
 Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the [SMLets Exchange Connector blog](https://adhocadam.github.io/smletsexchangeconnector/I-want-to-contribute-but-I-have-no-idea-how-to-use-GitHub/)
