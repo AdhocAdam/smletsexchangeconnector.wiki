@@ -1,1 +1,39 @@
 # This walkthrough is currently in development
+
+Whether it be an external ticketing system or a product within your own organization. The SMLets Exchange Connector can be quickly and ever so slightly adjusted to process said systems. As long as their own unique ticket ID exists in the subject an email, all that stands in the way of preventing duplicate Work Items from those systems are
+
+* A class extension for the primary Work Item classes (Incidents, Service Requests, Change Requests, Release Requests, or Problems)
+* A new regex match for the external ID
+
+If you aren't using any of the artificial intelligence features of the connector and creating Incidents by default. Go ahead and extend the Incident class with a new string property in its own dedicated management pack. For example, you could create a class extension for Incidents called "ThirdPartyTicketID". For consistency, you may want to extend the other primary classes with the identical property name but just be sure to put them in their own respective class extension management packs.
+
+Once you've done this, head into the connector's core processing loop seen [here](https://github.com/AdhocAdam/smletsexchangeconnector/blob/7ff16bf3f3bce64a39396080173d6f9f4d9e3939/smletsExchangeConnector.ps1#L3298-L3320). Here is where we can introduce a new regex match condition for the third party ticket id. For example, let's say the system you are working with generates tickets that look like [CASE#235235234]. You would introduce a new match criteria that looks like the following -
+
+```powershell
+"\[[C][A][S][E][#][0-9]+\]" {$result = get-scsmobject -class $irClass -filter "ThirdPartyTicketID -eq '$($matches[0])'"; if ($result){update-workitem $email "ir" $result.name} else{$externalTicket = new-workitem $email $defaultWorkItem $true; Set-SCSMObject -smobject $externalTicket -Property "ThirdPartyTicketID" -value $($matches[0]) }}    
+```
+
+Just like the stock SCSM classes, here we're looking against Incidents whose "ThirdPartyTicketID" property equals the incoming CASE#456456 style formatting. If its found, the SCSM Incident's Action Log is updated. If it isn't found, a New Incident is created and it's "ThirdPartyTicketID" property set so that subsequent (or even the same) run of connector can process updates.
+
+But if you're looking to do some sanity checking before pushing to production, you can use the following PowerShell script to locally test your match criteria and ensure that you only return a single result.
+
+```powershell
+$subject = "this is about [CASE#0738454]"
+
+#the core switch within SMEXCO
+switch -Regex ($subject)
+{
+    #SCSM core classes
+    "\[[I][R][0-9]+\]" {write-host "this was an incident" $matches[0]}
+    "\[[S][R][0-9]+\]" {write-host "this was an service request" $matches[0]}
+    "\[[P][R][0-9]+\]" {write-host "this was an problem" $matches[0]}
+    "\[[C][R][0-9]+\]" {write-host "this was an change request" $matches[0]}
+    "\[[R][A][0-9]+\]" {write-host "this was an review activity" $matches[0]}
+    "\[[M][A][0-9]+\]"  {write-host "this was a manual activity" $matches[0]}
+    #Some external ticketing system
+    "\[[C][A][S][E][#][0-9]+\]" {write-host "this was a 3rd party ticket ticket" $matches[0]}
+
+    #no matches
+    default {write-warning "NO MATCHES"}
+}
+```
