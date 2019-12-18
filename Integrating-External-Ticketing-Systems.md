@@ -37,3 +37,5 @@ switch -Regex ($subject)
     default {write-warning "NO MATCHES"}
 }
 ```
+
+Need help creating your own regex? Head over to [regexr.com](https://regexr.com/)
