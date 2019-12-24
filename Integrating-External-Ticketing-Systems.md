@@ -1,5 +1,3 @@
-# This walkthrough is currently in development
-
 Whether it be an external ticketing system or another one within your own organization. The SMLets Exchange Connector can be quickly and ever so slightly adjusted to process said systems. As long as their own unique ticket ID exists in the subject an email, all that stands in the way of preventing duplicate Work Items from those systems are
 
 * A class extension for the primary Work Item classes (Incidents, Service Requests, Change Requests, Release Requests, or Problems)
