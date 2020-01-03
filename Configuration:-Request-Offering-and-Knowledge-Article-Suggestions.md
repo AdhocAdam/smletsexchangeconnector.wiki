@@ -10,7 +10,7 @@ In order to use this feature, the following conditions must be met:
 Once the SMLets Exchange Connector has been configured to process email, additional configuration will enable you to leverage your Cireson investments by suggesting relevant Request Offerings and/or Knowledge Articles on the portal when New Work Items are created. Depending on which version of the connector you are using (v1 or v2), configuration will be ever so slightly different.
 
 
-**Version 1**  
+**Version 1.x**  
 In the pure PowerShell based connector (v1), configuration takes places across the following variables.
 ```powershell
 $searchCiresonHTMLKB = $false
@@ -26,5 +26,5 @@ $ciresonPortalPassword = ""
 $htmlSuggestionTemplatePath = "c:\smletsexchangeconnector\htmlEmailTemplates\"
 ```
 
-**Version 2**  
+**Version 2.x**  
 In the Settings MP (v2), configuration takes place in the Administration -> Settings -> SMLets Exchange Connector UI. Like the version before it, head first into "DLL" and define the path to the HTML Templates. Then head into the "Cireson" tab and define the settings similar to the above (v1).
