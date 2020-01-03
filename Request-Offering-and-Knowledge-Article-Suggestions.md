@@ -1,0 +1,27 @@
+# This walkthrough is currently in development
+
+In order to use this feature, the following conditions must be met:
+* You are using the Cireson Portal
+* You are licensed/paying for the Cireson Portal (APIs will not work without a valid license)
+* You are using the Cireson HTML Knowledge Base
+
+
+**General**  
+Once the SMLets Exchange Connector has been configured to process email, additional configuration will enable you to leverage your Cireson investments by suggesting relevant Request Offerings and/or Knowledge Articles on the portal. Depending on which version of the connector you are using (v1 or v2), configuration will be ever so slightly different.
+
+
+**Version 1**  
+In the pure PowerShell based connector (v1), configuration takes places across the following variables.
+```powershell
+$searchCiresonHTMLKB = $false
+$numberOfWordsToMatchFromEmailToRO = 1
+$numberOfWordsToMatchFromEmailToKA = 1
+$searchAvailableCiresonPortalOfferings = $false
+$enableSetFirstResponseDateOnSuggestions = $false
+$ciresonPortalServer = "https://portalserver.domain.tld/"
+$ciresonPortalWindowsAuth = $true
+$ciresonPortalUsername = ""
+$ciresonPortalPassword = ""
+...
+$htmlSuggestionTemplatePath = "c:\smletsexchangeconnector\htmlEmailTemplates\"
+```
