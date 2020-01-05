@@ -3,7 +3,6 @@
 In order to use this feature, the following conditions must be met:
 * You are using the Cireson Portal
 * You are licensed/paying for the Cireson Portal (APIs will not work without a valid license)
-* You are using the Cireson HTML Knowledge Base
 
 
 **General**  
