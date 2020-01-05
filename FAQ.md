@@ -1,73 +1,48 @@
-## **Requirements**
-In order to use this feature, the following conditions must be met:
-* You are using the Cireson Portal
-* You are licensed/paying for the Cireson Portal (APIs will not work without a valid license)
-* To suggest Knowledge Articles, you must be using the Cireson HTML Knowledge Base
 
+## What is your affiliation with Microsoft, Cireson, and/or other 3rd parties?
+Customer of said products/vocal supporter of Service Manager and the larger System Center suite.
 
-## **General**  
-Once the SMLets Exchange Connector has been configured to process email, additional configuration will enable you to leverage your Cireson investments by suggesting relevant Request Offerings and/or Knowledge Articles to the Affected User (From) on the portal when New Work Items are created. Depending on which version of the connector you are using (v1 or v2), configuration will be ever so slightly different.
+## Is this script/runbook supported by Microsoft, Cireson, and/or other 3rd parties?
+No (certainly not directly). This script is comprised of the Microsoft Active Directory module, Exchange Web Services API, Cireson Web API, core PowerShell cmd-lets, Mimekit, and SMLets. The SMlets module and MimeKit assembly are open source, community driven projects with no official support from anyone other than the community itself.
 
-Additionally, suggesting Request Offerings to users honors your environment's RBAC. That is to say, a user will only ever be suggested Request Offerings they themselves could access through the portal.
+## I'm testing out creating new work items from emails. When work items get created, they don't have attachments despite the email having them. And/or the email itself gets attached but not its attachments.
+By default the connector will not add attachments less than or equal to 25kb. This can be changed near the top of the configuration.
 
+## I've turned on suggesting request offerings via the Cireson Portal to our end users and the connector seems to take longer to execute/process. Is there any way to speed this up?
+Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the ServiceManagement database that returns request offerings does so with the base64 image data. This adds some weight to the call so it's recommend to modify this stored procedure as described here - https://community.cireson.com/discussion/3468/light-weight-version-of-api-getservicecatalog#latest. This modification is supported by Cireson, would have to be applied after every portal upgrade, and does nothing more than remove the base64 image data from being returned through the API call.
 
-**Version 1.x**  
-In the pure PowerShell based connector (v1), configuration takes places across the following variables.
-```powershell
-$searchCiresonHTMLKB = $false
-$numberOfWordsToMatchFromEmailToRO = 1
-$numberOfWordsToMatchFromEmailToKA = 1
-$searchAvailableCiresonPortalOfferings = $false
-$enableSetFirstResponseDateOnSuggestions = $false
-$ciresonPortalServer = "https://portalserver.domain.tld/"
-$ciresonPortalWindowsAuth = $true
-$ciresonPortalUsername = ""
-$ciresonPortalPassword = ""
-...
-$htmlSuggestionTemplatePath = "c:\smletsexchangeconnector\htmlEmailTemplates\"
-```
+## Where could I find out some more information about this thing?
+Presentation at the November 2017 CSMUG Meeting here on YouTube
+System Center Noise blog March 2018 interview here
+Cireson blog post Cireson Support Deploys Open Source SMLets Based Exchange Connector
 
-**Version 2.x**  
-In the Settings MP (v2), configuration takes place in the Administration -> Settings -> SMLets Exchange Connector UI. Like the version before it, head first into "DLL" and define the path to the HTML Templates. Then head into the "Cireson" tab and define the settings similar to the above (v1).
+## How often are updates published?
+About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
 
-## **Customizing the Templates**  
-When you download the SMLets Exchange Connector, a directory exists called "HTMLEmailTemplates". This contains the 3 HTML files you can edit to match any branding you may have performed for the rest of SCSM. They are:
- - suggestKA.html - _Template used only when Suggest KA has been enabled_
- - suggestRO.html - _Template used only when Suggest RO has been enabled_
- - suggestKARO.html - _Template used when both Suggest KA and RO have been enabled_
+## What's an easy way to upgrade OR see what's changed between my connector and the one I just downloaded?
+Check out the SMLets Exchange Connector blogpost here on the topic.
 
-These three templates all make use of tokens as seen inside of their respective files. These tokens are replaced with URLs to Request Offerings and/or Knowledge Articles when matches are made. For the sake of consistency, the tokens always mean the same thing regardless of template.
+## This Azure Cognitive Services functionality sounds fancy. How can I get an idea of how it would have performed?
+We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out here.
 
-- {0} = Knowledge Articles
-- {1} = Request Offerings
-- {2} = Resolve/Cancelled Keyword
+## What's the difference between Azure Cognitive Services (ACS) and Azure Machine Learning (AML) features?
+- ACS (minutes to deploy, but no way to improve quality) 
+     - Predict IR/SR based on Sentiment (happy/angry) from the Message
+     - Identify keywords to make Suggested KA/RO more relevant
+     - Predict Priority/Urgency/Impact based on Sentiment from message
+- AML (hour or so to deploy, ongoing maintenance time to retrain/evaluate data, and is only as good as your own processes) 
+     - Predict IR/SR based on how the message was phrased based on historical data (SCSM DW)
+     - Predict Classification based on how the message was phrased based on historical data (SCSM DW)
+     - Predict Support Group based on how the message was phrased based on historical data (SCSM DW)
+- AML + ACS 
+    - AML predicts its 3 data points and can leverage ACS Sentiment to update Priority/Urgency/Impact as well as improve RO/KA Suggestsions
 
-Take the following example as seen in the suggestKARO.html file
+**What's great about ACS** is you don't need to understand anything about how the underlying technology works. Plug your key in and go. This however introduces a potential issue - you have no means whatsoever to improve it's scores and predictions. So if a wrong prediction is made, you have no way to correct it for next time.
 
-```HTML
-body>
-    <table width="100%" border="0">
-      <tr>
-        <th scope="row">We found some knowledge articles and requests that may be of assistance to you: <br /><br/>
-        {0}<br /><br/>
-        {1}</th>
-      </tr>
-      <tr>
-        <th scope="row">If any of the above helped you out, you can {2} your original request.</th>
-      </tr>
-    </table>
-</body>
-```
+**What's great about AML** is that it's completely tailored around you and your data. But this comes at a cost as well - it is only as good as your data. If you feed it bad data, it will predict equally bad data. So if Work Items are misclassified or are Incidents when they should be Service Requests you'll have poor prediction accuracy. As such, this requires an upfront investment of time beyond just its initial deployment.
+- Not only do you need to ensure your own internal processes are being followed such as Work Items being classified, routed, and chosen correctly but you'll also need to keep retraining AML to keep your scores high/improve as your own internal processes change
+- You'll need to keep evaluating where to set the confidence scores so you ensure you're actually generating time savings
+When it comes to AML there is another school of thought that fogoes some of the initial upfront time investment of training and picking the right percent to set your predictions at and it's this. Set the scores very low so it always writes a value and then use this as an internal training opportunity to improve data quality. Going this route means you won't see savings for as long as you conduct this exercise, but does mean you'll have higher quality data. Which would result in higher quality predictions in the long run.
 
-When the email goes out, these tokens are replaced with URLs. In the case of the Resolved/Cancelled keyword, it's replaced with a mailto: link back to the primary SCSM inbox.
-
-Templates can be customized with any amount of HTML you desire and are preserved throughout upgrades of the connector - just don't overwrite them when you upgrade!
-
-## **Performance Consideration: Suggest Request Offering**  
-As of v8.x of the portal - the Stored Procedure in the ServiceManagement database that returns Request Offerings does so _with_ the the icon (base64 image data) chosen for the Request Offering. This adds some weight to the call so it's recommend to modify this stored procedure as described here - https://community.cireson.com/discussion/3468/light-weight-version-of-api-getservicecatalog#latest. This modification is supported by Cireson, would have to be applied after every portal upgrade, and does nothing more than remove the base64 image data from being returned through the API call.
-
-To help frame the decision making process around whether or not to modify. Consider the following environment variables -
-- The total size of your Service Catalog
-- The amount of Request Offerings being suggested for a single email
-- The average amount of emails to process in a single loop of the connector
-- The average file size of the icons chosen for Request Offerings
+## I have an idea and/or code I'd like to contribute. Can I?
+Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the SMLets Exchange Connector blog
