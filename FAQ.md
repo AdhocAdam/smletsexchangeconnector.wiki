@@ -20,10 +20,10 @@ Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the Ser
 About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
 
 ## What's an easy way to upgrade OR see what's changed between my connector and the one I just downloaded?
-Check out the SMLets Exchange Connector blogpost here on the topic.
+Check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github.io/smletsexchangeconnector/upgrading-the-connector/) on the topic.
 
 ## This Azure Cognitive Services functionality sounds fancy. How can I get an idea of how it would have performed?
-We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out here.
+We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out [here](https://adhocadam.github.io/smletsexchangeconnector/What-Suggested-Knowledge-Articles-Request-Offerings-WOULD-have-been-sent/).
 
 ## What's the difference between Azure Cognitive Services (ACS) and Azure Machine Learning (AML) features?
 - ACS (minutes to deploy, but no way to improve quality) 
@@ -45,4 +45,4 @@ We can do you one better. Not only is there a way to see what ACS would have sug
 When it comes to AML there is another school of thought that fogoes some of the initial upfront time investment of training and picking the right percent to set your predictions at and it's this. Set the scores very low so it always writes a value and then use this as an internal training opportunity to improve data quality. Going this route means you won't see savings for as long as you conduct this exercise, but does mean you'll have higher quality data. Which would result in higher quality predictions in the long run.
 
 ## I have an idea and/or code I'd like to contribute. Can I?
-Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the SMLets Exchange Connector blog
+Absolutely. You can raise an Issue on the GitHub repo which will be reviewed (bug, feature request, etc.) or you can Fork the repository into your own account. Then you can edit the connector as you so choose followed by submitting a Pull Request back to the repo here. This allows the merge of sorts to get involved with development. If you need further instruction check out the [SMLets Exchange Connector blog](https://adhocadam.github.io/smletsexchangeconnector/I-want-to-contribute-but-I-have-no-idea-how-to-use-GitHub/)
