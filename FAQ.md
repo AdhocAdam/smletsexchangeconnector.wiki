@@ -12,9 +12,9 @@ By default the connector will not add attachments less than or equal to 25kb. Th
 Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the ServiceManagement database that returns request offerings does so with the base64 image data. This adds some weight to the call so it's recommend to modify this stored procedure as described here - https://community.cireson.com/discussion/3468/light-weight-version-of-api-getservicecatalog#latest. This modification is supported by Cireson, would have to be applied after every portal upgrade, and does nothing more than remove the base64 image data from being returned through the API call.
 
 ## Where could I find out some more information about this thing?
-Presentation at the November 2017 CSMUG Meeting here on YouTube
-System Center Noise blog March 2018 interview here
-Cireson blog post Cireson Support Deploys Open Source SMLets Based Exchange Connector
+- Presentation at the November 2017 CSMUG Meeting [here](https://youtu.be/zy-1MX71Pjs?t=1h1m58s) on YouTube
+- System Center Noise blog March 2018 interview [here](https://systemcenternoise.wordpress.com/2018/03/16/custom-open-source-exchange-connector-for-scsm/)
+- Cireson blog post [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 ## How often are updates published?
 About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
