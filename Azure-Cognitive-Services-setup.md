@@ -15,7 +15,7 @@ To enable the connector leverage Azure Cognitive Services, you'll need a Text An
 
 With your new Azure Cognitive Service setup, you can use the following PowerShell to prove connectivity and that you have the right variables in order. These two functions are the identical ones used in the connector and can be invoked as seen at the bottom.
 
-```
+```powershell
 #azure settings
 #azureRegion = based on where Cognitive Services app is deployed as seen in its respective settings pane, i.e. ukwest, eastus2, westus, northcentralus
 #apiKey = Text Analytics API key as seen in the Azure Portal for the deployed cognitive service
