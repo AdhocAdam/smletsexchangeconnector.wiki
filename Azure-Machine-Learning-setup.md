@@ -24,7 +24,7 @@ Next we'll need to provide some information about the Machine Learning Studio we
 
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
 
-4. With our AML Studio up and running, next let's copy the Experiments over to your own Azure subscription/ML workspace. You have one of two ways to do this:  
+4. With our AML Studio up and running, next let's copy the Experiments over to your own Azure subscription/ML workspace. You have one of two ways to do this. **Note: If you are looking to Predict CIs, you'll need to make some small modifications to the experiments seen on Option 2. SQL Queries and the modifications can be found [here](https://github.com/AdhocAdam/smletsexchangeconnector/issues/12):**  
 
     **(Option 1)** This ML solution is entirely the result of the hard work of Microsoft Principal Software Engineering Manager [Shashi Lanka Venkata](https://www.linkedin.com/in/shashidhar-lanka-25164217/) as he's setup the _entire_ basis of what we'll need to get the SMLets Exchange Connector leveraging our ML results. His original projects can be copied from below in the Azure AI Gallery. This provides the most detailed walkthrough and an opportunity to understand how to tune and refine your training models per his original documentation. Once copied, this will require changing the initial data set used from Shashi Lanka Venkata from Azure Blog Storage to the CSV files you upload from your SCSM DW results.
     - Part 1: https://gallery.azure.ai/Experiment/Email-Classification-for-Automated-Support-Ticket-Generation-Step-1-of-2-Train-and-Evaluate-Models-3
