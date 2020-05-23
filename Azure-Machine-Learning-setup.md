@@ -37,6 +37,29 @@ Next we'll need to provide some information about the Machine Learning Studio we
     - Part 1: https://gallery.azure.ai/Experiment/01-SCSM-Email-Work-Item-Classification-Train-and-Evaluate
     - Part 2: https://gallery.azure.ai/Experiment/02-SCSM-Email-Work-Item-Classification-Create-Web-Service-w-Trained-Models
 
+    **(Option 3)** In order to predict the Impacted Configuration Item(s) in addition to the 3 Work Item data points, you'll need to copy the experiments from Option 2 and make small series of modifications.
+    1. SCSM Email Work Item Classification
+    - the "Apply SQL Transformation" step near the top which follows your Ticket dataset needs to change to include the new Affected_Config_Items column. This can be done with the following:
+         ```sql
+         select Affected_Config_Items,Case_CaseType, Queue_Name,Case_Subject, Email_Subject || ' ' || Email_Description as Email_Text from t1;
+         ```
+    - from left to right after the "Feature Hashing" step seen below, the first 3 "Select Columns in Dataset" need to add a new column to exclude which is:
+        _Affected_Config_Items_
+    - a wholly new "branch" if you will (e.g. all of the steps that follow the "Feature Hashing" step) need to be made for Config Items. From left to right, just duplicate the 3rd branch and connect it up. This new branch...
+        - "Select Columns in Dataset" needs to exclude Case_Subject, Case_CaseType, Queue_Name
+        - "Filter Based Feature Selection" should select "Affected_Config_Items" as its column
+        - The two "Split Data" steps should select "Affected_Config_Items" as their column
+        - "Tune Model Hyperparameters" should select "Affected_Config_Items" as its column
+![configpredict01](https://user-images.githubusercontent.com/6636040/82158764-73271180-984f-11ea-8e1b-6170390d7967.png)
+
+2. SCSM Email Work Item (Create Web service w/ trained models)
+    - similiar to the first experiment, need a new Score Model from "Feature Hashing". This connects to a new "Execute R Script"
+    - the new "Execute R Script" needs to be modified on Line 16 to update the column names being used to the following:
+        colnames(data.set) <- c("Affected_Config_Items","Affected_Config_Items_Probability")
+    - daisy chain the new "Execute R Script" into another "Add Columns" to ultimatley distill all 4 branches into the single "Web Service Output"
+![configpredict02](https://user-images.githubusercontent.com/6636040/82158769-77ebc580-984f-11ea-917a-76e63c5bde91.png)
+
+
 5. Train the Models (ML Experiment 1 of 2)
 6. Publish the Web Service (ML Experiment 2 of 2)
 
@@ -78,9 +101,85 @@ As you can see, we really have the same query twice just ever so slightly differ
 - only selecting Work Items for 3 of your 10 Support Groups. Thereby ensuring ML could only ever suggest those 3 Support Groups
 - cherry picking select months of data as they may represent more accurate data than others
 
-You'll also notice this query is only looking against Closed Work Items. My rationale here being a Work Item that is in some active status of sorts may potentially _still_ be going through changes which could adversely affect the ML training. The Support Group that is returned is the GUID of the Support Group, which means the AML suggestion will return a value that can be immediatley set via Set-SCSMObject. But however you choose to run the query, save the results out a CSV called "Tickets.csv". 
+## If you are going to predicting Configuration Items, you'll need a slightly different set of queries to include CIs in the resulting dataset. If you aren't going to be predicting Config Items, just skip past the next two SQL queries.
+**Incidents with Impacted Configuration Items**
+```sql
+SELECT DISTINCT
+    ir.title as 'Email_Subject',
+    ir.Description as 'Email_Description',
+    ic.EnumTypeId as 'Case_Subject',
+    tq.EnumTypeId as 'Queue_Name',
+    'ir' as 'Case_CaseType',
+    STUFF((SELECT DISTINCT ',' + cast(ci2.BaseManagedEntityId as varchar(38))
+            FROM IncidentDim as ir2
+                INNER JOIN EntityDim as e2 on ir2.entitydimkey = e2.entitydimkey
+                INNER JOIN workitemdim as wi2 on e2.entitydimkey = wi2.entitydimkey
+                INNER JOIN workitemaboutconfigitemfactvw as wiaci2 on wi2.workitemdimkey = wiaci2.workitemdimkey
+                INNER JOIN configitemdim as ci2 on wiaci2.workitemaboutconfigitem_configitemdimkey = ci2.configitemdimkey
+            WHERE ir2.Id = ir.Id
+            FOR XML PATH('')), 1, 1, '') as [Affected_Config_Items]
+FROM IncidentDim as ir
+    INNER JOIN IncidentTierQueuesvw as tq on ir.TierQueue_IncidentTierQueuesId = tq.IncidentTierQueuesId
+    INNER JOIN IncidentClassification as ic on ir.Classification_IncidentClassificationId = ic.IncidentClassificationId
+    INNER JOIN EntityDim as e on ir.entitydimkey = e.entitydimkey
+    INNER JOIN workitemdim as wi on e.entitydimkey = wi.entitydimkey
+    INNER JOIN workitemaboutconfigitemfactvw as wiaci on wi.workitemdimkey = wiaci.workitemdimkey
+    INNER JOIN configitemdim as ci on wiaci.workitemaboutconfigitem_configitemdimkey = ci.configitemdimkey
+WHERE ir.createddate > '1-1-2020'
+    and wiaci.DeletedDate is null
+    and ir.Source like '%email%'
+    and ir.Title is not null
+    and ir.Description is not null
+    and ir.Status like '%Closed%'
 
-Next let's run a trimmed down version of the same query to get just the Email data:
+group by ir.Id,
+    ir.title,
+    ir.Description,
+    ic.EnumTypeId,
+    tq.EnumTypeId
+```
+and then
+
+**Service Requests with Impacted Configuration Items**
+```sql
+SELECT DISTINCT
+    sr.title as 'Email_Subject',
+    sr.Description as 'Email_Description',
+    sa.EnumTypeId as 'Case_Subject',
+    sg.EnumTypeId as 'Queue_Name',
+    'sr' as 'Case_CaseType',
+    STUFF((SELECT DISTINCT ',' + cast(ci2.BaseManagedEntityId as varchar(38))
+            FROM servicerequestdim as sr2
+                INNER JOIN EntityDim as e2 on sr2.entitydimkey = e2.entitydimkey
+                INNER JOIN workitemdim as wi2 on e2.entitydimkey = wi2.entitydimkey
+                INNER JOIN workitemaboutconfigitemfactvw as wiaci2 on wi2.workitemdimkey = wiaci2.workitemdimkey
+                INNER JOIN configitemdim as ci2 on wiaci2.workitemaboutconfigitem_configitemdimkey = ci2.configitemdimkey
+            WHERE sr2.Id = sr.Id
+            FOR XML PATH('')), 1, 1, '') as [Affected_Config_Items]
+FROM servicerequestdim as sr
+    INNER JOIN ServiceRequestSupportGroup as sg on sr.SupportGroup_ServiceRequestSupportGroupId = sg.ServiceRequestSupportGroupId
+    INNER JOIN ServiceRequestArea as sa on sr.Area_ServiceRequestAreaId = sa.ServiceRequestAreaId
+    INNER JOIN EntityDim as e on sr.entitydimkey = e.entitydimkey
+    INNER JOIN workitemdim as wi on e.entitydimkey = wi.entitydimkey
+    INNER JOIN workitemaboutconfigitemfactvw as wiaci on wi.workitemdimkey = wiaci.workitemdimkey
+    INNER JOIN configitemdim as ci on wiaci.workitemaboutconfigitem_configitemdimkey = ci.configitemdimkey
+WHERE sr.createddate > '1-1-2020'
+    and wiaci.DeletedDate is null
+    and sr.Source like '%email%'
+    and sr.Title is not null
+    and sr.Description is not null
+    and sr.Status like '%Closed%'
+
+group by sr.Id,
+    sr.title,
+    sr.Description,
+    sa.EnumTypeId,
+    sg.EnumTypeId
+```
+
+You'll also notice this query is only looking against Closed Work Items. The rationale here being a Work Item that is in some active status of sorts may potentially _still_ be going through changes which could adversely affect the ML training. The Support Group that is returned is the GUID of the Support Group, which means the AML suggestion will return a value that can be immediatley set via Set-SCSMObject. But however you choose to run the queries, save the results out a CSV called "Tickets.csv".
+
+Next, you can either run another query to return just Email data OR you can take the results of the above and simply remove all columns that aren't Email_Subject and Email_Description. :
 
 ```sql
 SELECT ir.Title as 'Email_Subject',
@@ -100,7 +199,18 @@ WHERE sr.Source like '%email%'
 AND sr.createddate > '1-1-2019'
 ```
 
-This should only be showing us the Work Item Title and Description, which is to say the Email Subject and Body since these Work Items were created from Email as per their Source. Let's save these results out as "Emails.csv".
+This should only be showing us the Work Item Title and Description, which is to say the Email Subject and Body since these Work Items were created from Email as per their Source. Let's save these results out as "Emails.csv". So at this point we should have two CSV
+1. Ticket.csv = Which contains 5 or 6 columns
+- Email_Subject
+- Email_Description
+- Case_Subject
+- Queue_Name
+- Case_CaseType
+- Affected_Config_Items (you'll only have this column if you are going to predict Config Items)
+
+2. Emails.csv = Which only contains 2 columns. This should be the identical columns contained in Email.csv
+- Email_Subject
+- Email_Description
 
 The one thing you should not do (however tempting it might be) is to change the aliases used for the columns. The ML experiments are using hardcoded column names, so if you change something here in the queries when you attempt to train the model it will fail unless you perform additional modifications within the Experiments. It's doable, but could lead to some initial deployment frustration.		
 		
@@ -193,6 +303,8 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemClassificationConfidence -Value (($probabilityResults[3] -as [decimal]) * 100)
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroup -Value $probabilityResults[4]
     $probabilityMatrix | Add-Member -MemberType NoteProperty -Name WorkItemSupportGroupConfidence -Value (($probabilityResults[5] -as [decimal]) * 100)
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name AffectedConfigItem -Value $probabilityResults[6]
+    $probabilityMatrix | Add-Member -MemberType NoteProperty -Name AffectedConfigItemConfidence -Value (($probabilityResults[7] -as [decimal]) * 100)
 
     #return the percent score
     return ($probabilityMatrix)
@@ -201,7 +313,7 @@ function Get-AMLWorkItemProbability ($EmailSubject, $EmailBody)
 Get-AMLWorkItemProbability -EmailSubject "account" -EmailBody "i think something is locking my account out. can you see if everything is ok?"
 ```
 
-Using the above PowerShell function with the included sample dataset, a custom PowerShell object should be returned that looks similar to the following:
+Using the above PowerShell function with the included sample dataset, a custom PowerShell object should be returned that looks similar to the following. Keep in mind, that the Affected Config Item values will be empty if you aren't training AML to predict Impacted Configuration Items.
 
 ```powershell
 WorkItemType                     : ir
@@ -210,4 +322,6 @@ WorkItemClassification           : 4
 WorkItemClassificationConfidence : 98.301595449447600
 WorkItemSupportGroup             : Level2
 WorkItemSupportGroupConfidence   : 95.186740159988400
+AffectedConfigItem               : 684e010f-6643-4476-8339-07010da49740
+AffectedConfigItemConfidence     : 30.595784434634903
 ```
