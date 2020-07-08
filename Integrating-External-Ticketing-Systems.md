@@ -37,7 +37,7 @@ switch -Regex ($subject)
     "\[$maRegex[0-9]+\]" {write-host "this was an review activity" $matches[0]}
     "\[$raRegex[0-9]+\]"  {write-host "this was a manual activity" $matches[0]}
     #merge replies test = subject is a Reply but does not contain any of the Work Item prefixes
-    "([R][E][:])(?!.*\[(($irRegex)|($srRegex)|($prRegex)|($crRegex)|($maRegex)|($raRegex))[0-9]+\])(.+)" {}
+    "([R][E][:])(?!.*\[(($irRegex)|($srRegex)|($prRegex)|($crRegex)|($maRegex)|($raRegex))[0-9]+\])(.+)" {$matches[0]}
     #Some external ticketing system
     "\[[C][A][S][E][#][0-9]+\]" {write-host "this was a 3rd party ticket ticket" $matches[0]}
 
