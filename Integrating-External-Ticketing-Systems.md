@@ -18,16 +18,26 @@ But if you're looking to do some sanity checking before pushing to production, y
 ```powershell
 $subject = "this is about [CASE#0738454]"
 
+#define work item prefix regexes
+$irRegex = "[I][R]"
+$srRegex = "[S][R]"
+$prRegex = "[P][R]"
+$crRegex = "[C][R]"
+$maRegex = "[M][A]"
+$raRegex = "[R][A]"
+
 #the core switch within SMEXCO
 switch -Regex ($subject)
 {
     #SCSM core classes
-    "\[[I][R][0-9]+\]" {write-host "this was an incident" $matches[0]}
-    "\[[S][R][0-9]+\]" {write-host "this was an service request" $matches[0]}
-    "\[[P][R][0-9]+\]" {write-host "this was an problem" $matches[0]}
-    "\[[C][R][0-9]+\]" {write-host "this was an change request" $matches[0]}
-    "\[[R][A][0-9]+\]" {write-host "this was an review activity" $matches[0]}
-    "\[[M][A][0-9]+\]"  {write-host "this was a manual activity" $matches[0]}
+    "\[$irRegex[0-9]+\]" {write-host "this was an incident" $matches[0]}
+    "\[$srRegex[0-9]+\]" {write-host "this was an service request" $matches[0]}
+    "\[$prRegex[0-9]+\]" {write-host "this was an problem" $matches[0]}
+    "\[$crRegex[0-9]+\]" {write-host "this was an change request" $matches[0]}
+    "\[$maRegex[0-9]+\]" {write-host "this was an review activity" $matches[0]}
+    "\[$raRegex[0-9]+\]"  {write-host "this was a manual activity" $matches[0]}
+    #merge replies test
+    "([R][E][:])(?!.*\[(($irRegex)|($srRegex)|($prRegex)|($crRegex)|($maRegex)|($raRegex))[0-9]+\])(.+)" {}
     #Some external ticketing system
     "\[[C][A][S][E][#][0-9]+\]" {write-host "this was a 3rd party ticket ticket" $matches[0]}
 
