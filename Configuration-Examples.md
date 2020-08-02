@@ -8,7 +8,7 @@ Regardless of the deployment strategy you choose, please ensure that:
 
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
 
-The following example builds on the following example:
+The following example assumes the following:
 * This will be running directly on the SCSM Workflow Server as such the $scsmMGMTServer variable is set to "localhost"
 * SCSM 2012 R2 installed on Windows 2012 R2
 * Windows Authentication has been chosen for how the workflow account with authenticate to Exchange
