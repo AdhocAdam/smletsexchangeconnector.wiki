@@ -37,3 +37,25 @@ See [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https:
 
 # **Scenario 3: Exchange Online/Office 365 with OAuth**
 _documentation in progress_
+1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
+![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
+
+2. Configure the Azure AD Application
+- Set the Redirect URI to "Public client/native (mobile & desktop).
+- Set the value to "urn:ietf:wg:oauth:2.0.oob"
+- Click "Register"
+
+![newApp02](https://user-images.githubusercontent.com/6636040/90256497-765c7a00-de0b-11ea-9712-d438795efb34.png)
+
+3. Take note of the Application (Client) ID and Directory (Tenant) ID
+![03](https://user-images.githubusercontent.com/6636040/75416805-faba4f80-58f4-11ea-8418-bc111bba8c3a.PNG)
+
+4. (optional) Set the logo to distinguish your application within your tenant. This makes it easy to distinguish the app if you registered other applications within your Azure tenant. You can use the following 215x215 png.
+![Capture](https://user-images.githubusercontent.com/6636040/76481379-513c8900-63df-11ea-9e57-33babeb841f0.PNG)
+![215x215](https://user-images.githubusercontent.com/6636040/76481531-bd1ef180-63df-11ea-979e-68d28c48f021.png)
+
+5. Choose the APIs the app can leverage.
+- Scroll to the bottom of available APIs.
+- Choose Exchange, then choose "Delegated Permissions", finally search for "EWS.AccessAsUser.All" and finally "Add permissions"
+
+![Untitled-1](https://user-images.githubusercontent.com/6636040/75416872-2a695780-58f5-11ea-89d4-aac0e42f263d.png)
