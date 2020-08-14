@@ -63,7 +63,7 @@ _documentation in progress_
 6. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 choices:
 - Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
     - By choosing this approach, you are enabling EWS access for all users in your organization
-- Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_. In doing so, EWS access is thus enabled _only_ for Service Manager.
+- Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_. In doing so, EWS access is thus enabled _only_ for Service Manager/the account that gives consent. If the account ever changes in the future, you would have to re-consent.
 ```powershell
 #this is the application/client id for the registered Azure Application
 $clientId = ""
