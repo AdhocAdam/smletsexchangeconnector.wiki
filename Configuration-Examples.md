@@ -59,3 +59,26 @@ _documentation in progress_
 - Choose Exchange, then choose "Delegated Permissions", finally search for "EWS.AccessAsUser.All" and finally "Add permissions"
 
 ![Untitled-1](https://user-images.githubusercontent.com/6636040/75416872-2a695780-58f5-11ea-89d4-aac0e42f263d.png)
+
+6. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 choices:
+- Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
+    - By choosing this approach, you are enabling EWS access for all users in your organization
+- Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_. In doing so, EWS access is thus enabled _only_ for Service Manager.
+```powershell
+#this is the application/client id for the registered Azure Application
+$clientId = ""
+#this is your full Azure Tenant Name. For example, mydomain.onmicrosoft.com.
+#Unsure? Get it from the Overview blade in the Azure portal https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview
+$tenant = ""
+$resource = "https://graph.microsoft.com/";
+
+#build and make the request. Show the auth Code in the shell to enter on Microsoft's site.
+$requestBody = @{
+    client_id = $clientId
+    resource = $resource
+}
+$response = Invoke-RestMethod -Method "POST" -Uri "https://login.microsoftonline.com/$tenant/oauth2/devicecode" -Body $requestBody
+Write-Output $response.message
+```
+
+If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears.
