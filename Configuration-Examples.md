@@ -50,7 +50,7 @@ _documentation in progress_
 3. Take note of the Application (Client) ID and Directory (Tenant) ID
 ![03](https://user-images.githubusercontent.com/6636040/75416805-faba4f80-58f4-11ea-8418-bc111bba8c3a.PNG)
 
-4. (optional) Set the logo to distinguish your application within your tenant. This makes it easy to distinguish the app if you registered other applications within your Azure tenant. You can use the following 215x215 png.
+4. (optional) Set the Logo and Home page URL to distinguish your application within your tenant. This makes it easy to distinguish the app if you registered other applications within your Azure tenant. You can use the following 215x215 png for the logo and https://github.com/AdhocAdam/smletsexchangeconnector as the URL
 ![Capture](https://user-images.githubusercontent.com/6636040/76481379-513c8900-63df-11ea-9e57-33babeb841f0.PNG)
 ![215x215](https://user-images.githubusercontent.com/6636040/76481531-bd1ef180-63df-11ea-979e-68d28c48f021.png)
 
