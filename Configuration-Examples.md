@@ -66,10 +66,9 @@ _documentation in progress_
 - Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_.
     - By choosing this approach, EWS access is thus enabled _only_ for Service Manager/the account that gives consent. If the account ever changes in the future, you would have to re-consent.
 ```powershell
-#this is the application/client id for the registered Azure Application
+#this is the Azure application/client id for the registered Azure Application
 $clientId = ""
-#this is your full Azure Tenant Name. For example, mydomain.onmicrosoft.com.
-#Unsure? Get it from the Overview blade in the Azure portal https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview
+#this is your Azure tenant id
 $tenant = ""
 $resource = "https://graph.microsoft.com/";
 
