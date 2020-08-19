@@ -83,6 +83,6 @@ Write-Output $response.message
 
 If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears.
 
-Finally, going the Microsoft Graph/OAuth route requires the credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
-- Task Scheduler:
-- SMA/Azure Automation: The credentials should be stored as Assets. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables directly within the PowerShell. An example of this can be seen per [Cireson's blog post on how to configure the connector in Azure Automation.](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
+Finally, going the Microsoft Graph/OAuth route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
+- **Task Scheduler**:
+- **SMA/Azure Automation**: The credentials should be stored as Assets. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables directly within the PowerShell. An example of this can be seen per [Cireson's blog post on how to configure the connector in Azure Automation.](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
