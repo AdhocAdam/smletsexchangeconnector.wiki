@@ -91,6 +91,6 @@ Here you'll need to:
 - Paste in your Azure Application/Client ID
 - Set the Autodiscover URL to https://outlook.office365.com/EWS/Exchange.asmx
 
-Finally, going the Microsoft Graph/OAuth route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
+Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
 - **Task Scheduler**:
 - **SMA/Azure Automation**: The credentials should be stored as Assets. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables directly within the PowerShell. An example of this can be seen per [Cireson's blog post on how to configure the connector in Azure Automation.](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
