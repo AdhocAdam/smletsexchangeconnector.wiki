@@ -2,9 +2,15 @@ There a few ways you can configure this script to replace the stock Exchange Con
 
 Regardless of the deployment strategy you choose, please ensure that:
 - When choosing your default Incident, Service Request, Change Request, or Problem Request templates - **do not** use any Templates that come out of box with SCSM. Instead make sure you use or create your own custom Templates (e.g. Library -> Create Template). If you previously created your own custom Templates for use with the original Exchange Connector those are acceptable to use here.
-- The Active Directory PowerShell module is deployed alongside the connector as it is leveraged for Review Activities. This is available through the Remote System Administration Toolkit (RSAT) on any Windows Server. You can use the following PowerShell commands to check current status and then deploy if it isn't currently there:
-    - Get-WindowsFeature RSAT-AD-PowerShell
-    - Install-WindowsFeature RSAT-AD-PowerShell
+- The Active Directory PowerShell module is deployed alongside the connector as it is leveraged for Review Activities. This is available through the Remote System Administration Toolkit (RSAT) on any Windows Server.
+    - Check if AD module is currently installed
+        ```powershell
+            Get-WindowsFeature RSAT-AD-PowerShell
+        ```
+    - Install the AD Module if isn't installed
+        ```powershell
+            Install-WindowsFeature RSAT-AD-PowerShell
+        ```        
 
 ## **Scenario 1: Task Scheduler**
 
