@@ -44,7 +44,7 @@ Finally, we need to call the script. Our Action will be to start a program with 
 See [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 # **Scenario 3: Exchange Online/Office 365 with OAuth**
-_documentation in progress_
+_need to finish writing Task Scheduler documentation for this approach_
 1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
 ![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
 
