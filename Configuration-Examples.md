@@ -77,7 +77,7 @@ _documentation in progress_
 #this is the Azure application/client id for the registered Azure Application
 $clientId = ""
 #this is your Azure tenant id
-$tenant = ""
+$tenantId = ""
 $resource = "https://graph.microsoft.com/";
 
 #build and make the request. Show the auth Code in the shell to enter on Microsoft's site.
@@ -85,7 +85,7 @@ $requestBody = @{
     client_id = $clientId
     resource = $resource
 }
-$response = Invoke-RestMethod -Method "POST" -Uri "https://login.microsoftonline.com/$tenant/oauth2/devicecode" -Body $requestBody
+$response = Invoke-RestMethod -Method "POST" -Uri "https://login.microsoftonline.com/$tenantId/oauth2/devicecode" -Body $requestBody
 Write-Output $response.message
 ```
 
