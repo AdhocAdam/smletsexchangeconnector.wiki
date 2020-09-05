@@ -81,7 +81,11 @@ $response = Invoke-RestMethod -Method "POST" -Uri "https://login.microsoftonline
 Write-Output $response.message
 ```
 
-If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears.
+If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears. Once you've consented, head into the Settings within the SCSM Console and into the SMLets Exchange Connector Settings.
+
+![exchangeonlineconfig](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev-2.x-OAuthSupport/ConfigurationScreenshots/ExchangeOnline/exchangeOnline.PNG)
+
+Here you'll need to first enable Exchange Online, then paste in your Azure Tenant and Application/Client ID from earlier.
 
 Finally, going the Microsoft Graph/OAuth route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
 - **Task Scheduler**:
