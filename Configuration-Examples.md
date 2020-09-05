@@ -101,7 +101,7 @@ Here you'll need to:
 
 Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
 - **Task Scheduler**:
-- **SMA/Azure Automation**: The credentials should be stored as Assets and accessed via a Get-AutomationPSCredential cmdlet. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables directly within the PowerShell as seen here. Where 'Support-O365Mailbox' is the name of your Asset:  
+- **SMA/Azure Automation**: The credentials should be stored as Assets and accessed via a Get-AutomationPSCredential cmdlet. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables ($username and $password) directly within the PowerShell as seen here. Where 'Support-O365Mailbox' is the name of your Asset:  
 ![get-automationpscredentialexample](https://22cr523khewwd4m82vloko13-wpengine.netdna-ssl.com/wp-content/uploads/2018/12/Step-6-7-1024x161.png).
 
 This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
