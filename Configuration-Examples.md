@@ -83,7 +83,7 @@ Write-Output $response.message
 
 If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears. Once you've consented, head into the General page on SMLets Exchange Connector Settings in the SCSM console.
 
-![exchangeonlineconfig](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev-2.x-OAuthSupport/ConfigurationScreenshots/ExchangeOnline/exchangeOnline.PNG)
+![exchangeonlineconfig](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev-2.x-OAuthSupport/ConfigurationScreenshots/ExchangeOnline/exchangeOnline.png)
 
 Here you'll need to:
 - Enable Exchange Online
