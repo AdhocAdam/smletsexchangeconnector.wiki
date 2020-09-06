@@ -49,6 +49,8 @@ _need to finish writing Task Scheduler documentation for this approach_
 ![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
 
 2. Configure the Azure AD Application
+- Give the application a name (e.g. smexco, smlets exchange connector, etc.)
+- Choose "Accounts in this organizational directory only)"
 - Set the Redirect URI to "Public client/native (mobile & desktop).
 - Set the value to "urn:ietf:wg:oauth:2.0.oob"
 - Click "Register"
