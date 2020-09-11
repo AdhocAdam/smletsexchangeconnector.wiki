@@ -90,6 +90,7 @@ _need to finish writing Task Scheduler documentation for this approach_
     $response = Invoke-RestMethod -Method "POST" -Uri "https://login.microsoftonline.com/$tenantId/oauth2/devicecode" -Body $requestBody
     Write-Output $response.message
     ```
+**NOTE:** _In either case from a security perspective - in order to read the mailbox of an account, you must know the username, password, unique Azure Tenant ID, and unique Azure Client/Application ID._
 
 If you go with the second option in that only your Service Manager account has consented to the application. You can as the workflow account, head over to https://account.activedirectory.windowsazure.com/r#/applications. Here you should see the configured application in the list of its applications. It's possible that it may take a few minutes before it appears. Once you've consented via either option above, head into the General page on SMLets Exchange Connector Settings in the SCSM console.
 
