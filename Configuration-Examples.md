@@ -44,7 +44,6 @@ Finally, we need to call the script. Our Action will be to start a program with 
 See [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 # **Scenario 3: Exchange Online/Office 365 with OAuth**
-_need to finish writing Task Scheduler documentation for this approach_
 1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
 ![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
 
@@ -103,7 +102,23 @@ Here you'll need to:
 - Set the Autodiscover URL to https://outlook.office365.com/EWS/Exchange.asmx
 
 Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
-- **Task Scheduler**:
+- **Task Scheduler**: Using the Microsoft Secrets Management module, you can store and retrieve secrets from the local credential vault. 
+```powershell
+#As an administrator on the server running the connector, run the following commands to update PowerShellGet and deploy the Microsoft Secrets Management module
+Install-Module -Name "PowerShellGet" -Force
+Update-Module -Name "PowerShellGet"
+Install-Module -Name Microsoft.PowerShell.SecretsManagement -AllowPrerelease
+```
+Once you've done this, start PowerShell as the account running the Task. Then register the secret/password for the account with the following command
+```powershell
+Set-Secret -Name "SMExcoSecret"
+```
+Once registered, update the $username and $password variables in the connector. This is similar to the screenshot below for SMA/Azure Automation.
+```powershell
+$username = "usernameGoesHere"
+$password = Get-Secret -Name "SMExcoSecret" -AsPlainText
+```
+
 - **SMA/Azure Automation**: The credentials should be stored as Assets and accessed via a Get-AutomationPSCredential cmdlet. When the script runs it will reference the globally stored credentials. This approach requires you to edit two variables ($username and $password) directly within the PowerShell as seen here. Where 'Support-O365Mailbox' is the name of your Asset:  
 ![get-automationpscredentialexample](https://22cr523khewwd4m82vloko13-wpengine.netdna-ssl.com/wp-content/uploads/2018/12/Step-6-7-1024x161.png)
 
