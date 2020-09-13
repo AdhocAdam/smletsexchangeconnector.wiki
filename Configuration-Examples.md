@@ -27,15 +27,15 @@ The following example assumes the following:
 
 
 Give the task a name and description. More importantly, ensure the account that will run this job is your SCSM WF account, that is can run whether or not the user is logged on, and that the task is configured for Windows Server 2012 R2
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/02.PNG|alt=exampleTaskScheduler]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/02.PNG|alt=exampleTaskScheduler]]
 
 Next, we need to define task triggers. We'll execute it once at some specified time, repeat the task every 5 minutes for a duration of indefinitely, and ensure the task is marked as enabled.
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/03.PNG|alt=exampleTaskScheduler]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/03.PNG|alt=exampleTaskScheduler]]
 
 Finally, we need to call the script. Our Action will be to start a program with a path to PowerShell and take the single -file argument to the location of the script. The following are those paths in my example that cut off in the screenshot
 * Program/script: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 * Add arguments: -file "C:\smletsExchangeConnector\smletsExchangeConnector.ps1"
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/04.PNG|alt=exampleTaskScheduler]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/04.PNG|alt=exampleTaskScheduler]]
 
 
 
