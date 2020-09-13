@@ -123,3 +123,5 @@ $password = Get-Secret -Name "SMExcoSecret" -AsPlainText
 ![get-automationpscredentialexample](https://22cr523khewwd4m82vloko13-wpengine.netdna-ssl.com/wp-content/uploads/2018/12/Step-6-7-1024x161.png)
 
 This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
+
+# **Scenario 4: ???**
