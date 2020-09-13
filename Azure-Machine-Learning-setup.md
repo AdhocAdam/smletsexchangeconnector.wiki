@@ -12,17 +12,17 @@ To enable the connector to leverage Azure Machine Learning in order to predict W
 1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
 2. Create a New Resource, searching for "Machine Learning Studio Workspace" and choosing Create.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/armResource01.png|alt=createAML]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/armResource01.png|alt=createAML]]
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/armResource02.png|alt=createAML]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/armResource02.png|alt=createAML]]
 
 Next we'll need to provide some information about the Machine Learning Studio we're creating. We'll need to give our workspace a name, choose our subscription, the Resource Group, the Azure data center/location we want this hosted in (South Central is one of the few places ML Studio can be deployed), the storage account we'll be keeping our data in, our pricing tier (at the time of this writing, Standard is the only option when deploying ML Studio through the Azure ARM Portal.), a web service plan, and finally the pricing tier for the web service we'll eventually deploy and the SMLets Exchange Connector will consume.  If you're new to the idea of Resource Groups, they are fairly analogous to the concept of System Center Management Packs in that you keep "like" things together. For example, you could create a Resource Group called MachineLearningSCSM and it in throw other ML services/engines/projects/experiments.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/armResource03.png|alt=createAML]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/armResource03.png|alt=createAML]]
 
 3. Once created, let's head into our new resource and from there click **Launch the Azure Machine Learning Studio** seen within "Additional links"
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/armResource04.png|alt=createAML]]
 
 4. With our AML Studio up and running, next let's copy the Experiments over to your own Azure subscription/ML workspace. You have one of two ways to do this. **Note: If you are looking to Predict CIs, you'll need to make some small modifications to the experiments seen on Option 2. SQL Queries and the modifications can be found [here](https://github.com/AdhocAdam/smletsexchangeconnector/issues/12):**  
 
@@ -216,9 +216,9 @@ The one thing you should not do (however tempting it might be) is to change the 
 		
 Now let's upload the CSVs as our new data sets. If you've copied my Project, you'll want to update the Existing Dataset called "Tickets" and "Emails" with the respective CSVs you've saved. If you've copied the original Experiments from Shashi, there isn't anything to overwrite so you can just upload both.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/01.png|alt=createAML]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/01.png|alt=createAML]]
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/02.png|alt=amlUploadData]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/02.png|alt=amlUploadData]]
 
 **Train the Models (ML Experiment 1 of 2)**  
 Here you can see the "Tickets" dataset is used as the initial input for training.
@@ -231,28 +231,28 @@ With the sample dataset included from Microsoft/Endava, it should take about 20 
 2. Work Item Classification
 3. Work Item Support Group
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/04.png|alt=amlSaveModels]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/04.png|alt=amlSaveModels]]
 
 You can also see this for yourself as you select each of these as the properties pane on the right reveals its true purpose in the Label Column field:
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/05.png|alt=amlModelTuning01]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/05.png|alt=amlModelTuning01]]
 
 As Shashi explain in his own posts, this first Experiment is really all about...well experimentation! In the above screenshot where Models are being saved the left input on "Tune Hypermodel Parameters" is MultiClass Neural Network. This is just one of the many classification engines Azure ML has. This is certainly where things get interesting as you can mix and match different types of classification algorithms as seen below:
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/06.png|alt=amlModelTuning02]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/06.png|alt=amlModelTuning02]]
 
 Given the plethora of choices  and rather simple UI, you're probably looking for a quick breakdown of each beyond just trial and error. Fortunatley, Microsoft Docs has you covered offering brief and detailed explanations of each of these over [here](https://docs.microsoft.com/en-us/azure/machine-learning/studio-module-reference/machine-learning-initialize-model-classification). But regardless of the classification algorithms you pick, you'll need to re-run your Experiments and re-save your Models every time you upload a new dataset or link to new Models if you want keep a running history of past prediction capabilities. Once trained, you can right click on the "Evaluate Model" step, head to Evaluate results, and then Visualize.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/06a.png|alt=amlModelTuning03]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/06a.png|alt=amlModelTuning03]]
 
 Then you can see how that particular algorithm/path of classification performed. Here you can see how the Support Group training went and what to expect from predictions in terms of accuracy. A vital step in tuning Azure Machine Learning to your SCSM deployment.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/06b.png|alt=amlModelTuning03]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/06b.png|alt=amlModelTuning03]]
 
 **Deploy the Web Service (ML Experiment 2 of 2)**  
 With Experiment 1's Models trained, we can move onto Experiment 2, link the Models up (if you've changed them), train the web service, and publish. With the sample dataset included from Microsoft/Endava, it should take about 50 minutes to perform the second experiment.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/07.png|alt=webService]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/07.png|alt=webService]]
 
 I've highlighted all of the variables in Experiment 2. You can see the trained Models from Experiment 1 have been linked and the "Email" dataset (which only contains the subject and body) is used as the data input. Once again, hit Run and patiently wait for this to finish. Once it has, you can click Deploy Web Service. This new web service generates a new and unique URL and set of API keys known only to you.
 
