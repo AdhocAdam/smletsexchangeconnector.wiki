@@ -3,15 +3,15 @@ To enable the connector leverage Azure Cognitive Services, you'll need a Text An
 1. Sign into https://portal.azure.com with the credentials/account you'll use to create the service.
 2. Create a New Resource, searching for "Text Analytics API" and choosing Create.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureCognitiveServices/01.PNG|alt=createCogSvc]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureCognitiveServices/01.PNG|alt=createCogSvc]]
 
 3. Next we'll need to provide some information about the Cognitive Services we're creating. We'll need to give our service a name (e.g. Text-SCSMExchangeConnector), the subscription we'll be placing it in, the Azure data center/location we want this hosted in, the pricing tier of your choosing, and finally the Resource Group. If you're new to the idea of Resource Groups, they are fairly analogous to the concept of System Center Management Packs in that you keep "like" things together. For example, you could create a Resource Group called SCSMCognitiveServices and it in throw other Cognitive Services engines.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureCognitiveServices/02.PNG|alt=defineCogSvc]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureCognitiveServices/02.PNG|alt=defineCogSvc]]
 
 4. Finally, let's grab the API keys we'll need to use the service along with the Azure Region the service is hosted in (this was the location you selected in step 3 above). As indicated by the Quick Start menu we're dropped into or clicking "keys" on the right will get you your API keys required to make the authenticated call to Azure and ensure your (and not anyone elses) Cognitive Service is called. You're given two keys, but you only need one to set the value for the $azureCogSvcAPIKey variable. Next, we'll need the Azure Region/data center/location you chose. In the following screenshot I've replaced the text we're interested in. You'll use this value in the script as your $azureRegion variable.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureCognitiveServices/03.PNG|alt=getCogSvc]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureCognitiveServices/03.PNG|alt=getCogSvc]]
 
 With your new Azure Cognitive Service setup, you can use the following PowerShell to prove connectivity and that you have the right variables in order. These two functions are the identical ones used in the connector and can be invoked as seen at the bottom.
 
