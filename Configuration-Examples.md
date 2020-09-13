@@ -14,7 +14,7 @@ Regardless of the deployment strategy you choose, please ensure that:
 
 ## **Scenario 1: Task Scheduler**
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
 
 The following example assumes the following:
 * This will be running directly on the SCSM Workflow Server as such the $scsmMGMTServer variable is set to "localhost"
