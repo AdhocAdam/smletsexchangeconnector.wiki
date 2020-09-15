@@ -44,6 +44,10 @@ Finally, we need to call the script. Our Action will be to start a program with 
 See [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 # **Scenario 3: Exchange Online/Office 365 with OAuth**
+_To make use of new OAuth 2.0 security protocols requires a newer version of Exchange Web Services DLL. Both Exchange Connectors (SMLets/Microsoft) up until this point have made use of v1.2 of EWS. v2.2 is the latest version and required to use OAuth tokens. It can be downloaded from [here](https://www.microsoft.com/en-us/download/details.aspx?id=42951)._
+
+
+
 1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
 ![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
 
