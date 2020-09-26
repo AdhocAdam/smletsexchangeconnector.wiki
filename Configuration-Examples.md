@@ -128,4 +128,11 @@ $password = Get-Secret -Name "SMExcoSecret" -AsPlainText
 
 This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
-# **Scenario 4: ???**
+# **Scenario 4: Native Service Manager** (v3 and this walkthrough are currently in development)
+As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using a more familiar management pack installation experience. Whether you're starting new or upgrading from a previous version, you can get going faster than ever before.
+1. Install the "SMLets.Exchange.Connector.mpb" Management Pack
+    - Even if you are using a previous v2.x version, wherever you are currently running the script from will still continue to pull its configuration from the management pack
+2. Copy the "???" to the installation directory for Service Manager on the Workflow server. The Workflow server is the first management server you deployed in your Service Manager environment. Depending on your version/upgrade path the following are some examples of those directories on said server:
+    - C:\Program Files\Microsoft System Center 2012 R2\Service Manager
+    - C:\Program Files\Microsoft System Center 2016\Service Manager
+    - C:\Program Files\Microsoft System Center\Service Manager
