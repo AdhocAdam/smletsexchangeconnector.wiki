@@ -128,11 +128,20 @@ $password = Get-Secret -Name "SMExcoSecret" -AsPlainText
 
 This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
-# **Scenario 4: Native Service Manager** (v3 and this walkthrough are currently in development)
+# **Scenario 4: Native Service Manager**
+_(This walkthrough applies to v3.0 of the connector which is currently in development)_
+
 As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using a more familiar management pack installation experience. Whether you're starting new or upgrading from a previous version, you can get going faster than ever before.
 1. Install the "SMLets.Exchange.Connector.mpb" Management Pack
     - Even if you are using a previous v2.x version, wherever you are currently running the script from will still continue to pull its configuration from the management pack
-2. Copy the "???" to the installation directory for Service Manager on the Workflow server. The Workflow server is the first management server you deployed in your Service Manager environment. Depending on your version/upgrade path the following are some examples of those directories on said server:
+2. Copy the "SMLets.Exchange.Connector.Resources.dll" to the installation directory for Service Manager on the Workflow server. The Workflow server is the first management server you deployed in your Service Manager environment. Depending on your version/upgrade path of Service Manager the following are some examples of those directories on said server:
     - C:\Program Files\Microsoft System Center 2012 R2\Service Manager
     - C:\Program Files\Microsoft System Center 2016\Service Manager
     - C:\Program Files\Microsoft System Center\Service Manager
+3. Configure the SMLets Exchange Connector settings in the SCSM Console. You can access this via Administration -> Settings.
+    - On the General page, define which Run as Account you want to use to connect to Exchange. This should be the one you're using to currently process email
+    - On the DLL page, provide the path to the SMLets Exchange Connector PowerShell script
+    - On the Workflow page, define how often you want email to be processed in seconds. It's recommended that you run the connector no more than every 5 minutes (300 seconds).
+    - When you're ready, enable the Workflow
+        - If you've been running via Task Scheduler, SMA, or Azure Automation you'll want to disable that job before enabling the workflow here in SCSM.
+
