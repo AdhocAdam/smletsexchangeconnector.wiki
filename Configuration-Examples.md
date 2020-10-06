@@ -145,3 +145,40 @@ As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using
     - When you're ready, enable the Workflow
         - If you've been running via Task Scheduler, SMA, or Azure Automation you'll want to disable that job before enabling the workflow here in SCSM.
 
+For the truly interested, once the Workflow has been marked as enabled. A new Rule is created in the unsealed Service Manager Linking Framework Configuration management pack. The rule looks like this -
+
+```xml
+<Rule ID="SMLets.Exchange.Connector.15d8b765a2f8b63ead14472f9b3c12f0" Enabled="true" Target="SCLibrary!Microsoft.SystemCenter.SubscriptionWorkflowTarget" ConfirmDelivery="false" Remotable="true" Priority="Normal" DiscardLevel="100">
+<Category>PerformanceCollection</Category>
+<DataSources>
+    <DataSource ID="DS1" RunAs="SCLibrary!Microsoft.SystemCenter.DatabaseWriteActionAccount" TypeID="System!System.Scheduler">
+    <Scheduler>
+        <SimpleReccuringSchedule>
+        <Interval Unit="Seconds">300</Interval>
+        </SimpleReccuringSchedule>
+        <ExcludeDates />
+    </Scheduler>
+    </DataSource>
+</DataSources>
+<WriteActions>
+    <WriteAction ID="WA1" TypeID="Subscriptions!Microsoft.EnterpriseManagement.SystemCenter.Subscription.WindowsWorkflowTaskWriteAction">
+    <Subscription>
+        <WindowsWorkflowConfiguration>
+        <AssemblyName>SMLets.Exchange.Connector.Resources</AssemblyName>
+        <WorkflowTypeName>SMLets.Exchange.Connector.Resources.RunScript</WorkflowTypeName>
+        <WorkflowParameters>
+            <WorkflowParameter Name="ExchangeDomain" Type="string">$RunAs[Name="MP!AccountDomain"]/Domain$</WorkflowParameter>
+            <WorkflowParameter Name="ExchangeUsername" Type="string">$RunAs[Name="MP!AccountUsername"]/UserName$</WorkflowParameter>
+            <WorkflowParameter Name="ExchangePassword" Type="string">$RunAs[Name="MP!AccountPassword"]/Password$</WorkflowParameter>
+        </WorkflowParameters>
+        <RetryExceptions />
+        <RetryDelaySeconds>60</RetryDelaySeconds>
+        <MaximumRunningTimeSeconds>300</MaximumRunningTimeSeconds>
+        </WindowsWorkflowConfiguration>
+    </Subscription>
+    </WriteAction>
+</WriteActions>
+</Rule>
+```
+
+The key difference being is that the <WorkflowParameters> will be different as Run as Account references will vary between organizations. If you wish to uninstall the SMLets Exchange Connector workflow. Export this management pack, delete the rule, and then re-import it.
