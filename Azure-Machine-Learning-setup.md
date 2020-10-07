@@ -223,7 +223,7 @@ Now let's upload the CSVs as our new data sets. If you've copied my Project, you
 **Train the Models (ML Experiment 1 of 2)**  
 Here you can see the "Tickets" dataset is used as the initial input for training.
 
-[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/master/ConfigurationScreenshots/AzureMachineLearning/03.png|alt=amlTraining]]
+[[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/AzureMachineLearning/03.png|alt=amlTraining]]
 
 With the sample dataset included from Microsoft/Endava, it should take about 20 minutes to perform its initial training. If you've uploaded something larger than 50,000 Work Items or are using production data, chances are it will take longer. Hit run and patiently await for it to finish. Once it's done, we need to update the Models that Experiment 2 is going to use to actually do the prediction. In order to update the Models, we'll need to right click on each of the "Tune Model Hyperparameters" and Save as Trained Model. From left to right, these represent:
 
