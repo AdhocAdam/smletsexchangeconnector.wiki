@@ -3,7 +3,7 @@ The following lab environment was used to test v1.2beta -
 _**Function**_ _(Cores x Memory)_  
 **Domain Controller (Server Core):** 1x512mb  
 **SQL Server:** 1x6  
-**SCSM WF Server:** 2x4  
+**SCSM 2012 R2 WF Server:** 2x4  
 **Exchange:** 1x4  
 
 
