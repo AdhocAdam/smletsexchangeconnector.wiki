@@ -20,4 +20,12 @@ With the New-SMEXCOEvent function, you can get detailed logging events on severa
 
 
 ## Connector Events
-### New-WorkItem
+These logs exist out of the box with the SMLets Exchange Connector and will appear based on your defined logging level above.
+
+### General
+| Event ID       | Severity     | Message (variables) |
+| :------------: | :----------: | :----------- |
+| 0              | Information  | Successfully connected to Exchange   |
+| 1              | Error        | (this message is dynamic based on the error thrown by Exchange) |
+| 2              | Information  | Messages to Process: (total messages to process)   |
+| 3              | Information  | Processed: (message count processed so far)   |
