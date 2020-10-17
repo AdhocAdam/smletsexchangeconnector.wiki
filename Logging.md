@@ -23,7 +23,7 @@ With the New-SMEXCOEvent function, you can get detailed logging events on severa
 These logs exist out of the box with the SMLets Exchange Connector and will appear based on your defined logging level above.
 
 ### General
-These events define connectivity to Exchange and processing information about the current run of the connector
+_These events define connectivity to Exchange and processing information about the current run of the connector_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------: | :----------- |
 | 0              | Information  | 4 | Successfully connected to Exchange   |
@@ -32,7 +32,7 @@ These events define connectivity to Exchange and processing information about th
 | 3              | Information  | 1 | Processed: (message count processed so far)   |
 
 ### New Work Item
-These events define when an email without a [Work Item] in the subject will create a brand new Work Item
+_These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Creating (workitem type) From: (the sender) CC Users: (email addresses on cc) Title: (email subject)   |
@@ -40,14 +40,14 @@ These events define when an email without a [Work Item] in the subject will crea
 | 2              | Information  | 4 | Created ID: (workitem id) Title: (work item title) Affected User: (affected user displayname) Related Users: (related users display names)   |
 
 ### Update Work Item
-These events define updates to Work Items that currently exist in Service Manager
+_These events define updates to Work Items that currently exist in Service Manager_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
 
 ### Get SCSM User by Email Address
-These events occur when a lookup is performed against an email address to a user in SCSM. They occur when creating and updating Work Items in Service Manager.
+_These events occur when a lookup is performed against an email address to a user in SCSM. They occur when creating and updating Work Items in Service Manager._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Address: (email address) was matched to SCSM User: (domain\username)  |
