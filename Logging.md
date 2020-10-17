@@ -42,3 +42,9 @@ These logs exist out of the box with the SMLets Exchange Connector and will appe
 | :------------: | :----------: | :------------:| :----------- |
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
+
+### Get SCSM User by Email Address
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Address: (email address) was matched to SCSM User: (domain\username)  |
+| 1              | Warning | 2 | Address: (email address) could not be matched to a user in SCSM  |
