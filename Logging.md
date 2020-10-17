@@ -52,3 +52,38 @@ _These events occur when a lookup is performed against an email address to a use
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Address: (email address) was matched to SCSM User: (domain\username)  |
 | 1              | Warning | 2 | Address: (email address) could not be matched to a user in SCSM  |
+
+### Create a New User
+_These events only occur if you have opted to create new users when the email address can't be matched to a user in SCSM_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | New User created in SCSM. Username: (username)  |
+| 1              | Information  | 4 | New User: (username) successfully related to their new Notification: (email address)  |
+
+### Send Email from Workflow Account
+_These events occur if you are sending Suggestions for Knowledge Articles or Request Offerings for the Cireson Portal_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Email sent from Workflow account Subject: (email subject) Body: (email body)  |
+
+### Schedule Work Items
+_These events occur if you are processing Outlook Meetings/Calendar Appointments_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 1 | Meeting scheduled for (work item id). Scheduled Start/End Times have been set.  |
+| 1              | Information  | 1 | Meeting cancelled for (work item id). Scheduled Start/End Times have been cleared.  |
+
+### Verify Work Item
+_These events occur if you have enabled the Merge Replies functionality_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 1              | Information  | 4 | File Attachment: (file name) found  |
+| 2              | Information  | 4 | File Attachment: (file name) has related work item (work item id) |
+| 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
+| 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
+
+### AI Option 2: Keyword Matching
+_These events occur if you are using keyword matching to create an Incident or Service Request based on words found in the email_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR/) instead of: (default work item type IR/SR)  |
