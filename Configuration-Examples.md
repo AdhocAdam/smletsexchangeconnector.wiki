@@ -170,6 +170,9 @@ For the truly interested, once the Workflow has been marked as enabled. A new Ru
             <WorkflowParameter Name="ExchangeDomain" Type="string">$RunAs[Name="MP!AccountDomain"]/Domain$</WorkflowParameter>
             <WorkflowParameter Name="ExchangeUsername" Type="string">$RunAs[Name="MP!AccountUsername"]/UserName$</WorkflowParameter>
             <WorkflowParameter Name="ExchangePassword" Type="string">$RunAs[Name="MP!AccountPassword"]/Password$</WorkflowParameter>
+            <WorkflowParameter Name="CiresonPortalDomain" Type="string">$RunAs[Name="MP!AccountDomain"]/Domain$</WorkflowParameter>
+            <WorkflowParameter Name="CiresonPortalUsername" Type="string">$RunAs[Name="MP!AccountUsername"]/UserName$</WorkflowParameter>
+            <WorkflowParameter Name="CiresonPortalPassword" Type="string">$RunAs[Name="MP!AccountPassword"]/Password$</WorkflowParameter>
         </WorkflowParameters>
         <RetryExceptions />
         <RetryDelaySeconds>60</RetryDelaySeconds>
