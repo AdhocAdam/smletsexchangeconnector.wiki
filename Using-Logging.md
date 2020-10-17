@@ -23,22 +23,22 @@ With the New-SMEXCOEvent function, you can get detailed logging events on severa
 These logs exist out of the box with the SMLets Exchange Connector and will appear based on your defined logging level above.
 
 ### General
-| Event ID       | Severity     | Message (variables) |
-| :------------: | :----------: | :----------- |
-| 0              | Information  | Successfully connected to Exchange   |
-| 1              | Critical     | (this message is dynamic based on the error thrown by Exchange) |
-| 2              | Information  | Messages to Process: (total messages to process)   |
-| 3              | Information  | Processed: (message count processed so far)   |
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------: | :----------- |
+| 0              | Information  | 4 | Successfully connected to Exchange   |
+| 1              | Critical     | 3 | (this message is dynamic based on the error thrown by Exchange) |
+| 2              | Information  | 1 | Messages to Process: (total messages to process)   |
+| 3              | Information  | 1 | Processed: (message count processed so far)   |
 
 ### New Work Item
-| Event ID       | Severity     | Message (variables) |
-| :------------: | :----------: | :----------- |
-| 0              | Information  | Creating (workitem type) From: (the sender) CC Users: (email addresses on cc) Title: (email subject)   |
-| 1              | Information  | User Relationships for (email subject) Affected user: (AffectedUser DisplayName) Related Users (Related Users Display Name comma seperated) |
-| 2              | Information  | Created ID: (workitem id) Title: (work item title) Affected User: (affected user displayname) Related Users: (related users display names)   |
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Creating (workitem type) From: (the sender) CC Users: (email addresses on cc) Title: (email subject)   |
+| 1              | Information  | 4 | User Relationships for (email subject) Affected user: (AffectedUser DisplayName) Related Users (Related Users Display Name comma seperated) |
+| 2              | Information  | 4 | Created ID: (workitem id) Title: (work item title) Affected User: (affected user displayname) Related Users: (related users display names)   |
 
 ### Update Work Item
-| Event ID       | Severity     | Message (variables) |
-| :------------: | :----------: | :----------- |
-| 1              | Information | (keyword action vs. comment)  |
-| 2              | Information  | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 1              | Information  | 4 | (keyword action vs. comment)  |
+| 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
