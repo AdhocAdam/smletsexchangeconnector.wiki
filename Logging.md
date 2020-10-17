@@ -2,6 +2,17 @@ _in progress for v3.0_
 
 With the New-SMEXCOEvent function, you can get detailed logging events on several aspects of the connector. In addition, you can also introduce your own logging wherever you want in the connector, define it's event criteria, and then choose via the Settings UI how detailed you want to log (if at all).
 
+## Introducing custom logging
+You can optionally choose to introduce your own logging simply by calling the New-SMEXCOEvent function wherever you'd like in the connector
+```powershell
+New-SMEXCOEvent -Source "New-WorkItem" -EventId 4128 -LogMessage "my custom message goes here" -Severity "Information"
+```
+To use the function, you must declare:
+- **Source**. This should be the name of a function you are in that is going to trigger a new event. In the above example, the call was made within the New-WorkItem function hence its source
+- **Event ID**. This does not have to be unique, but by picking a unique value that doesn't overlap with an out of box value you can quickly find your own custom event
+- **Log Message**. This is the message to write to the event log. It can be whatever you want and accepts variables given your current context in the connector.
+- **Severity**. This must be set to "Information", "Warning," or "Critical"
+
 ## Logging Levels for the connector
 * 0 - **Off. No logging is performed**
 * 1 - **Information**
