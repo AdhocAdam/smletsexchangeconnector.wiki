@@ -145,7 +145,7 @@ As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using
     - When you're ready, enable the Workflow
         - If you've been running via Task Scheduler, SMA, or Azure Automation you'll want to disable that job before enabling the workflow here in SCSM.
 
-For the truly interested, once the Workflow has been marked as enabled. A new Rule is created in the unsealed Service Manager Linking Framework Configuration management pack. The rule looks like this -
+For the truly interested, once the Workflow has been marked as enabled. A new Rule is created in the unsealed Service Manager Linking Framework Configuration management pack. This behavior (creating/modifying a Rule) is identical to how the stock Exchange Connector functions and the rule in this case looks like this -
 
 ```xml
 <Rule ID="SMLets.Exchange.Connector.15d8b765a2f8b63ead14472f9b3c12f0" Enabled="true" Target="SCLibrary!Microsoft.SystemCenter.SubscriptionWorkflowTarget" ConfirmDelivery="false" Remotable="true" Priority="Normal" DiscardLevel="100">
