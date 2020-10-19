@@ -184,4 +184,4 @@ For the truly interested, once the Workflow has been marked as enabled. A new Ru
 </Rule>
 ```
 
-The key difference being is that the <WorkflowParameters> will be different as Run as Account references will vary between organizations. If you wish to uninstall the SMLets Exchange Connector workflow. Export this management pack, delete the rule, and then re-import it.
+The key difference being is that the WorkflowParameters will be different as Run as Account references will vary between organizations. If you wish to uninstall the SMLets Exchange Connector workflow. Export this management pack, delete the rule, and then re-import it.
