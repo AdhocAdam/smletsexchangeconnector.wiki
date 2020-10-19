@@ -184,4 +184,6 @@ For the truly interested, once the Workflow has been marked as enabled. A new Ru
 </Rule>
 ```
 
-The key difference being is that the WorkflowParameters will be different as Run as Account references will vary between organizations. If you wish to uninstall the SMLets Exchange Connector workflow. Export this management pack, delete the rule, and then re-import it.
+The key difference being is that the WorkflowParameters will be different as Run as Account references will vary between organizations. It's also worth mentioning that regardless of whether or not you use the Cireson SCSM portal. Those values are set in the Settings UI by default so as to ensure there are not null values set here in the rule. This makes no difference in performance and the logic is ignored within the connector (PowerShell) if you have this integration disabled.
+
+If you wish to uninstall the SMLets Exchange Connector workflow. Export this management pack, delete the rule, and then re-import it. You can confirm your change was successful by opening up the SMLets Exchange Connector Settings, navigating to the Workflow pane, and seeing that the rule is Disabled and the interval is 0. This is because the Rule no longer exists in the SCSMLFX unsealed management pack and as such, there are no values to read in the Settings UI.
