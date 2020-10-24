@@ -129,7 +129,7 @@ $password = Get-Secret -Name "SMExcoSecret" -AsPlainText
 This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Based Exchange Connector](https://cireson.com/blog/cireson-support-deploys-open-source-smlets-based-exchange-connector/)
 
 # **Scenario 4: Native Service Manager**
-_(This walkthrough applies to v3.0 of the connector which is currently in development)_
+_(This walkthrough applies to v3.0 of the connector which is currently in its [second beta](https://github.com/AdhocAdam/smletsexchangeconnector/releases/tag/v3.0.0-Beta2))_
 
 As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using a more familiar management pack installation experience. Whether you're starting new or upgrading from a previous version, you can get going faster than ever before.
 1. Install the "SMLets.Exchange.Connector.mpb" Management Pack
