@@ -105,7 +105,7 @@ Here you'll need to:
 - Paste in your Azure Application/Client ID
 - Set the Autodiscover URL to https://outlook.office365.com/EWS/Exchange.asmx
 
-Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. As best practice, they should not be stored as plain text directly within it. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
+Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. If you are choosing to run the connector outside of the SCSM Workflow Engine as detailed in Scenario 4 below. As best practice, credentials should not be stored as plain text directly within the connector. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
 - **Task Scheduler**: Using the Microsoft Secrets Management module, you can store and retrieve secrets from the local credential vault. 
 ```powershell
 #As an administrator on the server running the connector, run the following commands to update PowerShellGet and deploy the Microsoft Secrets Management module
@@ -131,7 +131,7 @@ This screenshot is borrowed from [Cireson Support Deploys Open Source SMLets Bas
 # **Scenario 4: Native Service Manager**
 _(This walkthrough applies to v3.0 of the connector which is currently in its [second beta](https://github.com/AdhocAdam/smletsexchangeconnector/releases/tag/v3.0.0-Beta2))_
 
-As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using a more familiar management pack installation experience. Whether you're starting new or upgrading from a previous version, you can get going faster than ever before.
+As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using a more familiar management pack installation experience. This approach simplifies installation of the connector and improves credential management by doing away with the need for Task Scheduler and the Secrets Management module as detailed in Scenario 3 above. With v3.0, credentials are now securely consumed from your stored SCSM Run as Accounts. So whether you're starting new or upgrading from a previous version, you can get going faster than ever before.
 1. Install the "SMLets.Exchange.Connector.mpb" Management Pack
     - Even if you are using a previous v2.x version, wherever you are currently running the script from will still continue to pull its configuration from the management pack
 2. Copy the "SMLets.Exchange.Connector.Resources.dll" to the installation directory for Service Manager on the Workflow server. The Workflow server is the first management server you deployed in your Service Manager environment. Depending on your version/upgrade path of Service Manager the following are some examples of those directories on said server:
