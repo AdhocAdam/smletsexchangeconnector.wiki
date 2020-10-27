@@ -38,7 +38,7 @@ _These events define connectivity to Exchange and processing information about t
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------: | :----------- |
 | 0              | Information  | 4 | Successfully connected to Exchange   |
-| 1              | Critical     | 3 | (this message is dynamic based on the error thrown by Exchange) |
+| 1              | Critical     | 3 | (this message is dynamic based on the error thrown by Exchange e.g. failed to authenticate, failed to impersonate, etc.) |
 | 2              | Information  | 1 | Messages to Process: (total messages to process)   |
 | 3              | Information  | 1 | Processed: (message count processed so far)   |
 
@@ -93,8 +93,50 @@ _These events occur if you have enabled the Merge Replies functionality_
 | 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
 | 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
 
+### AI Option 1: Sentiment Analysis
+_These events occur if you are using Azure Cognitive Services to detect the perceived attitude (sentiment) of the email to dynamically drive the creation of an Incident or Service Request. A lower score leans towards negative sentiment (Incident), while a higher score leans toward positive sentiment (Service Request)_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Azure Sentiment Score: (percent score) 
+| 1              | Error | 3 | (dynamic based on the error)  |
+
 ### AI Option 2: Keyword Matching
 _These events occur if you are using keyword matching to create an Incident or Service Request based on words found in the email_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR/) instead of: (default work item type IR/SR)  |
+
+### AI Option 3: Azure Machine Learning
+_These events occur if you have used trained AML with your Data Warehouse so AML can 'think' and decide if an email should create an Incident/Service Request, the Support Group, the Classification, and the Impacted Configuration Items_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | (All predictions are written into the log event)
+| 1              | Error | 3 | (dynamic based on the error e.g. the AML Web Service could not be contacted, etc.)  |
+
+### Azure Cognitive Services: Translation
+_These events occur if you are performing language translation with Azure Speech Services._
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Source Language (2 letter language code) Target Language: (2 letter language code) Text to Translate: (emailBody) Translated Text: (translated emailBody) | 
+| 1              | Error | 3 | (dynamic based on the error)  |
+
+### Azure Cognitive Services: Text Analytics
+_These events occur if you are using ACS to identify keywords in an email to either simplify Knowledge Base or Request Offering Suggestion Emails._
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | Keywords identified from Azure: (keywords) | 
+| 1              | Error | 3 | (dynamic based on the error)  |
+
+### Azure Cognitive Services: Vision
+_These events occur if you are using ACS to describe an image (tags) or extract text from an image (optical character recognition/OCR)._
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | (extracted text) | 
+| 1              | Error | 3 | (dynamic based on the error)  |
+
+### Azure Cognitive Services: Speech
+_These events occur if you are converting wav/ogg files from audio to text using Azure Speech Services._
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | (extracted text) | 
+| 1              | Error | 3 | (dynamic based on the error)  |
