@@ -28,6 +28,7 @@ To use the function, you must declare:
     - Show when work items are created/updated
     - Shows the [action] to be taken during Updates or the Comments left
     - shows when emails are sent from the workflow account (i.e. suggestion KA or RO)
+    - Shows Azure events as they pertain to use of Cognitive Services or Machine Learning
 
 
 ## Connector Events
