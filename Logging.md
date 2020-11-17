@@ -43,6 +43,13 @@ _These events define connectivity to Exchange and processing information about t
 | 2              | Information  | 1 | Messages to Process: (total messages to process)   |
 | 3              | Information  | 1 | Processed: (message count processed so far)   |
 
+### CustomEvents
+_These events appear if you are leveraging the CustomEvents script to perform additional functionality not provided out of the box by the SMLets Exchange Connector. These are the only two events that exist for logging this functionality. You are free to create any additional logging for your own CustomEvents by virtue of this starting at Event ID 2 and up_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------: | :----------- |
+| 0              | Information  | 4 | Custom Events PowerShell loaded successfully   |
+| 1              | Warning      | 2 | (dynamic based on the error raised by PowerShell e.g. file could not be found, file format is not in a correct format, etc) |
+
 ### New Work Item
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
