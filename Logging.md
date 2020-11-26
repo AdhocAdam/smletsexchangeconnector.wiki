@@ -1,5 +1,3 @@
-_in progress for v3.0_
-
 With the New-SMEXCOEvent function, you can get detailed logging events on several aspects of the connector. In addition, you can also introduce your own logging wherever you want in the connector, define it's event criteria, and then choose via the Settings UI how detailed you want to log (if at all).
 
 ## Introducing custom logging
