@@ -14,7 +14,8 @@ And many more!
 
 For example, let's say you want to notify the members of a Support Group _after_ someone Takes a Work Item. You can introduce the following PowerShell inside that function. Since the function occurs within the context of the connector's _Update-WorkItem_ function all of the variables are there for use. Examples of further customization could be things like introducing a custom HTML template that is called to maintain consistency with the look of your notifications.
 
-```powershellInvoke-AfterTake
+```powershell
+function Invoke-AfterTake
 {
     switch ($wiType)
     {
@@ -34,6 +35,39 @@ For example, let's say you want to notify the members of a Support Group _after_
         $scsmEmailObject = Get-SCSMRelatedObject -SMObject $scsmADGroup | Where-Object {$_.ChannelName -eq "SMTP"}
 
         Send-EmailFromWorkflowAccount -toRecipients $scsmEmailObject.TargetAddress -subject "[$($WorkItem.id)] was taken" -body "<b>$($WorkItem.Id)</b> was taken by $($commentLeftBy.DisplayName)" -bodytype "HTML"
+    }
+}
+```
+
+## _Invoke-ValidDigitalSignatureAction (currently in development for 3.x.x)_
+
+If you're processing digitally signed emails, you can now go one step further with the [pwsh] keyword and introduce wholly custom actions. This means you could introduce an entire subroutine of email processing based on the sender since their identity can be cryptographically proven. This opens the door to the most granular level of email parsing possible. This includes but is not limited to offering specific teams the ability to invoke custom written powershell seen here, webhooks, rest apis, SCSM/SCOM/SCCM actions, and optionally return results via email through the connector's Send-EmailFromWorkflowAccount function.
+
+```powershell
+function Invoke-ValidDigitalSignatureAction
+{
+    switch ($email.From)
+    {
+      "sales@yourvendor.tld" {<# do stuff #>}
+      "SpecificLevel3Tech@corp.tld" {
+        switch -Wildcard ($email.Body)
+        {
+          "*restart service*" {<# do stuff #>}
+          "ping*" {
+              #email reads: ping device58793
+              $deviceToPing = $email.Body.Split(" ")
+              $pingResult = Test-Connection $deviceToPing[1] | Out-String
+              Send-EmailFromWorkflowAccount -to $email.From -subject "Ping results" -body $pingResult -bodytype "HTML"
+             }
+        }
+      }
+      "devops@corp.tld" {
+        switch -Wildcard ($email.Body)
+        {
+          "*rest api*" {<# do stuff #>}
+          "*webhook*" {<# do stuff #>}
+        }
+      }
     }
 }
 ```
