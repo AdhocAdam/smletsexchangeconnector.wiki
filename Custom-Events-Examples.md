@@ -34,7 +34,7 @@ function Invoke-AfterTake
         $scsmADGroup = Get-SCSMObject -Id $supportGroupMapping.AdGroupId @scsmMGMTParams
         $scsmEmailObject = Get-SCSMRelatedObject -SMObject $scsmADGroup | Where-Object {$_.ChannelName -eq "SMTP"}
 
-        Send-EmailFromWorkflowAccount -toRecipients $scsmEmailObject.TargetAddress -subject "[$($WorkItem.id)] was taken" -body "<b>$($WorkItem.Id)</b> was taken by $($commentLeftBy.DisplayName)" -bodytype "HTML"
+        Send-EmailFromWorkflowAccount -toRecipients $scsmEmailObject.TargetAddress -subject "[$($WorkItem.id)] was taken" -body "<b>$($WorkItem.Id)</b> was taken by $($commentLeftBy.DisplayName)" -bodytype "Text"
     }
 }
 ```
