@@ -56,7 +56,7 @@ function Invoke-ValidDigitalSignatureAction
           "ping*" {
               #email reads: ping device58793
               $deviceToPing = $email.Body.Split(" ").Trim()
-              $pingResult = (Test-Connection $deviceToPing[1] | Select Address, ProtocolAddress, ResponseTime | ConvertTo-HTML -Fragment) -replace "<table>", "<table border='1'>" -join ""
+              $pingResult = (Test-Connection $deviceToPing[1] | Select PSComputerName, Address, ProtocolAddress, ResponseTime | ConvertTo-HTML -Fragment) -replace "<table>", "<table border='1'>" -join ""
               Send-EmailFromWorkflowAccount -to $email.From -subject "Ping results" -body $pingResult -bodytype "HTML"
              }
         }
