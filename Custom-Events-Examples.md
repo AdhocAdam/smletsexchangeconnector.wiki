@@ -55,7 +55,7 @@ function Invoke-ValidDigitalSignatureAction
           "*restart service*" {<# do stuff #>}
           "ping*" {
               #email reads: ping device58793
-              $deviceToPing = $email.Body.Split(" ")
+              $deviceToPing = $email.Body.Split(" ").Trim()
               $pingResult = Test-Connection $deviceToPing[1] | Out-String
               Send-EmailFromWorkflowAccount -to $email.From -subject "Ping results" -body $pingResult -bodytype "HTML"
              }
