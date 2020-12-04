@@ -39,7 +39,9 @@ function Invoke-AfterTake
 }
 ```
 
-## _Invoke-ValidDigitalSignatureAction (currently in development for 3.x.x)_
+## **Invoke-ValidDigitalSignatureAction**
+
+_currently in development for 3.x.x_
 
 If you're processing digitally signed emails, you can now go one step further with the [pwsh] keyword and introduce wholly custom actions. This means you could introduce an entire subroutine of email processing based on the sender since their identity can be cryptographically proven. This opens the door to the most granular level of email parsing possible. This includes but is not limited to offering specific teams the ability to invoke custom written powershell seen here, webhooks, rest apis, SCSM/SCOM/SCCM actions, and optionally return results via email through the connector's Send-EmailFromWorkflowAccount function.
 
