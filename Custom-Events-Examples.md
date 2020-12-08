@@ -68,6 +68,12 @@ function Invoke-ValidDigitalSignatureAction
         {
           "*rest api*" {<# do stuff #>}
           "*webhook*" {<# do stuff #>}
+          "top5proc*" {
+              #email reads: top5proc server19
+              $machine = $email.Body.Split(" ").Trim()
+              $highestMemoryProcesses = (Get-Process | Sort-Object WS -descending | Select-Object -first 5 pm, ws, cpu, id, processname | ConvertTo-HTML -Fragment | ConvertTo-HTML -Fragment) -replace "<table>", "<table border='1'>" -join ""
+              Send-EmailFromWorkflowAccount -to $email.From -subject "Top 5 Highest Consuming Memory " -body $highestMemoryProcesses -bodytype "HTML"
+          }
         }
       }
     }
