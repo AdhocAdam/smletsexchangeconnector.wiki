@@ -43,7 +43,9 @@ function Invoke-AfterTake
 
 _currently in development for 3.x.x_
 
-If you're processing digitally signed emails, you can now go one step further with the [pwsh] keyword and introduce wholly custom actions. This means you could introduce an entire subroutine of email processing based on the sender since their identity can be cryptographically proven. This opens the door to the most granular level of email parsing possible. This includes but is not limited to offering specific teams the ability to invoke custom written PowerShell seen here, Webhooks, Rest APIs, SCSM/SCOM/SCCM actions, and optionally return results via email through the connector's Send-EmailFromWorkflowAccount function.
+If you're processing digitally signed emails, you can now go one step further by placing the [pwsh] keyword in the subject and introduce wholly custom actions. This means you could introduce an entire subroutine of email processing based on the sender since their identity can be cryptographically proven. This opens the door to the most granular level of email parsing possible and no less one that is maintained throughout upgrades. This includes but is not limited to offering specific teams the ability to invoke custom written PowerShell seen here, Webhooks, Rest APIs, SCSM/SCOM/SCCM actions, and optionally return results via email through the connector's Send-EmailFromWorkflowAccount function.
+
+In the following examples standard PowerShell is executed, it's results filtered down with a Select-Object, and then it's converted to an HTML table. Perfect for returning an email.
 
 ```powershell
 function Invoke-ValidDigitalSignatureAction
