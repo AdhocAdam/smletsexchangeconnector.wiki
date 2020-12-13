@@ -48,6 +48,16 @@ _These events appear if you are leveraging the CustomEvents script to perform ad
 | 0              | Information  | 4 | Custom Events PowerShell loaded successfully   |
 | 1              | Warning      | 2 | (dynamic based on the error raised by PowerShell e.g. file could not be found, file format is not in a correct format, etc) |
 
+### Cryptography
+_These events appear if you are are processing digitally signed and/or encrypted messages_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------: | :----------- |
+| 0              | Information  | 4 | Email certificate loaded   |
+| 1              | Critical      | 3 | (dynamic based on the error raised by PowerShell e.g. cert could not be found) |
+| 2              | Information      | 4 | Digital signature is valid |
+| 3              | Warning      | 2 | Digital signature could not be verified |
+| 4              | Critical      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
+
 ### New Work Item
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
