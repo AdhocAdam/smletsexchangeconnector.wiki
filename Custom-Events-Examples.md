@@ -66,7 +66,8 @@ function Invoke-ValidDigitalSignatureAction
       "devops@corp.tld" {
         switch -Wildcard ($email.Body)
         {
-          "*rest api*" {<# do stuff #>}
+          "scan*" {<# do stuff #>}
+          "firewall*" {<# do stuff #>}
           "*webhook*" {<# do stuff #>}
           "top5proc*" {
               #email reads: top5proc server19
