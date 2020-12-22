@@ -88,7 +88,7 @@ _These events only occur if you have opted to create new users when the email ad
 | 1              | Information  | 4 | New User: (username) successfully related to their new Notification: (email address)  |
 
 ### Send Email from Workflow Account
-_These events occur if you are sending Suggestions for Knowledge Articles or Request Offerings for the Cireson Portal_
+_These events occur if you are sending Suggestions for Knowledge Articles or Request Offerings for the Cireson Portal. They will also occur should you choose to leverage this function through Custom Events_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Email sent from Workflow account Subject: (email subject) Body: (email body)  |
