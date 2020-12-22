@@ -20,9 +20,9 @@ To use the function, you must declare:
     - when Regex patterns are matched to override default work item type creation (i.e. create an IR instead of a default SR)
 * 2 - **Information + Warnings**
     - If File Attachments or Work Items can't be found through Verify-WorkItem
-* 3 - **Information + Warnings + Critical**
+* 3 - **Information + Warnings + Error**
     - Logs if there are issues connecting to Exchange
-* 4 - **Verbose (detailed logging in addition to Information + Warnings + Critical)**
+* 4 - **Verbose (detailed logging in addition to Information + Warnings + Error)**
     - Show when work items are created/updated
     - Shows the [action] to be taken during Updates or the Comments left
     - shows when emails are sent from the workflow account (i.e. suggestion KA or RO)
@@ -37,7 +37,7 @@ _These events define connectivity to Exchange and processing information about t
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------: | :----------- |
 | 0              | Information  | 4 | Successfully connected to Exchange   |
-| 1              | Critical     | 3 | (this message is dynamic based on the error thrown by Exchange e.g. failed to authenticate, failed to impersonate, etc.) |
+| 1              | Error     | 3 | (this message is dynamic based on the error thrown by Exchange e.g. failed to authenticate, failed to impersonate, etc.) |
 | 2              | Information  | 1 | Messages to Process: (total messages to process)   |
 | 3              | Information  | 1 | Processed: (message count processed so far)   |
 
@@ -53,10 +53,10 @@ _These events appear if you are are processing digitally signed and/or encrypted
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------: | :----------- |
 | 0              | Information  | 4 | Email certificate loaded   |
-| 1              | Critical      | 3 | (dynamic based on the error raised by PowerShell e.g. cert could not be found) |
+| 1              | Error      | 3 | (dynamic based on the error raised by PowerShell e.g. cert could not be found) |
 | 2              | Information      | 4 | Digital signature is valid |
 | 3              | Warning      | 2 | Digital signature could not be verified |
-| 4              | Critical      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
+| 4              | Error      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
 
 ### New Work Item
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
