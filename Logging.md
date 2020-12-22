@@ -9,7 +9,7 @@ To use the function, you must declare:
 - **Source**. This should be the name of a function you are in that is going to trigger a new event. In the above example, the call was made within the New-WorkItem function hence its source
 - **Event ID**. This _technically_ does not have to be unique, but by picking a unique value that doesn't overlap with an out of box value you can quickly find your own custom event through UI filter, PowerShell, or Operations Manager (SCOM)
 - **Log Message**. This is the message to write to the event log. It can be whatever you want and accepts variables given your current context in the connector.
-- **Severity**. This must be set to "Information", "Warning," or "Critical"
+- **Severity**. This must be set to "Information", "Warning," or "Error"
 
 ## Logging Levels for the connector
 * 0 - **Off. No logging is performed**
