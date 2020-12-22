@@ -120,7 +120,7 @@ _These events occur if you are using Azure Cognitive Services to detect the perc
 _These events occur if you are using keyword matching to create an Incident or Service Request based on words found in the email_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
-| 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR/) instead of: (default work item type IR/SR)  |
+| 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR) instead of: (default work item type IR/SR)  |
 
 ### AI Option 3: Azure Machine Learning
 _These events occur if you have used trained AML with your Data Warehouse so AML can 'think' and decide if an email should create an Incident/Service Request, the Support Group, the Classification, and the Impacted Configuration Items_
