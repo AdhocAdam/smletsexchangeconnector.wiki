@@ -16,7 +16,7 @@ Yes. As of this writing and Cireson Portal 8.x - the Stored Procedure in the Ser
 About every 2-3 months. Any core feature bugs identified/raised are addressed as soon as possible.
 
 ## What's an easy way to upgrade OR see what's changed between my connector and the one I just downloaded?
-Check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github.io/smletsexchangeconnector/upgrading-the-connector/) on the topic.
+Releases of the connector since v1.7 have link to the Pull Request to show you the line by line difference between versions. Alternatively you can check out the SMLets Exchange Connector blogpost [here](https://adhocadam.github.io/smletsexchangeconnector/upgrading-the-connector/) on the topic to perform this yourself in VSCode.
 
 ## This Azure Cognitive Services functionality sounds fancy. How can I get an idea of how it would have performed?
 We can do you one better. Not only is there a way to see what ACS would have suggested for Request Offerings or Knowledge Articles, you can also test to see how this would have worked if it wasn't turned on giving you the ability to compare the results between the two. Check it out [here](https://adhocadam.github.io/smletsexchangeconnector/What-Suggested-Knowledge-Articles-Request-Offerings-WOULD-have-been-sent/).
