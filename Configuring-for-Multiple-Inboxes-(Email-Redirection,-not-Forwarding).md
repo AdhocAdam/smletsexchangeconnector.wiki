@@ -14,13 +14,15 @@ $secondaryMailbox.targetAddress="service.manager@domain.tld"
 Set-ADUser -instance $secondaryMailbox
 ```
 
-Then in the SMLets Exchange Connector's configuration...
+Then in the SMLets Exchange Connector's v1.x's configuration...
 
 ```powershell
 $Mailboxes = @{
     "secondaryMailbox@company.com" = @{"DefaultWiType"="IR";"IRTemplate"="Email Template";"SRTemplate"="My SR Template";"PRTemplate"="My PR Template";"CRTemplate"="My CR Template"};
 }
 ```
+_In v2.x and v3.x, mailboxes are configured through the Settings UI in the SCSM Admin pane._
+
 It's through the $Mailboxes variable you're able to define multiple inboxes and their respective templates. You are free to add as _many_ redirected inboxes as you'd like into a single connector.
 
 **Using Exchange Server Mail Flow Rules**  
