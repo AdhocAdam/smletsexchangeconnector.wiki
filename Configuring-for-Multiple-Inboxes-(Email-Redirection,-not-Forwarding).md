@@ -22,3 +22,16 @@ $Mailboxes = @{
 }
 ```
 It's through the $Mailboxes variable you're able to define multiple inboxes and their respective templates. You are free to add as _many_ redirected inboxes as you'd like into a single connector.
+
+**Using Exchange Server Mail Flow Rules**  
+For a less PowerShell oriented configuration, you can also use Mail Flow Rules in Exchange. Take the following example, a Rule is created that anytime a message is sent to "hr@lab.lcl" the message is redirected to "service.desk@lab.lcl". Just substitute the mailboxes used here given your own configuration.
+
+* 1\. Head over to your Exchange Admin portal
+* 2\. Go to "Mail Flow"
+* 3\. Go to "Rules"
+* 4\. Click the + to create a new Rule
+* 5\. Give the rule a name, such as "Redirect HR to Service Desk"
+    * 5.1\. Apply this rule if...The recipient is "hr@lab.lcl"
+    * 5.2\. Do the following...Redirect the message to "service.desk@lab.lcl"
+
+
