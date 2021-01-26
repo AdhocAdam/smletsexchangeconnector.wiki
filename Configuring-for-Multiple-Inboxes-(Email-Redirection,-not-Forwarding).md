@@ -8,7 +8,7 @@ For those looking to understand the technical email hair being split:
 
 
 ### **Using Exchange Server Mail Flow Rules**  
-Take the following example, a Rule is created that anytime a message is sent to "hr@lab.lcl" the message is redirected to "service.desk@lab.lcl". Just substitute the mailboxes used here given your own configuration.
+Take the following example. hr@lab.lcl is a secondary inbox and service.desk@lab.lcl is the primary inbox. A Exchange Mail Rule is created so that anytime a message is sent to "hr@lab.lcl" the message is redirected to "service.desk@lab.lcl". Just substitute the mailboxes used here given your own configuration. You can repeat this process for as many inboxes you are redirecting and configuring in the SMLets Exchange Connector.
 
 * 1\. Head over to your Exchange Admin portal
 * 2\. Go to "Mail Flow"
