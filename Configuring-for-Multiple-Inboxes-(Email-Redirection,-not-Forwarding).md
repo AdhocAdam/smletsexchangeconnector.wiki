@@ -36,6 +36,6 @@ For a less PowerShell oriented configuration, you can also use Mail Flow Rules i
     * 5.1\. Apply this rule if...The recipient is "hr@lab.lcl"
     * 5.2\. Do the following...Redirect the message to "service.desk@lab.lcl"
 
-![Exchange Mailflow Rule for multi-mailbox configuration](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev-3.x-wiki/ConfigurationScreenshots/MultiMailbox/redirect.png)
+![Exchange Mailflow Rule for multi-mailbox configuration](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev/ConfigurationScreenshots/MultiMailbox/redirect.png)
 
 
