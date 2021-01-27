@@ -20,7 +20,7 @@ Take the following example. hr@lab.lcl is a secondary inbox and service.desk@lab
 
 ![Exchange Mailflow Rule for multi-mailbox configuration](https://github.com/AdhocAdam/smletsexchangeconnector/blob/dev/ConfigurationScreenshots/MultiMailbox/redirect.png)
 
-Then in the SMlets Exchange Connector Settings UI, configure the additional mailboxes.
+Then in the SMlets Exchange Connector Settings UI, configure the additional mailboxes and their respective Templates.
 
 
 ### **Using PowerShell and Active Directory**  
