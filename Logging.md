@@ -58,6 +58,17 @@ _These events appear if you are are processing digitally signed and/or encrypted
 | 3              | Warning      | 2 | Digital signature could not be verified |
 | 4              | Error      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
 
+### Multi-Mailbox (Get-TemplatesByMailbox)
+_These events appear if you are using multi-mailbox functionality_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------: | :----------- |
+| 0              | Information  | 4 | Mailbox redirection is being used. Attempting to identify Template to use.   |
+| 1              | Information  | 1 | To: (all To Recipients) |
+| 2              | Information  | 1 | Recipient Address: (loops through each To recipient) |
+| 3              | Information  | 1 | Redirection from known mailbox: (To/MultiMailbox match).  Using custom templates. |
+| 4              | Information  | 1 | Redirection from known mailbox: (CC/MultiMailbox match).  Found in CC field.  Using custom templates. |
+| 5              | Warning      | 2 | No redirection from known mailbox.  Using Default templates" |
+
 ### New Work Item
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
