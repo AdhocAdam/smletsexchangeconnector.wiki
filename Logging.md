@@ -28,6 +28,7 @@ To use the function, you must declare:
     - shows when emails are sent from the workflow account (i.e. suggestion KA or RO)
     - Shows Azure events as they pertain to use of Cognitive Services or Machine Learning
 
+Certain events not showing up? Make sure you're up to date with the [latest](https://github.com/AdhocAdam/smletsexchangeconnector/releases) version of the connector!
 
 ## Connector Events
 These logs exist out of the box with the SMLets Exchange Connector and will appear based on your defined logging level above. When using running the connector via the SCSM Workflow Engine and using the Windows Event Log, a new event log called "SMLets Exchange Connector" will be created that details all of the following events. If exceptions occur that have not been outlined below they will appear in the "Operations Manager" event log.
