@@ -1,5 +1,7 @@
 While I've previously written about creating a Setting's style Management pack over on the repo's blog [here](https://adhocadam.github.io/smletsexchangeconnector/Building-a-Custom-Settings-UI-for-Service-Manager-(part-1)/), it is a bit lengthy if all you are looking to do is to introduce just _one_ new property to the MP to consume in the connector's PowerShell. This wiki article will show you how to quickly add a new property to the Management Pack in C#. In the following examples, I'll be using a property that already exists - WorkflowEmailAddress
 
+**PLEASE NOTE: _Introducing your own property in a production or even development capacity will break your upgrade path for releases here on the GitHub repository. This article is being provided for potential contributors making forks/pull requests_**
+
 1. Add a new property to Settings.mpx.
     - The connector leverages multiple data types, so scan through the mpx file if you need something besides a string. 
 ```xml
