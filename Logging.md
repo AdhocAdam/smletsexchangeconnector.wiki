@@ -85,6 +85,17 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
 
+### Get Parent Work Item _in development_
+_When working with Activities, this function is called to determine the Parent most Work Item_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | [PROCESS] Retrieving WI with GUID"  |
+| 1              | Information  | 4 | [PROCESS] Activity: $($ActivityObject.Name)  |
+| 2              | Information  | 4 | [PROCESS] Retrieving WI Parent  |
+| 3              | Information  | 4 | [PROCESS] Activity: $($ActivityObject.Name) - Parent: $($ParentObject.Name)  |
+| 4              | Information  | 4 | [PROCESS] This is the top level parent  |
+| 5              | Information  | 4 | [PROCESS] Not the top level parent. Running against this object  |
+
 ### Get SCSM User by Email Address
 _These events occur when a lookup is performed against an email address to a user in SCSM. They occur when creating and updating Work Items in Service Manager._
 | Event ID       | Severity     | Logging Level | Message (variables) |
@@ -121,6 +132,21 @@ _These events occur if you have enabled the Merge Replies functionality_
 | 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
 | 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
 
+### Get Tier Members _in development_
+_This event typically occurs if you are performing Dynamic Analyst Assignment_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 |  Get AD Group Associated with enum: (SCSM Tier Enum Id)  |
+| 1              | Information  | 4 |  Get SCSM object/Group for: (SCSM Group Id)  |
+| 2              | Information  | 4 |  AD Group Name: (AD Group Name)  |
+| 3              | Information  | 4 |  AD Group Members: (AD Group Members Display Name)  |
+
+### Get Assigned Volume _in development_
+_This event occurs when using Dynamic Analyst Assignment and performing assignment based on which Analyst in the Group has the lowest volume of active Work Items_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 |  (User's Display Name) : (AssignedCount)  |
+
 ### AI Option 1: Sentiment Analysis
 _These events occur if you are using Azure Cognitive Services to detect the perceived attitude (sentiment) of the email to dynamically drive the creation of an Incident or Service Request. A lower score leans towards negative sentiment (Incident), while a higher score leans toward positive sentiment (Service Request)_
 | Event ID       | Severity     | Logging Level | Message (variables) |
@@ -147,6 +173,13 @@ _These events occur if you are performing language translation with Azure Speech
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Source Language (2 letter language code) Target Language: (2 letter language code) Text to Translate: (emailBody) Translated Text: (translated emailBody) | 
 | 1              | Error | 3 | (dynamic based on the error)  |
+
+### Azure Cognitive Services: Language Identification _in development_
+_These events occur if you are performing language translation with Azure Speech Services._
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 4 | (the email's identified 2 letter language code)  |
+| 1              | Information  | 4 | (dynamic based on the error)  |
 
 ### Azure Cognitive Services: Text Analytics
 _These events occur if you are using ACS to identify keywords in an email to either simplify Knowledge Base or Request Offering Suggestion Emails._
