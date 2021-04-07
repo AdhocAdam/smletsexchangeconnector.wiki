@@ -68,10 +68,9 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Exc
 ![215x215](https://user-images.githubusercontent.com/6636040/76481531-bd1ef180-63df-11ea-979e-68d28c48f021.png)
 
 5. Choose the APIs the app can leverage.
-- Scroll to the bottom of available APIs.
-- Choose Exchange, then choose "Delegated Permissions", finally search for "EWS.AccessAsUser.All" and finally "Add permissions"
-
-![Untitled-1](https://user-images.githubusercontent.com/6636040/75416872-2a695780-58f5-11ea-89d4-aac0e42f263d.png)
+- Select "API Permissions" and then click "Add a permission"
+- Select "Microsoft Graph", then choose "Delegated Permissions", search for "EWS.AccessAsUser.All"
+- Select it and then click "Add permissions"
 
 6. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
 - Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
