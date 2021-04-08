@@ -147,6 +147,14 @@ _This event occurs when using Dynamic Analyst Assignment and performing assignme
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 |  (User's Display Name) : (AssignedCount)  |
 
+### Set Assigned To per Support Group _in development_
+_This event occurs when using Dynamic Analyst Assignment_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Information  | 1 |  Using Dynamic Analyst Assignment: (Random, OOORandom, Volume, OOOVolume)  |
+| 1              | Error        | 3 |  (dynamic assignment type) is not supported. No user will be assigned to (Work Item ID). Please use the Settings UI to properly set this value."  |
+| 2              | Information  | 4 |  Assigned (Work Item ID) to (Domain\Username)  |
+
 ### AI Option 1: Sentiment Analysis
 _These events occur if you are using Azure Cognitive Services to detect the perceived attitude (sentiment) of the email to dynamically drive the creation of an Incident or Service Request. A lower score leans towards negative sentiment (Incident), while a higher score leans toward positive sentiment (Service Request)_
 | Event ID       | Severity     | Logging Level | Message (variables) |
