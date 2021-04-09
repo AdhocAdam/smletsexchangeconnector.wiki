@@ -85,7 +85,7 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
 
-### Get Parent Work Item _in development_
+### Get Parent Work Item
 _When working with Activities, this function is called to determine the Parent most Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -132,7 +132,7 @@ _These events occur if you have enabled the Merge Replies functionality_
 | 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
 | 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
 
-### Get Tier Members _in development_
+### Get Tier Members
 _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -141,13 +141,13 @@ _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | 2              | Information  | 4 |  AD Group Name: (AD Group Name)  |
 | 3              | Information  | 4 |  AD Group Members: (AD Group Members Display Name)  |
 
-### Get Assigned Volume _in development_
+### Get Assigned Volume
 _This event occurs when using Dynamic Analyst Assignment and performing assignment based on which Analyst in the Group has the lowest volume of active Work Items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 |  (User's Display Name) : (AssignedCount)  |
 
-### Set Assigned To per Support Group _in development_
+### Set Assigned To per Support Group
 _This event occurs when using Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -182,7 +182,7 @@ _These events occur if you are performing language translation with Azure Speech
 | 0              | Information  | 4 | Source Language (2 letter language code) Target Language: (2 letter language code) Text to Translate: (emailBody) Translated Text: (translated emailBody) | 
 | 1              | Error | 3 | (dynamic based on the error)  |
 
-### Azure Cognitive Services: Language Identification _in development_
+### Azure Cognitive Services: Language Identification
 _These events occur if you are performing language translation with Azure Speech Services._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
