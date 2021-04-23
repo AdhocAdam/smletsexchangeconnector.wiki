@@ -67,14 +67,19 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Exc
 ![Capture](https://user-images.githubusercontent.com/6636040/76481379-513c8900-63df-11ea-9e57-33babeb841f0.PNG)
 ![215x215](https://user-images.githubusercontent.com/6636040/76481531-bd1ef180-63df-11ea-979e-68d28c48f021.png)
 
-5. Choose the APIs the app can leverage.
+5. Go to the "Authentication" tab
+- Change "Allow public client flows" to Yes
+
+![Capture](https://user-images.githubusercontent.com/6636040/115889612-b4d61a00-a419-11eb-8e07-0d8e8b6fa0c8.PNG)
+
+6. Choose the APIs the app can leverage.
 - Select "API Permissions" and then click "Add a permission"
 - Select "Microsoft Graph", then choose "Delegated Permissions", search for "EWS.AccessAsUser.All"
 - Select it and then click "Add permissions"
 
 ![azurepermissionconfig](https://user-images.githubusercontent.com/6636040/113810290-8674f100-972f-11eb-8121-f261f488e15f.PNG)
 
-6. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
+7. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
 - Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
     - By choosing this approach, you are enabling EWS access for all users in your organization
 - Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_.
