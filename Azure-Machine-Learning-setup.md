@@ -1,4 +1,4 @@
-### Note: Microsoft now refers to many of the following concepts as Azure Machine Learning Studio (classic). This is due to the currently available Azure Machine Learning (Preview). While preview _should be_ a similar experience it has not been tested. You can read about the differences of the two platforms [here](https://docs.microsoft.com/en-us/azure/machine-learning/compare-azure-ml-to-studio-classic).
+### Note: Microsoft now refers to many of the following concepts as Azure Machine Learning Studio (classic). This is due to the newer version available through the Azure Portal known as Azure Machine Learning. You can read about the differences of the two platforms [here](https://docs.microsoft.com/en-us/azure/machine-learning/compare-azure-ml-to-studio-classic).
 
 
 
