@@ -70,7 +70,7 @@ _These events appear if you are using multi-mailbox functionality_
 | 4              | Information  | 1 | Redirection from known mailbox: (CC/MultiMailbox match).  Found in CC field.  Using custom templates. |
 | 5              | Warning      | 2 | No redirection from known mailbox.  Using Default templates" |
 
-### New Work Item
+### New Work Item (development - Event 3+)
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
