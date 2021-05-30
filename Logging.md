@@ -142,7 +142,7 @@ _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | 3              | Information  | 4             |  AD Group Members: (AD Group Members Display Name)  |
 | 4              | Warning      | 2             |  (dynamic based on the error)  |
 
-### Get Tier Membership
+### Get Tier Membership (development)
 _This event typically occurs if are reserving [take] functionality to only members of the Work Item's currently assigned group_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
