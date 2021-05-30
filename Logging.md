@@ -159,15 +159,16 @@ _This event typically occurs if are reserving [take] functionality to only membe
 _This event occurs when using Dynamic Analyst Assignment and performing assignment based on which Analyst in the Group has the lowest volume of active Work Items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
-| 0              | Information  | 4 |  (User's Display Name) : (AssignedCount)  |
+| 0              | Information  | 4             |  (User's Display Name) : (AssignedCount) |
 
-### Set Assigned To per Support Group
+### Set Assigned To per Support Group (development - Event 3+)
 _This event occurs when using Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 1 |  Using Dynamic Analyst Assignment: (Random, OOORandom, Volume, OOOVolume)  |
 | 1              | Error        | 3 |  (dynamic assignment type) is not supported. No user will be assigned to (Work Item ID). Please use the Settings UI to properly set this value."  |
 | 2              | Information  | 4 |  Assigned (Work Item ID) to (Domain\Username)  |
+| 3              | Warning      | 4 |  he Assigned To User could not be set on (Work Item ID) Using Template: (Template Display Name). This Template either does not have a Support Group defined that corresponds to a mapped Cireson Portal Group Mapping OR the Template being used/was copied from an OOB SCSM Template  |
 
 ### AI Option 1: Sentiment Analysis
 _These events occur if you are using Azure Cognitive Services to detect the perceived attitude (sentiment) of the email to dynamically drive the creation of an Incident or Service Request. A lower score leans towards negative sentiment (Incident), while a higher score leans toward positive sentiment (Service Request)_
