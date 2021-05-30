@@ -87,9 +87,9 @@ _These events define updates to Work Items that currently exist in Service Manag
 | :------------: | :----------: | :------------:| :----------- |
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
-| 5              | Warning      | 2 | (Work Item ID) could not be Resolved By (User Display Name). |
-| 6              | Warning      | 2 | (Work Item ID) could not be taken by- (User Display Name). |
-| 7              | Warning      | 2 | (User Display Name) could not be related to (Work Item ID). |
+| 3              | Warning      | 2 | (Work Item ID) could not be Resolved By (User Display Name). |
+| 4              | Warning      | 2 | (Work Item ID) could not be taken by- (User Display Name). |
+| 5              | Warning      | 2 | (User Display Name) could not be related to (Work Item ID). |
 
 ### Get Parent Work Item
 _When working with Activities, this function is called to determine the Parent most Work Item_
