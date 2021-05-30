@@ -77,13 +77,19 @@ _These events define when an email without a [Work Item] in the subject will cre
 | 0              | Information  | 4 | Creating (workitem type) From: (the sender) CC Users: (email addresses on cc) Title: (email subject)   |
 | 1              | Information  | 4 | User Relationships for (email subject) Affected user: (AffectedUser DisplayName) Related Users (Related Users Display Name comma seperated) |
 | 2              | Information  | 4 | Created ID: (workitem id) Title: (work item title) Affected User: (affected user displayname) Related Users: (related users display names)   |
+| 3              | Warning      | 2 | The Created By User for (workitem id) could not be set. |
+| 4              | Warning      | 2 | The Affected User for (workitem id) could not be set. |
 
-### Update Work Item
+
+### Update Work Item (development - Event 5+)
 _These events define updates to Work Items that currently exist in Service Manager_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 1              | Information  | 4 | (keyword action vs. comment)  |
 | 2              | Information  | 4 | Voting on (Review Activity ID) SCSM User: (voting user) Vote: (approve, reject, or keyword not matched)  |
+| 5              | Warning      | 2 | (Work Item ID) could not be Resolved By (User Display Name). |
+| 6              | Warning      | 2 | (Work Item ID) could not be taken by- (User Display Name). |
+| 7              | Warning      | 2 | (User Display Name) could not be related to (Work Item ID). |
 
 ### Get Parent Work Item
 _When working with Activities, this function is called to determine the Parent most Work Item_
