@@ -81,7 +81,7 @@ _These events define when an email without a [Work Item] in the subject will cre
 | 4              | Warning      | 2 | The Affected User for (workitem id) could not be set. |
 
 
-### Update Work Item (development - Event 5+)
+### Update Work Item (development - Event 3+)
 _These events define updates to Work Items that currently exist in Service Manager_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
