@@ -136,10 +136,17 @@ _These events occur if you have enabled the Merge Replies functionality_
 _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
-| 0              | Information  | 4 |  Get AD Group Associated with enum: (SCSM Tier Enum Id)  |
-| 1              | Information  | 4 |  Get SCSM object/Group for: (SCSM Group Id)  |
-| 2              | Information  | 4 |  AD Group Name: (AD Group Name)  |
-| 3              | Information  | 4 |  AD Group Members: (AD Group Members Display Name)  |
+| 0              | Information  | 4             |  Get AD Group Associated with enum: (SCSM Tier Enum Id)  |
+| 1              | Information  | 4             |  Get SCSM object/Group for: (SCSM Group Id)  |
+| 2              | Information  | 4             |  AD Group Name: (AD Group Name)  |
+| 3              | Information  | 4             |  AD Group Members: (AD Group Members Display Name)  |
+| 4              | Warning      | 2             |  (dynamic based on the error)  |
+
+### Get Tier Membership
+_This event typically occurs if are reserving [take] functionality to only members of the Work Item's currently assigned group_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Warning      | 2             |  (dynamic based on the error)  |
 
 ### Get Assigned Volume
 _This event occurs when using Dynamic Analyst Assignment and performing assignment based on which Analyst in the Group has the lowest volume of active Work Items_
