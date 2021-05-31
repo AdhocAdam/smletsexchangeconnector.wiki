@@ -201,6 +201,16 @@ _These events occur if you have used trained AML with your Data Warehouse so AML
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | (All predictions are written into the log event)
 | 1              | Error | 3 | (dynamic based on the error e.g. the AML Web Service could not be contacted, etc.)  |
+| 2              | Information  | 4 | _work item type (string, IR/SR) prediction not written_
+| 3              | Information  | 4 | _work item type (decimal, %) confidence score not written_
+| 4              | Information  | 4 | _work item classificiation (enum) score not written_
+| 5              | Information  | 4 | _work item support group (decimal, %) confidence not written_
+| 6              | Information  | 4 | _work item support group (enum) prediction not written_
+| 7              | Information  | 4 | _work item classification (enum) not written_
+| 8              | Information  | 4 | _support group not set_
+| 9              | Information  | 4 | _classification not set_
+| 10             | Information  | 4 | _impacted configuration item not related to work item_
+
 
 ### Azure Cognitive Services: Translation
 _These events occur if you are performing language translation with Azure Speech Services._
