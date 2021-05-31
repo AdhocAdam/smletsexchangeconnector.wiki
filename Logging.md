@@ -110,11 +110,17 @@ _These events occur when a lookup is performed against an email address to a use
 | 1              | Warning | 2 | Address: (email address) could not be matched to a user in SCSM  |
 
 ### Attach Email to Work Item (development)
-_This event typically occurs if you have opted to attach email to work items_
+_This event occurs if you have opted to attach email to work items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Warning      | 2             |  Email from (sender) on (workitemId) was not attached. Current Attachment Count: (currentCount)/(maxAttachments). File Size/Allowed Size: (currentFileSize)/(allowedFileSize)  |
 | 1              | Warning      | 2             |  Email from (sender) on (workitemId) could not be attached. (dynamic based on the error)  |
+
+### Attach File to Work Item (development)
+_This event occurs when File Attachments are added from an email_
+| Event ID       | Severity     | Logging Level | Message (variables) |
+| :------------: | :----------: | :------------:| :----------- |
+| 0              | Warning      | 2             |  A File Attachment from (sender) could not be added to (Work Item ID). (dynamic based on the error)"  |
 
 ### Create a New User
 _These events only occur if you have opted to create new users when the email address can't be matched to a user in SCSM_
