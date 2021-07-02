@@ -8,7 +8,13 @@ The Custom Events script (smletsExchangeConnector_customEvents.ps1) is an option
 * Invoke-AfterRejected
 * Invoke-BeforeAttachFiles
 
-And many more!
+## **Enabling Custom Events**
+
+Starting with v2.x of the connector you can configure Custom Events through the Settings UI. To do so, head over to the DLL form within the Settings UI. Then in the Custom Events Path, you must Dot Source the location of the custom events script. For example:
+
+. C:\pathtoevents\smletsExchangeConnector_customEvents.ps1
+
+**NOTE:** The leading dot + space matters! Dot Sourcing allows the SMLets Exchange Connector PowerShell to load custom events within the current context of the script's execution. Thus enabling use of variables contextually when your Custom Events are called. You can read more about dot sourcing [here](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1#dot-sourcing-operator-).
 
 ## **Invoke-AfterTake**
 
