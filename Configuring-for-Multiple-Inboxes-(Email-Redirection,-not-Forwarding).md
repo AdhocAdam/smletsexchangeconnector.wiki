@@ -1,5 +1,3 @@
-**Configuring for Multiple Inboxes (Email Redirection, not Forwarding)**
-
 Apart from the numerous features the SMLets Exchange Connector features over the stock connector, a huge one introduced by [TomH-OpsDev](https://github.com/TomH-OpsDev) is the ability for the connector to process several different inboxes as though they were a _single_ inbox. This not only results in a significant performance gain for core SCSM, but the connector can also apply unique templates to redirected mail all in a single connector. Fortunately this is relatively easy to setup with the Exchange Administration UI in a few clicks. Alternatively, it can be configured directly through Active Directory/PowerShell.
 
 For those looking to understand the technical email hair being split:
