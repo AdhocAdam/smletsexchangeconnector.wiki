@@ -17,6 +17,7 @@ Starting with v2.x of the connector you can configure Custom Events through the 
 **NOTE:** The leading dot + space matters! Dot Sourcing allows the SMLets Exchange Connector PowerShell to load custom events within the current context of the script's execution. Thus enabling use of variables contextually when your Custom Events are called. You can read more about dot sourcing [here](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.1#dot-sourcing-operator-).
 
 ## **Invoke-AfterTake**
+### _Notifying your peers that you invoked Take_
 
 For example, let's say you want to notify the members of a Support Group _after_ someone Takes a Work Item. You can introduce the following PowerShell inside that function. Since the function occurs within the context of the connector's _Update-WorkItem_ function all of the variables are there for use. Examples of further customization could be things like introducing a custom HTML template that is called to maintain consistency with the look of your notifications.
 
