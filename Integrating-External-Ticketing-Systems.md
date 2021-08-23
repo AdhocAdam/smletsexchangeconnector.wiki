@@ -46,4 +46,5 @@ switch -Regex ($subject)
 }
 ```
 
-Need help creating your own regex? Head over to [regexr.com](https://regexr.com/)
+Need help creating your own regex? Head over to [regexr.com](https://regexr.com/)  
+Looking for a run down of Message Classes? Check out this [Microsoft doc](https://docs.microsoft.com/en-us/office/vba/outlook/concepts/forms/item-types-and-message-classes)
