@@ -1,4 +1,4 @@
-There a few ways you can configure this script to replace the stock Exchange Connector, the following will walk you through setting it up locally on your Workflow server through Task Scheduler or by using Azure Automation courtesy of a Cireson blog on the topic.
+There a few ways you can configure this script to replace the stock Exchange Connector, the following will walk you through setting it up locally on your Workflow server through Task Scheduler, using the native Service Manager workflow engine, or using Azure Automation courtesy of a Cireson blog on the topic.
 
 Regardless of the deployment strategy you choose, please ensure that:
 - When choosing your Incident, Service Request, Change Request, or Problem Request templates for either the primary or secondary mailboxes - **do not** use any Templates that come out of box with SCSM. Instead make sure you use or create your own custom Templates (e.g. Library -> Create Template). If you previously created your own custom Templates for use with the original Exchange Connector those are acceptable to use here.
