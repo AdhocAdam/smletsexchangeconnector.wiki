@@ -27,7 +27,7 @@ $ciresonPortalPassword = ""
 $htmlSuggestionTemplatePath = "c:\smletsexchangeconnector\htmlEmailTemplates\"
 ```
 
-**Version 2.x**  
+**Version 2.x and up**  
 In the Settings MP (v2), configuration takes place in the Administration -> Settings -> SMLets Exchange Connector UI. Like the version before it, head first into "DLL" and define the path to the HTML Templates. Then head into the "Cireson" tab and define the settings similar to the above (v1).
 
 ## **Customizing the Templates**  
