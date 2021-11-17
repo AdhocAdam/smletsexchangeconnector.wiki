@@ -58,4 +58,10 @@ Message Classes are behind the scenes descriptors for the type of message being 
 
 You can view Message Classes in Outlook by navigating to "View", then "View Settings", click "Columns", and then on the left side of Available Columns scroll until you find "Message Class". Add this field to the right underneath "Subject" but before "From". When you click OK you'll see that your Outlook view has been updated to show the type or Message Class of the item in your inbox.
 
+![Outlook View Settings](https://user-images.githubusercontent.com/6636040/142298147-9972e399-2045-4241-872e-76d7e55f5dd9.PNG)
+
+![Outlook View Settings](https://user-images.githubusercontent.com/6636040/142298163-f4e52cee-70cd-4803-8f40-cea6d9c92fdd.PNG)
+
+![Outlook View Settings Adding and Removing Columns](https://user-images.githubusercontent.com/6636040/142298165-c82a30bd-2a96-478d-9415-5327ca3e5b54.PNG)
+
 ![Outlook Inbox view showing Message Class](https://user-images.githubusercontent.com/6636040/142297893-50e30577-60b8-42b3-9abb-a85f11577ef2.PNG)
