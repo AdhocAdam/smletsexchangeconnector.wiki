@@ -48,3 +48,12 @@ switch -Regex ($subject)
 
 Need help creating your own regex? Head over to [regexr.com](https://regexr.com/)  
 Looking for a run down of Message Classes? Check out this [Microsoft doc](https://docs.microsoft.com/en-us/office/vba/outlook/concepts/forms/item-types-and-message-classes)
+
+### Understanding Messages Classes 
+Message Classes are behind the scenes descriptors for the type of message being sent. Whether it be an email, encrypted email or meeting request. The following are such examples:
+- Emails: IPM.Note
+- Encrypted Emails: IPM.Note.SMIME
+- Meetings: IPM.Schedule.Meeting.Request
+- Meeting Cancellations: IPM.Schedule.Meeting.Canceled
+
+You can view Message Classes in Outlook by navigating to "View", then "View Settings", click "Columns", and then on the left side of Available Columns scroll until you find "Message Class". Add this field to the right underneath "Subject" but before "From". When you click OK you'll see that your Outlook view has been updated to show the type or Message Class of the item in your inbox.
