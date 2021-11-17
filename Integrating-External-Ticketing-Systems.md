@@ -57,3 +57,5 @@ Message Classes are behind the scenes descriptors for the type of message being 
 - Meeting Cancellations: IPM.Schedule.Meeting.Canceled
 
 You can view Message Classes in Outlook by navigating to "View", then "View Settings", click "Columns", and then on the left side of Available Columns scroll until you find "Message Class". Add this field to the right underneath "Subject" but before "From". When you click OK you'll see that your Outlook view has been updated to show the type or Message Class of the item in your inbox.
+
+![Outlook Inbox view showing Message Class](https://user-images.githubusercontent.com/6636040/142297893-50e30577-60b8-42b3-9abb-a85f11577ef2.PNG)
