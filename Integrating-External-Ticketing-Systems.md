@@ -46,10 +46,75 @@ switch -Regex ($subject)
 }
 ```
 
-Need help creating your own regex? Head over to [regexr.com](https://regexr.com/)  
-Looking for a run down of Message Classes? Check out this [Microsoft doc](https://docs.microsoft.com/en-us/office/vba/outlook/concepts/forms/item-types-and-message-classes)
+## Building Regular Expressions
 
-### Understanding Messages Classes 
+If you're not familiar with using regular expressions within PowerShell, they can feel like a completely different language. But when it comes to matching text patterns, they are the goto tool of choice. So how can you quickly build match patterns with minimal regex experience? Let's start with some examples so you can get started fast.
+
+Let's say you watch to match:
+- **[IR1354]**
+
+    Square brackets are special character within regular expressions, so we need to ensure the square bracket is taken literally. This can be done with a blackslash 
+    ```regex
+    \[
+    \]
+    ```
+    We need to match some very specific text. We can use square brackets to look for I and R as opposed to any letter
+    ```regex
+    [I][R]
+    ```
+    We need to match any number **[0-9]**, of any length **+**
+    ```regex
+    [0-9]+
+    ```
+
+    Now let's put it all together:
+    ```regex
+    \[[I][R][0-9]+\]
+    ```
+
+- **[RANDOMTEXT1354]**
+
+    Square brackets are special character to regular expressions, so we need to ensure the square bracket is taken literally. This can be done with a blackslash 
+    ```regex
+    \[
+    \]
+    ```
+    We need to match some unknown amount of letters **[A-Z]**, of any length **+**.
+    ```regex
+    [A-Z]+
+    ```
+    We need to match any number **[0-9]**, of any length **+**
+    ```regex
+    [0-9]+
+    ```
+
+    Now let's put it all together:
+    ```regex
+    \[[A-Z]+[0-9]+\]
+    ```
+
+- **CASE#09734985**
+
+    We need to match the word CASE
+    ```regex
+    [C][A][S][E]
+    ```
+    We need to match a # sign
+    ```regex
+    [#]
+    ```
+    We need to match any number **[0-9]**, of any length **+**
+    ```regex
+    [0-9]+
+    ```
+
+    Now let's put it all together:
+    ```regex
+    [C][A][S][E][#][0-9]+
+    ```
+Need help creating your own regex? Head over to [regexr.com](https://regexr.com/).
+
+## Understanding Messages Classes 
 Message Classes are behind the scenes descriptors for the type of message being sent. Whether it be an email, encrypted email or meeting request. The following are such examples:
 - _Emails_: IPM.Note
 - _Encrypted Emails_: IPM.Note.SMIME
@@ -65,3 +130,5 @@ You can view Message Classes in Outlook by navigating to "View", then "View Sett
 ![Outlook View Settings Adding and Removing Columns](https://user-images.githubusercontent.com/6636040/142298165-c82a30bd-2a96-478d-9415-5327ca3e5b54.PNG)
 
 ![Outlook Inbox view showing Message Class](https://user-images.githubusercontent.com/6636040/142297893-50e30577-60b8-42b3-9abb-a85f11577ef2.PNG)
+
+Looking for a run down of Message Classes? Check out this [Microsoft doc](https://docs.microsoft.com/en-us/office/vba/outlook/concepts/forms/item-types-and-message-classes)
