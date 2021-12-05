@@ -63,4 +63,6 @@ $smexcoSettingsMP = ((Get-SCSMObject -Class (Get-SCSMClass -Name "SMLets.Exchang
 $smexcoSettingsMP.WorkflowEmailAddress
 ```
 
-Interested in a deployed, practical example of this? Check out the following [Pull Request](https://github.com/AdhocAdam/smletsexchangeconnector/pull/260/files) that executes the above steps to introduce a checkbox.
+Interested in a deployed, practical example of this? Check out the following [Pull Request](https://github.com/AdhocAdam/smletsexchangeconnector/pull/260/files) that executes the above steps to introduce a checkbox on a page (Wizard Step).
+
+Need to add a whole new page (Wizard Step)? Make sure to include it in the SMLetsExchangeConnectorSettingsUI.csproj file as seen on this [Pull Request](https://github.com/AdhocAdam/smletsexchangeconnector/pull/281/files)
