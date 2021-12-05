@@ -13,7 +13,7 @@ Once you've done this, head into the connector's core processing loop seen [here
 
 Just like the stock SCSM classes, here we're looking against Incidents whose "ThirdPartyTicketID" property equals the incoming CASE#456456 style formatting. If its found, the SCSM Incident's Action Log is updated. If it isn't found, a New Incident is created and it's "ThirdPartyTicketID" property set so that subsequent (or even the same) run of connector can process updates.
 
-But if you're looking to do some sanity checking before pushing to production, you can use the following PowerShell script to locally test your match criteria and ensure that you only return a single result.
+But if you're looking to do some sanity checking before pushing to production, you can use the following PowerShell script to locally test your match criteria and ensure that you only return a **single** result.
 
 ```powershell
 $subject = "this is about [CASE#0738454]"
