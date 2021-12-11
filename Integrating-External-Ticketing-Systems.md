@@ -118,6 +118,7 @@ Need help creating your own regex? Head over to [regexr.com](https://regexr.com/
 Message Classes are behind the scenes descriptors for the type of message being sent. Whether it be an email, encrypted email or meeting request. The following are such examples:
 - _Emails_: IPM.Note
 - _Encrypted Emails_: IPM.Note.SMIME
+- _Digitally Signed Emails_: IPM.Note.SMIME.MultipartSigned
 - _Meetings_: IPM.Schedule.Meeting.Request
 - _Meeting Cancellations_: IPM.Schedule.Meeting.Canceled
 
