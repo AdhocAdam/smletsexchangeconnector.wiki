@@ -112,6 +112,20 @@ Let's say you watch to match:
     ```regex
     [C][A][S][E][#][0-9]+
     ```
+
+Want to use PowerShell to quickly assemble some skeleton Regex?
+```powershell
+$var = "CASE#"
+$letters = $var.ToCharArray()
+$regex = @()
+foreach ($letter in $letters)
+{
+    $regex += "[" + $letter + "]"
+}
+
+$regex -join ""
+```
+
 Need help creating your own regex? Head over to [regexr.com](https://regexr.com/).
 
 ## Understanding Messages Classes 
