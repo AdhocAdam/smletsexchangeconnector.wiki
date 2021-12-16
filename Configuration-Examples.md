@@ -111,7 +111,8 @@ Here you'll need to:
 - Paste in your Azure Application/Client ID
 - Set the Autodiscover URL to https://outlook.office365.com/EWS/Exchange.asmx
 
-Finally, going the OAuth 2.0 route requires the SCSM Workflow credentials to be passed into the username/password variables in the script. If you are choosing to run the connector outside of the SCSM Workflow Engine as detailed in Scenario 4 below. As best practice, credentials should not be stored as plain text directly within the connector. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
+### Optional: Alternative Authentication:
+If you opt to not use native the SCSM Workflow engine to run the connector, you must supply credentials to the connector for OAuth 2.0 to function. Again, if you are **not** using the SCSM Workflow Engine to run the script, you need to get the credentials in the script. As best practice, credentials should not be stored as plain text directly within the connector. So depending on the deployment approach (Task Scheduler, SMA, or Azure Automation) your configuration will vary.
 - **Task Scheduler**: Using the Microsoft Secrets Management module, you can store and retrieve secrets from the local credential vault. 
 ```powershell
 #As an administrator on the server running the connector, run the following commands to update PowerShellGet and deploy the Microsoft Secrets Management module
