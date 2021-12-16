@@ -12,7 +12,7 @@ Regardless of the deployment strategy you choose, please ensure that:
             Install-WindowsFeature RSAT-AD-PowerShell
         ```        
 
-## **Scenario 1: Task Scheduler**
+# **Scenario 1: Task Scheduler**
 
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
 
