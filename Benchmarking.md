@@ -2,7 +2,7 @@ All tests are performed with identical hardware configurations:
 _**Function**_ _(Cores x Memory)_  
 **Domain Controller (Server Core):** 1x512mb  
 **SQL Server:** 1x6  
-**SCSM 2012 R2 WF Server:** 2x4  
+**SCSM WF Server:** 2x4  
 **Exchange:** 1x4  
 
 In this configuration using the PowerShell's Measure-Command, 500 Incidents defining Title, Description, Affected User, and Created User were created in:  
