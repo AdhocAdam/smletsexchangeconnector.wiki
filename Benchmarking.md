@@ -1,4 +1,4 @@
-All tests are performed with identical hardware configurations:
+All tests are performed with identical hardware configurations:  
 _**Function**_ _(Cores x Memory)_  
 **Domain Controller (Server Core):** 1x512mb  
 **SQL Server:** 1x6  
