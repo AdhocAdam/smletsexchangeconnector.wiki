@@ -1,4 +1,4 @@
-### v1.2beta
+All tests are performed with identical hardware configurations:
 _**Function**_ _(Cores x Memory)_  
 **Domain Controller (Server Core):** 1x512mb  
 **SQL Server:** 1x6  
@@ -6,6 +6,8 @@ _**Function**_ _(Cores x Memory)_
 **Exchange:** 1x4  
 
 In this configuration using the PowerShell's Measure-Command, 500 Incidents defining Title, Description, Affected User, and Created User were created in:  
+
+### v1.2beta
 Minutes: 4  
 Seconds: 39  
 Milliseconds: 16  
@@ -15,13 +17,6 @@ TotalMilliseconds: 279016.6746
 
 
 ### v3.0.0-Beta1 using SCSM Workflow Engine
-_**Function**_ _(Cores x Memory)_  
-**Domain Controller (Server Core):** 1x512mb  
-**SQL Server:** 1x6  
-**SCSM WF Server:** 2x4  
-**Exchange:** 1x4  
-
-In this configuration using the PowerShell's Measure-Command, 500 Incidents defining Title, Description, Affected User, and Created User were created in:  
 Minutes: 4  
 Seconds: 24  
 Milliseconds: 788  
@@ -30,13 +25,6 @@ TotalSeconds: 264.788534
 TotalMilliseconds: 264788.534
 
 ### v4.0.0 using SCSM Workflow Engine
-_**Function**_ _(Cores x Memory)_  
-**Domain Controller (Server Core):** 1x512mb  
-**SQL Server:** 1x6  
-**SCSM WF Server:** 2x4  
-**Exchange:** 1x4  
-
-In this configuration using the PowerShell's Measure-Command, 500 Incidents defining Title, Description, Affected User, and Created User were created in:  
 Minutes: 3  
 Seconds: 57  
 Milliseconds: 866  
