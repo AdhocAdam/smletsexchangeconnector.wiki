@@ -88,3 +88,8 @@ function Invoke-ValidDigitalSignatureAction
     }
 }
 ```
+
+## **Invoke-CustomRuleAction**
+### _Sync a vendor's ticketing system, external alerting tool, manage Invoices/Purchase Orders, etc._
+
+With v4+ of the connector you can introduce Custom Rules to process emails that **do not match** known SCSM Work Item patterns to create or update Work Items _or_ Configuration Items. Read more over here on [Integrating External Ticketing Systems](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Integrating-External-Ticketing-Systems)
