@@ -4,7 +4,7 @@ Whether it be an vendor's custom ticket pattern, a monitoring system's alerts, a
 - **Message Class**: The class of message that you need to parse ([more on this below](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Integrating-External-Ticketing-Systems#understanding-messages-classes))
 - **Message Part**: Whether to look in the Subject or the Body for a specific text pattern
 - **Regex**: The regular expression used to identify the pattern
-- **Create/Update**: When the pattern is found, what type of SCSM Item should be Created and/or Updated? Out of box, you can choose IR, SR, CR, PR, or RR. You can optionally override these values to full SCSM Class names so as to drive wholly custom processing with your own PowerShell and Custom Events. (more on custom processing below)
+- **Create/Update**: When the pattern is found, what type of SCSM Item should be Created and/or Updated? Out of box, you can choose IR, SR, CR, PR, or RR. You can optionally override these values to full SCSM Class names so as to drive wholly custom processing with your own PowerShell and Custom Events. ([more on custom processing below](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Integrating-External-Ticketing-Systems#create-or-update))
 - **Property to write/match against**: When the pattern is found, the SMLets Exchange Connector will write the value to this field so subsequent updates can be performed and keyed off of this. For Work Items, it's recommended to create a Class Extension for that class such as "ExternalTicketID" or "ThirdPartyTicketID".
 
 ## Understanding Messages Classes 
