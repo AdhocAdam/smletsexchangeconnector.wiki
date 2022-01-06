@@ -176,7 +176,7 @@ switch ($definedClass.Name)
             }
             else
             {
-                $vendor = New-SCSMObject -Class $vendorClass -PropertyHashtable @{"Name" = $senderDomain; "DisplayName" = $senderDomain} -passthru
+                $vendor = New-SCSMObject -Class $vendorClass -PropertyHashtable @{"Name" = $senderDomain; "DisplayName" = $senderDomain} -PassThru
                 New-SCSMRelationshipObject -Source $invoice -Relationship $invHasVendorRel -Target $vendor -Bulk
             }
 
