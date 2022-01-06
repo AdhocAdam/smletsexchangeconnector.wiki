@@ -146,7 +146,7 @@ Now anytime the \[[C][A][S][E][#][0-9]+\] pattern matches and the email is from 
 
 ```powershell
 #get the class based on what was defined in the Settings UI
-$definedClass = Get-SCSMClass -name $customWIPattern.CustomRuleItemType + "$"
+$definedClass = Get-SCSMClass -name ($customWIPattern.CustomRuleItemType + "$")
 
 #switch statement based on the Name of the Class
 switch ($definedClass.Name)
