@@ -104,7 +104,7 @@ But if you're looking to do more than what's available out of box, you can inste
 Next, let's paste in the following PowerShell:
 ```powershell
 #get the class based on what was defined in the Settings UI
-$definedClass = Get-SCSMClass -name $customWIPattern.CustomRuleItemType + "$"
+$definedClass = Get-SCSMClass -name ($customWIPattern.CustomRuleItemType + "$")
 
 #switch statement based on the Name of the Class
 switch ($definedClass.Name)
