@@ -181,7 +181,7 @@ switch ($definedClass.Name)
             }
 
             #add the email to the Invoice
-            Add-FileToSCSMObject -message $email -smobject $invoice
+            Add-EmailToSCSMObject -message $email -smobject $invoice
         }
 
         #log the event
