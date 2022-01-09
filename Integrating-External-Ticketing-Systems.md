@@ -183,6 +183,11 @@ switch ($definedClass.Name)
             #add the email to the Invoice
             Add-EmailToSCSMObject -message $email -smobject $invoice
         }
+        else
+        {
+            #the Invoice exists, attach the Email to the Invoice
+            $email.Attachments | ForEach-Object {Add-FileToSCSMObject -attachment $_ -smobject $invoice}
+        }
 
         #log the event
         New-SMEXCOEvent -Source CustomEvents -EventID 2010 -Severity Information -LogMessage "Created Invoice $($matches[0]) from email."
