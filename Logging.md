@@ -60,6 +60,26 @@ _These events appear if you are are processing digitally signed and/or encrypted
 | 3              | Warning      | 2 | Digital signature could not be verified |
 | 4              | Error      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
 
+### Custom Rules
+_These events appear if you are using Custom Rules (v4+)_
+| Event ID          | Severity     | Logging Level | Message (variables) |
+| :---------------: | :----------: | :------------: | :----------- |
+| 0                 | Information  | 4 | ???   |
+| 1                 | Information  | 4 | ???   |
+| 2                 | Information  | 4 | ???   |
+| 3                 | Information  | 4 | ???   |
+| 4                 | Information  | 4 | ???   |
+| 5                 | Information  | 4 | ???   |
+| 6                 | Information  | 4 | ???   |
+| 7                 | Information  | 4 | ???   |
+| 8                 | Information  | 4 | ???   |
+| 9                 | Information  | 4 | ???   |
+| 10                | Information  | 4 | ???   |
+| 11                | Information  | 4 | ???   |
+| 12                | Information  | 4 | ???   |
+| 13                | Information  | 4 | ???   |
+
+
 ### Multi-Mailbox (Get-TemplatesByMailbox)
 _These events appear if you are using multi-mailbox functionality_
 | Event ID       | Severity     | Logging Level | Message (variables) |
