@@ -62,7 +62,7 @@ _These events appear if you are are processing digitally signed and/or encrypted
 | 3              | Warning      | 2 | Digital signature could not be verified |
 | 4              | Error      | 3 | (dynamic based on the error raised by PowerShell e.g. the email could not be decrypted) |
 
-### Custom Rules
+### Custom Rules (Test-EmailPattern)
 _These events appear if you are using Custom Rules (v4+)_
 | Event ID          | Severity     | Logging Level | Message (variables) |
 | :---------------: | :----------: | :------------: | :----------- |
