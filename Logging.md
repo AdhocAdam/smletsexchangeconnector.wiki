@@ -90,7 +90,7 @@ _These events appear if you are using multi-mailbox functionality_
 | 4              | Information  | 1 | Redirection from known mailbox: (CC/MultiMailbox match).  Found in CC field.  Using custom templates. |
 | 5              | Warning      | 2 | No redirection from known mailbox.  Using Default templates" |
 
-### New Work Item
+### New Work Item (New-WorkItem)
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -101,7 +101,7 @@ _These events define when an email without a [Work Item] in the subject will cre
 | 4              | Warning      | 2 | The Affected User for (workitem id) could not be set. |
 
 
-### Update Work Item
+### Update Work Item (Update-WorkItem)
 _These events define updates to Work Items that currently exist in Service Manager_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -111,7 +111,7 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 4              | Warning      | 2 | (Work Item ID) could not be taken by- (User Display Name). |
 | 5              | Warning      | 2 | (User Display Name) could not be related to (Work Item ID). |
 
-### Get Parent Work Item
+### Get Parent Work Item (Get-SCSMWorkItemParent)
 _When working with Activities, this function is called to determine the Parent most Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -122,47 +122,47 @@ _When working with Activities, this function is called to determine the Parent m
 | 4              | Information  | 4 | [PROCESS] This is the top level parent  |
 | 5              | Information  | 4 | [PROCESS] Not the top level parent. Running against this object  |
 
-### Get SCSM User by Email Address
+### Get SCSM User by Email Address (Get-SCSMUserByEmailAddress)
 _These events occur when a lookup is performed against an email address to a user in SCSM. They occur when creating and updating Work Items in Service Manager._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Address: (email address) was matched to SCSM User: (domain\username)  |
 | 1              | Warning | 2 | Address: (email address) could not be matched to a user in SCSM  |
 
-### Attach Email to Work Item
+### Attach Email to Work Item (Attach-EmailToWorkItem)
 _This event occurs if you have opted to attach email to work items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Warning      | 2             |  Email from (sender) on (workitemId) was not attached. Current Attachment Count: (currentCount)/(maxAttachments). File Size/Allowed Size: (currentFileSize)/(allowedFileSize)  |
 | 1              | Warning      | 2             |  Email from (sender) on (workitemId) could not be attached. (dynamic based on the error)  |
 
-### Attach File to Work Item
+### Attach File to Work Item (Attach-FileToWorkItem)
 _This event occurs when File Attachments are added from an email_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Warning      | 2             |  A File Attachment from (sender) could not be added to (Work Item ID). (dynamic based on the error)"  |
 
-### Create a New User
+### Create a New User (Create-UserInCMDB)
 _These events only occur if you have opted to create new users when the email address can't be matched to a user in SCSM_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | New User created in SCSM. Username: (username)  |
 | 1              | Information  | 4 | New User: (username) successfully related to their new Notification: (email address)  |
 
-### Send Email from Workflow Account
+### Send Email from Workflow Account (Send-EmailFromWorkflowAccount)
 _These events occur if you are sending Suggestions for Knowledge Articles or Request Offerings for the Cireson Portal. They will also occur should you choose to leverage this function through Custom Events_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Email sent from Workflow account Subject: (email subject) Body: (email body)  |
 
-### Schedule Work Items
+### Schedule Work Items (Schedule-WorkItem)
 _These events occur if you are processing Outlook Meetings/Calendar Appointments_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 1 | Meeting scheduled for (work item id). Scheduled Start/End Times have been set.  |
 | 1              | Information  | 1 | Meeting cancelled for (work item id). Scheduled Start/End Times have been cleared.  |
 
-### Verify Work Item
+### Verify Work Item (Verify-WorkItem)
 _These events occur if you have enabled the Merge Replies functionality_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -171,7 +171,7 @@ _These events occur if you have enabled the Merge Replies functionality_
 | 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
 | 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
 
-### Get Tier Members
+### Get Tier Members (Get-TierMembers)
 _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -181,19 +181,19 @@ _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | 3              | Information  | 4             |  AD Group Members: (AD Group Members Display Name)  |
 | 4              | Warning      | 2             |  (dynamic based on the error)  |
 
-### Get Tier Membership
+### Get Tier Membership (Get-TierMembership)
 _This event typically occurs if are reserving [take] functionality to only members of the Work Item's currently assigned group_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Warning      | 2             |  (dynamic based on the error)  |
 
-### Get Assigned Volume
+### Get Assigned Volume (Get-AssignedToWorkItemVolume)
 _This event occurs when using Dynamic Analyst Assignment and performing assignment based on which Analyst in the Group has the lowest volume of active Work Items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4             |  (User's Display Name) : (AssignedCount) |
 
-### Set Assigned To per Support Group
+### Set Assigned To per Support Group (Set-AssignedToPerSupportGroup)
 _This event occurs when using Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -202,20 +202,20 @@ _This event occurs when using Dynamic Analyst Assignment_
 | 2              | Information  | 4 |  Assigned (Work Item ID) to (Domain\Username)  |
 | 3              | Warning      | 4 |  The Assigned To User could not be set on (Work Item ID) Using Template: (Template Display Name). This Template either does not have a Support Group defined that corresponds to a mapped Cireson Portal Group Mapping OR the Template being used/was copied from an OOB SCSM Template  |
 
-### AI Option 1: Sentiment Analysis
+### AI Option 1: Sentiment Analysis (Get-AzureEmailSentiment)
 _These events occur if you are using Azure Cognitive Services to detect the perceived attitude (sentiment) of the email to dynamically drive the creation of an Incident or Service Request. A lower score leans towards negative sentiment (Incident), while a higher score leans toward positive sentiment (Service Request)_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Azure Sentiment Score: (percent score) 
 | 1              | Error | 3 | (dynamic based on the error)  |
 
-### AI Option 2: Keyword Matching
+### AI Option 2: Keyword Matching (Test-KeywordsFoundInMessage)
 _These events occur if you are using keyword matching to create an Incident or Service Request based on words found in the email_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR) instead of: (default work item type IR/SR)  |
 
-### AI Option 3: Azure Machine Learning
+### AI Option 3: Azure Machine Learning (Get-AMLWorkItemProbability)
 _These events occur if you have used trained AML with your Data Warehouse so AML can 'think' and decide if an email should create an Incident/Service Request, the Support Group, the Classification, and the Impacted Configuration Items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -232,35 +232,35 @@ _These events occur if you have used trained AML with your Data Warehouse so AML
 | 10             | Error  | 3 | _impacted configuration item not related to work item_
 
 
-### Azure Cognitive Services: Translation
+### Azure Cognitive Services: Translation (Get-AzureEmailTranslation)
 _These events occur if you are performing language translation with Azure Speech Services._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Source Language (2 letter language code) Target Language: (2 letter language code) Text to Translate: (emailBody) Translated Text: (translated emailBody) | 
 | 1              | Error | 3 | (dynamic based on the error)  |
 
-### Azure Cognitive Services: Language Identification
+### Azure Cognitive Services: Language Identification (Get-AzureEmailLanguage)
 _These events occur if you are performing language translation with Azure Speech Services._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | (the email's identified 2 letter language code)  |
 | 1              | Information  | 4 | (dynamic based on the error)  |
 
-### Azure Cognitive Services: Text Analytics
+### Azure Cognitive Services: Text Analytics (Get-AzureEmailKeywords)
 _These events occur if you are using ACS to identify keywords in an email to either simplify Knowledge Base or Request Offering Suggestion Emails._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | Keywords identified from Azure: (keywords) | 
 | 1              | Error | 3 | (dynamic based on the error)  |
 
-### Azure Cognitive Services: Vision
+### Azure Cognitive Services: Vision (Get-AzureEmailImageAnalysis)
 _These events occur if you are using ACS to describe an image (tags) or extract text from an image (optical character recognition/OCR)._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4 | (extracted text) | 
 | 1              | Error | 3 | (dynamic based on the error)  |
 
-### Azure Cognitive Services: Speech
+### Azure Cognitive Services: Speech (Get-AzureSpeechEmailAudioText)
 _These events occur if you are converting wav/ogg files from audio to text using Azure Speech Services._
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
