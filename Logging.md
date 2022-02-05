@@ -90,7 +90,7 @@ _These events appear if you are using multi-mailbox functionality_
 | 4              | Information  | 1 | Redirection from known mailbox: (CC/MultiMailbox match).  Found in CC field.  Using custom templates. |
 | 5              | Warning      | 2 | No redirection from known mailbox.  Using Default templates" |
 
-### New Work Item (development - Event 3+)
+### New Work Item
 _These events define when an email without a [Work Item] in the subject will create a brand new Work Item_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -101,7 +101,7 @@ _These events define when an email without a [Work Item] in the subject will cre
 | 4              | Warning      | 2 | The Affected User for (workitem id) could not be set. |
 
 
-### Update Work Item (development - Event 3+)
+### Update Work Item
 _These events define updates to Work Items that currently exist in Service Manager_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -129,14 +129,14 @@ _These events occur when a lookup is performed against an email address to a use
 | 0              | Information  | 4 | Address: (email address) was matched to SCSM User: (domain\username)  |
 | 1              | Warning | 2 | Address: (email address) could not be matched to a user in SCSM  |
 
-### Attach Email to Work Item (development)
+### Attach Email to Work Item
 _This event occurs if you have opted to attach email to work items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Warning      | 2             |  Email from (sender) on (workitemId) was not attached. Current Attachment Count: (currentCount)/(maxAttachments). File Size/Allowed Size: (currentFileSize)/(allowedFileSize)  |
 | 1              | Warning      | 2             |  Email from (sender) on (workitemId) could not be attached. (dynamic based on the error)  |
 
-### Attach File to Work Item (development)
+### Attach File to Work Item
 _This event occurs when File Attachments are added from an email_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -171,7 +171,7 @@ _These events occur if you have enabled the Merge Replies functionality_
 | 3              | Warning | 2 | A File Attachment was found to merge this email with a known Work Item. But the Work Item could not be found.  |
 | 4              | Warning | 2 | A File Attachment was not found to merge this email with a known Work Item  |
 
-### Get Tier Members (development - Event 4+)
+### Get Tier Members
 _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -181,7 +181,7 @@ _This event typically occurs if you are performing Dynamic Analyst Assignment_
 | 3              | Information  | 4             |  AD Group Members: (AD Group Members Display Name)  |
 | 4              | Warning      | 2             |  (dynamic based on the error)  |
 
-### Get Tier Membership (development)
+### Get Tier Membership
 _This event typically occurs if are reserving [take] functionality to only members of the Work Item's currently assigned group_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -193,7 +193,7 @@ _This event occurs when using Dynamic Analyst Assignment and performing assignme
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 4             |  (User's Display Name) : (AssignedCount) |
 
-### Set Assigned To per Support Group (development - Event 3+)
+### Set Assigned To per Support Group
 _This event occurs when using Dynamic Analyst Assignment_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
@@ -215,7 +215,7 @@ _These events occur if you are using keyword matching to create an Incident or S
 | :------------: | :----------: | :------------:| :----------- |
 | 0              | Information  | 1 | Override keywords found in email. Will create: (work item type IR/SR) instead of: (default work item type IR/SR)  |
 
-### AI Option 3: Azure Machine Learning (development - Event 2+)
+### AI Option 3: Azure Machine Learning
 _These events occur if you have used trained AML with your Data Warehouse so AML can 'think' and decide if an email should create an Incident/Service Request, the Support Group, the Classification, and the Impacted Configuration Items_
 | Event ID       | Severity     | Logging Level | Message (variables) |
 | :------------: | :----------: | :------------:| :----------- |
