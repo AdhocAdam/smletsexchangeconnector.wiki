@@ -28,6 +28,8 @@ To use the function, you must declare:
     - shows when emails are sent from the workflow account (i.e. suggestion KA or RO)
     - Shows Azure events as they pertain to use of Cognitive Services or Machine Learning
 
+Note: By _default_ the Windows Event Log keeps 1mb of data per log. That means at most the SMLets Exchange Connector log will only ever total 1mb. If you wish to change this behavior, right click on the "SMLets Exchange Connector" Event Log in Event Viewer on your SCSM Workflow Server, select Properties, and then adjust as you so choose.
+
 Certain events not showing up? Make sure you're up to date with the [latest](https://github.com/AdhocAdam/smletsexchangeconnector/releases) version of the connector!
 
 ## Connector Events
