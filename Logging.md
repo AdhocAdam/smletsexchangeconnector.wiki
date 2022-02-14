@@ -70,16 +70,15 @@ _These events appear if you are using Custom Rules (v4+)_
 | 1                 | Information  | 1 | Evaluating Work Item Patterns.   |
 | 2                 | Information  | 1 | Building Email Subject Switch Pattern: (SWITCH STATEMENT)   |
 | 3                 | Information  | 1 | Building Email Body Switch Pattern: (SWITCH STATEMENT)   |
-| 4                 | Information  | ? | ???   |
-| 5                 | Information  | 1 | Email Subject Patten Search will either return true or the matched pattern: (RESULT)   |
-| 6                 | Error        | 3 | Email Subject Switch Pattern failed. Examine Event ID 2.   |
-| 7                 | Information  | 1 | Email Body Patten Search will either return true or the matched pattern: (RESULT)   |
-| 8                 | Error        | 3 | Email Subject Switch Pattern failed. Examine Event ID 3.   |
-| 9                 | Information  | 1 | The pattern matched a Custom Rule, but nothing was updated. Create a New Work Item of type (Custom Rule Type). Write (MATCHED PATTERN) into it's (CLASS PROPERTY) property so subsequent updates can be performed against it.   |
-| 10                | Information  | 1 | Evaluating Patterns for a custom defined Work/Config Item type.   |
-| 11                | Information  | 4 | A Pattern was matched for the Subject, but Custom Events are not being used. A Default Work Item will be created.   |
-| 12                | Information  | 4 | A Pattern was matched for the Body, but Custom Events are not being used. A Default Work Item will be created.   |
-| 13                | Information  | 1 | No Work Item or Config Item was created or updated through Custom Rules. Create a Default Work Item.   |
+| 4                 | Information  | 1 | Email Subject Patten Search will either return true or the matched pattern: (RESULT)   |
+| 5                 | Error        | 3 | Email Subject Switch Pattern failed. Examine Event ID 2.   |
+| 6                 | Information  | 1 | Email Body Patten Search will either return true or the matched pattern: (RESULT)   |
+| 7                 | Error        | 3 | Email Subject Switch Pattern failed. Examine Event ID 3.   |
+| 8                 | Information  | 1 | The pattern matched a Custom Rule, but nothing was updated. Create a New Work Item of type (Custom Rule Type). Write (MATCHED PATTERN) into it's (CLASS PROPERTY) property so subsequent updates can be performed against it.   |
+| 9                | Information  | 1 | Evaluating Patterns for a custom defined Work/Config Item type.   |
+| 10                | Information  | 4 | A Pattern was matched for the Subject, but Custom Events are not being used. A Default Work Item will be created.   |
+| 11                | Information  | 4 | A Pattern was matched for the Body, but Custom Events are not being used. A Default Work Item will be created.   |
+| 12                | Information  | 1 | No Work Item or Config Item was created or updated through Custom Rules. Create a Default Work Item.   |
 
 ### Multi-Mailbox (Get-TemplatesByMailbox)
 _These events appear if you are using multi-mailbox functionality_
