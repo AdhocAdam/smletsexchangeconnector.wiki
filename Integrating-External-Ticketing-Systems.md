@@ -7,6 +7,8 @@ Whether it be an vendor's custom ticket pattern, a monitoring system's alerts, a
 - **Create/Update**: When the pattern is found, what type of SCSM Item should be Created and/or Updated? Out of box, you can choose IR, SR, CR, PR, or RR. You can optionally override these values to full SCSM Class names so as to drive wholly custom processing with your own PowerShell and Custom Events. ([more on custom processing below](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Integrating-External-Ticketing-Systems#create-or-update))
 - **Property to write/match against**: When the pattern is found, the SMLets Exchange Connector will write the value to this field so subsequent updates can be performed and keyed off of this. For Work Items, it's recommended to create a Class Extension for that class such as "ExternalTicketID" or "ThirdPartyTicketID".
 
+_**PLEASE NOTE:** If you are using Multi-Mailbox + Custom Rules, Multi-Mailbox functionality will **always** take precedence if the email in question matches a Custom Rule Pattern. While this likelihood is small, it is never the less important to recognize. For example, if you have a Multi-Mailbox rule for "HR@domain.tld" that creates Service Requests and assigns them to your HR team, but the email subject/body matches a pattern for something else defined within Custom Rules the email will always generate the HR Service Request._
+
 ![SMLets Exchange Connector Settings Custom Rules configuration pane](https://user-images.githubusercontent.com/6636040/154318478-9cb6d4c5-9412-4507-8cac-7c16026728c6.PNG)
 
 ## Understanding Messages Classes 
