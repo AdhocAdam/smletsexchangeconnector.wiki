@@ -7,6 +7,8 @@ Whether it be an vendor's custom ticket pattern, a monitoring system's alerts, a
 - **Create/Update**: When the pattern is found, what type of SCSM Item should be Created and/or Updated? Out of box, you can choose IR, SR, CR, PR, or RR. You can optionally override these values to full SCSM Class names so as to drive wholly custom processing with your own PowerShell and Custom Events. ([more on custom processing below](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Integrating-External-Ticketing-Systems#create-or-update))
 - **Property to write/match against**: When the pattern is found, the SMLets Exchange Connector will write the value to this field so subsequent updates can be performed and keyed off of this. For Work Items, it's recommended to create a Class Extension for that class such as "ExternalTicketID" or "ThirdPartyTicketID".
 
+![SMLets Exchange Connector Settings Custom Rules configuration pane](https://user-images.githubusercontent.com/6636040/154318478-9cb6d4c5-9412-4507-8cac-7c16026728c6.PNG)
+
 ## Understanding Messages Classes 
 Message Classes are behind the scenes descriptors for the type of message being sent. Whether it be an email, encrypted email or meeting request. The following are such examples:
 - _Emails_: IPM.Note
