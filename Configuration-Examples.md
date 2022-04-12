@@ -148,7 +148,7 @@ As of SMLets Exchange Connector v3.0, you can quickly deploy the connector using
     - C:\Program Files\Microsoft System Center\Service Manager
 3. Configure the SMLets Exchange Connector settings in the SCSM Console. You can access this via Administration -> Settings.
     - On the General page, define which Run as Account you want to use to connect to Exchange. This should be the one you're using to currently process email
-    - On the DLL page, provide the path to the SMLets Exchange Connector PowerShell script
+    - On the DLL page, provide the path to the SMLets Exchange Connector PowerShell script, Exchange Web Services DLL, etc.
     - On the Workflow page, define how often you want email to be processed in seconds. It's recommended that you run the connector no more than every 5 minutes (300 seconds).
     - When you're ready, enable the Workflow
         - If you've been running via Task Scheduler, SMA, or Azure Automation you'll want to disable that job before enabling the workflow here in SCSM.
