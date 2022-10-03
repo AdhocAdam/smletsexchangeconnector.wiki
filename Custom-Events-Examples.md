@@ -100,18 +100,21 @@ With v4+ of the connector you can introduce Custom Rules to process emails that 
 With v5+ of the connector you could use multiple keywords to trigger actions after a Review Activity has been approved based on the choice of keyword. Take the following example:
 
 ```powershell
-if ($matches[0] -eq "[expedite]")
+function Invoke-AfterApproved
 {
-    #define classes
-    $sysWorkItemContainsActivity = get-scsmrelationshipclass -name "System.WorkItemContainsActivity$"
+    if ($matches[0] -eq "[expedite]")
+    {
+        #define classes
+        $sysWorkItemContainsActivity = get-scsmrelationshipclass -name "System.WorkItemContainsActivity$"
 
-    #get the parent work item of the incoming Review Activity
-    $parentWorkItem = Get-SCSMWorkItemParent -WorkItemGUID $workItem.Get_Id().Guid
+        #get the parent work item of the incoming Review Activity
+        $parentWorkItem = Get-SCSMWorkItemParent -WorkItemGUID $workItem.Get_Id().Guid
 
-    #get all of the Activities from the parent work item, and sort by their Sequence ID
-    $activities = Get-SCSMRelationshipObject -bysource $parentWorkItem -Filter "relationshipid -eq '$($sysWorkItemContainsActivity.Id)'" | %{Get-SCSMObject -id $_.targetobject.id} | sort-object sequenceid 
+        #get all of the Activities from the parent work item, and sort by their Sequence ID
+        $activities = Get-SCSMRelationshipObject -bysource $parentWorkItem -Filter "relationshipid -eq '$($sysWorkItemContainsActivity.Id)'" | %{Get-SCSMObject -id $_.targetobject.id} | sort-object sequenceid 
 
-    #find the Review Activity ($workitem) in the Sequence, then add one to get the next Activity in the sequence, and then raise its Priority
-    $activities[($activities.IndexOf($workitem) + 1)] | Set-SCSMObject -Property "Priority" -Value "ActivityPriorityEnum.Immediate$"
+        #find the Review Activity ($workitem) in the Sequence, then add one to get the next Activity in the sequence, and then raise its Priority
+        $activities[($activities.IndexOf($workitem) + 1)] | Set-SCSMObject -Property "Priority" -Value "ActivityPriorityEnum.Immediate$"
+    }
 }
 ```
