@@ -97,7 +97,7 @@ With v4+ of the connector you can introduce Custom Rules to process emails that 
 ## **Invoke-AfterApproved**
 ### _Raise the Priority of a subsequent Activity_
 
-With v5+ of the connector you could use multiple keywords to trigger actions after a Review Activity has been approved based on the choice of keyword. Take the following example wherein [expedite] is used instead of [approved] on a Review Activity:
+With v5+ of the connector you could use multiple keywords to trigger actions after a Review Activity has been approved based on the choice of keyword. Take the following example wherein the Approved Keyword has been set to "expedite,approved" and [expedite] is used on a Review Activity:
 
 ```powershell
 function Invoke-AfterApproved
