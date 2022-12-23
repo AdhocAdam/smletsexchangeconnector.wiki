@@ -44,6 +44,8 @@ _These events define connectivity to Exchange and processing information about t
 | 2              | Information  | 1 | Messages to Process: (total messages to process)   |
 | 3              | Information  | 1 | Processed: (message count processed so far)   |
 | 4              | Error  | 3 | The address/SCSM Run As Account used to sign into 365 is not a valid email address and is currently entered as USERNAME + "@" + DOMAIN. This will prevent a successful connection. To fix this, go to the Run As account in SCSM and for the username enter it as an email address like user@domain.tld  |
+| 5              | Information  | 1 | Filtering Mailbox on: (the messages types being searched for in the inbox)   |
+| 6              | Information  | 1 | Processed x messages in Minutes, Seconds, Milliseconds   |
 
 ### CustomEvents
 _These events appear if you are leveraging the CustomEvents script to perform additional functionality not provided out of the box by the SMLets Exchange Connector. These are the only two events that exist for logging this functionality. You are free to create any additional logging for your own CustomEvents by virtue of this starting at Event ID 2 and up_
