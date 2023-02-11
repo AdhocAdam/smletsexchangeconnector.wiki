@@ -48,10 +48,10 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Mic
 
 
 
-1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
+### 1. Head into the Azure portal. Then Azure Active Directory to Register a new application for your Tenant.  
 ![](https://user-images.githubusercontent.com/6636040/75416766-dd858100-58f4-11ea-82a1-c97df9a32f20.PNG)
 
-2. Configure the Azure AD Application
+### 2. Configure the Azure AD Application
 - Give the application a name (e.g. smexco, smlets exchange connector, etc.)
 - Choose "Accounts in this organizational directory only)"
 - Set the Redirect URI to "Public client/native (mobile & desktop).
@@ -60,26 +60,26 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Mic
 
 ![newApp02](https://user-images.githubusercontent.com/6636040/90256497-765c7a00-de0b-11ea-9712-d438795efb34.png)
 
-3. Take note of the Application (Client) ID and Directory (Tenant) ID
+### 3. Take note of the Application (Client) ID and Directory (Tenant) ID
 ![03](https://user-images.githubusercontent.com/6636040/75416805-faba4f80-58f4-11ea-8418-bc111bba8c3a.PNG)
 
-4. (optional) Set the Logo and Home page URL to distinguish your application within your tenant. This makes it easy to distinguish the app if you registered other applications within your Azure tenant. You can use the following 215x215 png for the logo and https://github.com/AdhocAdam/smletsexchangeconnector as the URL
+### 4. (optional) Set the Logo and Home page URL to distinguish your application within your tenant. This makes it easy to distinguish the app if you registered other applications within your Azure tenant. You can use the following 215x215 png for the logo and https://github.com/AdhocAdam/smletsexchangeconnector as the URL
 ![Capture](https://user-images.githubusercontent.com/6636040/76481379-513c8900-63df-11ea-9e57-33babeb841f0.PNG)
 ![215x215](https://user-images.githubusercontent.com/6636040/76481531-bd1ef180-63df-11ea-979e-68d28c48f021.png)
 
-5. Go to the "Authentication" tab
+### 5. Go to the "Authentication" tab
 - Change "Allow public client flows" to Yes
 
 ![Capture](https://user-images.githubusercontent.com/6636040/115889612-b4d61a00-a419-11eb-8e07-0d8e8b6fa0c8.PNG)
 
-6. Choose the APIs the app can leverage.
+### 6. Choose the APIs the app can leverage.
 - Select "API Permissions" and then click "Add a permission"
 - Select "Microsoft Graph", then choose "Delegated Permissions", search for "EWS.AccessAsUser.All"
 - Select it and then click "Add permissions"
 
 ![azurepermissionconfig](https://user-images.githubusercontent.com/6636040/113810290-8674f100-972f-11eb-8121-f261f488e15f.PNG)
 
-7. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
+### 7. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
 - Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
     - By choosing this approach, you are enabling EWS access for all users in your organization
 - Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_.
