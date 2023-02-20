@@ -120,7 +120,7 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 7              | Warning      | 2 | The Affected User of (Work Item ID) could not be found. |
 | 8              | Warning      | 2 | The Assigned user of (Work Item ID) could not be found. |
 | 9              | Warning      | 2 | (Work Item ID) could not be related to (Other Work Item ID). |
-| 10             | Error        | 3 | Self-Assignment via the [take] keyword(s) failed for (User Display Name) |
+| 10             | Error        | 3 | Self-Assignment for (Work Item ID) via the [take] keyword(s) failed for (User Display Name) |
 
 ### Get Parent Work Item (Get-SCSMWorkItemParent)
 _When working with Activities, this function is called to determine the Parent most Work Item_
