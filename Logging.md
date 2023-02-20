@@ -116,6 +116,10 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 3              | Warning      | 2 | (Work Item ID) could not be Resolved By (User Display Name). |
 | 4              | Warning      | 2 | (Work Item ID) could not be taken by- (User Display Name). |
 | 5              | Warning      | 2 | (User Display Name) could not be related to (Work Item ID). |
+| 6              | Warning      | 2 | Attempting to change (Work Item ID) to a Status of (Status) due to Affected User Reply could not be performed. (dynamic based on the error). |
+| 7              | Warning      | 2 | The Affected User of (Work Item ID) could not be found. |
+| 8              | Warning      | 2 | The Assigned user of (Work Item ID) could not be found. |
+| 9              | Warning      | 2 | (Work Item ID) could not be related to (Other Work Item ID). |
 
 ### Get Parent Work Item (Get-SCSMWorkItemParent)
 _When working with Activities, this function is called to determine the Parent most Work Item_
