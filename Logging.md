@@ -121,6 +121,8 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 8              | Warning      | 2 | The Assigned user of (Work Item ID) could not be found. |
 | 9              | Warning      | 2 | (Work Item ID) could not be related to (Other Work Item ID). |
 | 10             | Error        | 3 | Self-Assignment for (Work Item ID) via the [take] keyword(s) failed for (User Display Name) |
+| 11              | Error | 3 | AD User (User Display Name) could not vote on behalf of AD Group (Group UserName). They are either not a member of the AD group or their Comment did not contain a valid keyword. Their comment was: (Comment) |
+| 12              | Error | 3 | Voting on Behalf of AD Groups is currently set to (true/false). SCSM User: User Display/User Name: (User Display Name) / (Username). Vote: (Comment) |
 
 ### Get Parent Work Item (Get-SCSMWorkItemParent)
 _When working with Activities, this function is called to determine the Parent most Work Item_
