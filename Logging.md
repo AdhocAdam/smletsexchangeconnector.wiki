@@ -123,6 +123,7 @@ _These events define updates to Work Items that currently exist in Service Manag
 | 10             | Error        | 3 | Self-Assignment for (Work Item ID) via the [take] keyword(s) failed for (User Display Name) |
 | 11              | Error | 3 | AD User (User Display Name) could not vote on behalf of AD Group (Group UserName). They are either not a member of the AD group or their Comment did not contain a valid keyword. Their comment was: (Comment) |
 | 12              | Error | 3 | Voting on Behalf of AD Groups is currently set to (true/false). SCSM User: User Display/User Name: (User Display Name) / (Username). Vote: (Comment) |
+| 13              | Error | 3 | (Sender Email)/(Comment Left by Display Name) could not be matched to a corresponding Reviewer on (RA Work Item ID). Either they are not a Reviewer or their User object in SCSM does not have a valid and related SMTP Notification Channel. |
 
 ### Get Parent Work Item (Get-SCSMWorkItemParent)
 _When working with Activities, this function is called to determine the Parent most Work Item_
