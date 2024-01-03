@@ -8,6 +8,8 @@ The Custom Events script (smletsExchangeConnector_customEvents.ps1) is an option
 * Invoke-AfterRejected
 * Invoke-BeforeAttachFiles
 
+**_NOTE:_** The use of Custom Events while powerful, if configured incorrectly can lead to the connector not correctly processing messages. It is strongly advised that usage and troubleshooting of Custom Events make use of the New-SMExcoEvent function used for logging of events within the connector. You can read more about this function on the wiki [here](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Logging).
+
 ## **Enabling Custom Events**
 
 Starting with v2.x of the connector you can configure Custom Events through the Settings UI. To do so, head over to the DLL form within the Settings UI. Then in the Custom Events Path, you must Dot Source the location of the custom events script. For example:
