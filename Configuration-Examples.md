@@ -81,10 +81,10 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Mic
 <img width="801" height="321" alt="permissions" src="https://github.com/user-attachments/assets/10fb29cf-3de1-4b4a-b548-e44fcd4effc6" />
 
 ### 7. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
-- Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
-    - By choosing this approach, you are enabling EWS access for all users in your organization
+- Select the recently added EWS.AccessAsUser.All, Mail.ReadWrite, Mail.Send, Calendars.ReadWrite permissions and choose "Grant admin consent for org" for each of them.
+    - By choosing this approach, you are enabling EWS/Graph access for all users in your organization via this app registration
 - Execute the following PowerShell and authenticate to the URL provided _as the SCSM Workflow account_.
-    - By choosing this approach, EWS access is thus enabled _only_ for Service Manager/the account that gives consent. If the account ever changes in the future, you would have to re-consent.
+    - By choosing this approach, EWS/Graph access is thus enabled _only_ for Service Manager/the account that gives consent. If the account ever changes in the future, you would have to re-consent.
     ```powershell
     #this is the Azure application/client id for the registered Azure Application
     $clientId = ""
