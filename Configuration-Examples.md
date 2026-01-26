@@ -74,10 +74,11 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Mic
 
 ### 6. Choose the APIs the app can leverage.
 - Select "API Permissions" and then click "Add a permission"
-- Select "Microsoft Graph", then choose "Delegated Permissions", search for "EWS.AccessAsUser.All"
-- Select it and then click "Add permissions"
+- Select "Microsoft Graph", then choose "Delegated Permissions"
+- Add permissions for EWS.AccessAsUser.All, Mail.ReadWrite, Mail.Send, and Calendars.ReadWrite
+    - [EWS will be retired on October 1st, 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-exchange-web-services-in-exchange-online/). To prepare for the switchover, new and existing app registrations should have all 4 permissions present and consented
 
-![azurepermissionconfig](https://user-images.githubusercontent.com/6636040/113810290-8674f100-972f-11eb-8121-f261f488e15f.PNG)
+<img width="801" height="321" alt="permissions" src="https://github.com/user-attachments/assets/10fb29cf-3de1-4b4a-b548-e44fcd4effc6" />
 
 ### 7. At this point, an application has been registered unique to your Azure tenant. However in order for the connector read the inbox of your Service Manager workflow account. Users (in this case the SCSM WF account) must give their consent for the application to read their inbox. You must now perform 1 of the following 2 options:
 - Select the recently added "EWS.AccessAsUser.All" permissions select "Grant admin consent for org".
