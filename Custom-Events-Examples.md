@@ -1,4 +1,4 @@
-The Custom Events script (smletsExchangeConnector_customEvents.ps1) is an optional addon to the SMLets Exchange Connector that allows you further customize the connector _without_ having to manage your changes through connector upgrades. Custom Events is a script comprised of several functions that when Custom Events are enabled, allows the connector to call said functions as mail processing occurs such as:
+The Custom Events script [smletsExchangeConnector_customEvents.ps1](https://github.com/AdhocAdam/smletsexchangeconnector/blob/primary/smletsExchangeConnector_customEvents.ps1) is an optional addon to the SMLets Exchange Connector that allows you further customize the connector _without_ having to manage your changes through connector upgrades. Custom Events is a script comprised of several functions that when Custom Events are enabled, allows the connector to call said functions as mail processing occurs such as:
 
 * Invoke-BeforeProcessAppointment
 * Invoke-AfterCreateIR
