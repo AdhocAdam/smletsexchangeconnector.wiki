@@ -8,7 +8,7 @@ The Custom Events script (smletsExchangeConnector_customEvents.ps1) is an option
 * Invoke-AfterRejected
 * Invoke-BeforeAttachFiles
 
-**_NOTE:_** The use of Custom Events while powerful, if configured incorrectly can lead to the connector not correctly processing messages. It is strongly advised that usage and troubleshooting of Custom Events make use of proper error handling (e.g. try/catch) and the New-SMEXCOEvent function for logging of events within the connector. You can read more about this function on the wiki [here](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Logging).
+**_NOTE:_** The use of Custom Events while powerful, if configured incorrectly can lead to the connector not correctly processing messages. It is strongly advised that usage of Custom Events make use of proper error handling (e.g. try/catch) and the New-SMEXCOEvent function for logging of your own events within the connector. You can read more about this function on the wiki [here](https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Logging).
 
 ## **Enabling Custom Events**
 
