@@ -76,7 +76,7 @@ _To make use of new OAuth 2.0 security protocols requires a newer version of Mic
 - Select "API Permissions" and then click "Add a permission"
 - Select "Microsoft Graph", then choose "Delegated Permissions"
 - Add permissions for EWS.AccessAsUser.All, Mail.ReadWrite, Mail.Send, and Calendars.ReadWrite
-    - [EWS will be retired on October 1st, 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-exchange-web-services-in-exchange-online/). To prepare for the switchover, existing app registrations should have all 4 permissions present and consented. New app registrations should just rely on the 3 Graph permissions of EWS.AccessAsUser.All, Mail.ReadWrite, Mail.Send, and Calendars.ReadWrite
+    - [EWS will be retired on October 1st, 2026](https://devblogs.microsoft.com/microsoft365dev/retirement-of-exchange-web-services-in-exchange-online/). To prepare for the switchover, existing app registrations should have all 4 permissions present and consented. New app registrations should just rely on the 3 Graph permissions of Mail.ReadWrite, Mail.Send, and Calendars.ReadWrite
 
 <img width="801" height="321" alt="permissions" src="https://github.com/user-attachments/assets/10fb29cf-3de1-4b4a-b548-e44fcd4effc6" />
 
