@@ -12,6 +12,31 @@ Regardless of the deployment strategy you choose, please ensure that:
             Install-WindowsFeature RSAT-AD-PowerShell
         ```        
 
+# **General Installation/Upgrade**
+
+The SMLets Exchange Conenctor follows a similiar installation method to other Service Manager management packs. After downloading a release, unblocking the file if neccesary, and then unzipping it. You'll perform the following:
+
+## Installation
+
+
+## Upgrade
+
+1. Navigate into the ManagementPack/2016/ directory, here you'll find two files the SMLets.Exchange.Connector.mpb and SMlets.Exchange.Connector.Resources.dll
+2. In the Service Manager console, head into Administration -> Management Packs and Import SMLets.Exchange.Connector.mpb
+    - It does not matter if you perform this operation from a SCSM server or local client console. The management pack is imported into the entire environment.
+3. On the SCSM Workflow server (this is usually the first SCSM server that was deployed), navigate into the installation directory of Service Manager. This path is usually something to the effect of one of the following:
+    - C:\Program Files\Microsoft System Center 2012 R2\Service Manager
+    - C:\Program Files\Microsoft System Center 2016\Service Manager
+    - C:\Program Files\Microsoft System Center\Service Manager
+4. Copy the SMlets.Exchange.Connector.Resources.dll into the directory
+    - An existing SMlets.Exchange.Connector.Resources.dll should exist in the directory
+    - It is possible that when you attempt to copy it, Windows will pop a message that says the HealthService currently has the file in use. To update the file, restart the Microsoft Monitoring Agent service in Windows. This triggers a restart of the SCSM workflow service, while the service is restarting, you can place the new file in the directory.
+    - After a couple of minutes, SCSM will eventually take hold of that file to begin to process email as well resume the rest of the workflows throughout SCSM i.e. New Incidents -> Active, New Service Requests -> In Progress, Analyst Notifications, etc.
+5. In the expanded directory of the release, copy the smletsExchangeConnector.ps1 to the directory that the SMLets Exchange Connector Settings has defined on the DLL page.
+    - While entirely optional, you could also place the *.ps1 in a different directory and of course simply update your settings to point to that. e.g. a folder per release of the connector
+
+Upgrade complete.
+
 # **Scenario 1: Task Scheduler**
 
 [[https://github.com/AdhocAdam/smletsExchangeConnector/blob/primary/ConfigurationScreenshots/TaskScheduler/01.PNG|alt=exampleTaskScheduler]]
