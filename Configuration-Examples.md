@@ -14,7 +14,7 @@ Regardless of the deployment strategy you choose, please ensure that:
 
 # **General Installation/Upgrade**
 
-The SMLets Exchange Conenctor follows a similiar installation method to other Service Manager management packs. After downloading a release, unblocking the file if neccesary, and then unzipping it. You'll perform the following:
+The SMLets Exchange Connector follows a similiar installation method to other Service Manager management packs. After downloading a release, unblocking the file if neccesary, and then unzipping it. You'll perform the following:
 
 ## Installation
 
