@@ -18,6 +18,7 @@ The SMLets Exchange Connector follows a similiar installation method to other Se
 
 ## Installation
 
+See https://github.com/AdhocAdam/smletsexchangeconnector/wiki/Configuration-Examples#scenario-4-native-service-manager below
 
 ## Upgrade
 
