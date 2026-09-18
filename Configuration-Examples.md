@@ -21,7 +21,11 @@ The SMLets Exchange Connector follows a similiar installation method to other Se
 
 ## Upgrade
 
-Summary: 3 files are being used here - SMLets.Exchange.Connector.mpb, SMlets.Exchange.Connector.Resources.dll, and smletsExchangeConnector.ps1
+Summary:
+- The following steps make use of these 3 files from a downloaded release
+    - SMLets.Exchange.Connector.mpb
+    - SMlets.Exchange.Connector.Resources.dll
+    - smletsExchangeConnector.ps1
 
 1. Navigate into the ManagementPack/2016/ directory, here you'll find two files the SMLets.Exchange.Connector.mpb and SMlets.Exchange.Connector.Resources.dll
 2. In the Service Manager console, head into Administration -> Management Packs and Import SMLets.Exchange.Connector.mpb
